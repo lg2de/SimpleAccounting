@@ -1,4 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Describes the update packages for the update dialog of older versions (up to 3.0.0).
+  Newer versions select the package matching the installation automatically.
+  Do not remove this file as long as older versions are in use.
+-->
 <ReleaseData>
   <Release FileName="SimpleAccounting.zip">
     <EnglishDescription>Yes, the Small Package - .NET 10 runtime needs to be installed</EnglishDescription>

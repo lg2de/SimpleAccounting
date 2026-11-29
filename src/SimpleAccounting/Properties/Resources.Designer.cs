@@ -1363,14 +1363,47 @@ namespace lg2de.SimpleAccounting.Properties {
                 return ResourceManager.GetString("Tooltip_SplitBookingValue", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to The update failed:
+        ///{0}
+        ///For details see log file: {1}.
+        /// </summary>
+        public static string Update_FailedX2 {
+            get {
+                return ResourceManager.GetString("Update_FailedX2", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The update to version {0} failed:
+        ///{1}
+        ///For details see log file: {2}.
+        /// </summary>
+        public static string Update_FailedX3 {
+            get {
+                return ResourceManager.GetString("Update_FailedX3", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The update process failed with exit code {0}.
-        ///Output: {1}.
+        ///For details see log file: {1}.
         /// </summary>
         public static string Update_ProcessFailedX2 {
             get {
                 return ResourceManager.GetString("Update_ProcessFailedX2", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The update process failed with exit code {0}.
+        ///{1}
+        ///For details see log file: {2}.
+        /// </summary>
+        public static string Update_ProcessFailedX3 {
+            get {
+                return ResourceManager.GetString("Update_ProcessFailedX3", resourceCulture);
             }
         }
         
@@ -1384,11 +1417,11 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No, skip this version!.
+        ///   Looks up a localized string similar to SimpleAccounting was updated to version {0}..
         /// </summary>
-        public static string Update_SkipVersion {
+        public static string Update_SucceededX1 {
             get {
-                return ResourceManager.GetString("Update_SkipVersion", resourceCulture);
+                return ResourceManager.GetString("Update_SucceededX1", resourceCulture);
             }
         }
         

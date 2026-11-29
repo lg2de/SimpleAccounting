@@ -43,7 +43,6 @@ public class AppBootstrapper : BootstrapperBase
         this.container.Singleton<IDialogs, WindowsDialogs>()
             .Singleton<IFileSystem, FileSystem>()
             .Singleton<IProcess, DotNetProcess>();
-        this.container.PerRequest<IHttpClient, DotNetHttpClient>();
         this.container.Singleton<IClock, SystemClock>();
         this.container.Singleton<IClipboard, WindowsClipboard>();
         this.container.Singleton<IApplicationTheme, WpfApplicationTheme>();

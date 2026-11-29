@@ -6,7 +6,6 @@ namespace lg2de.SimpleAccounting.Presentation;
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -259,6 +258,9 @@ internal class ShellViewModel : Screen
 
     private async Task CheckForUpdateAfterStartAsync()
     {
+        // The application may have been restarted by the update process.
+        this.applicationUpdate.ReportLastUpdateResult();
+
         var lastCheckTimeout = this.clock.Now() - this.ProjectData.Settings.LastUpdateCheck;
         if (lastCheckTimeout > TimeSpan.FromDays(1))
         {
@@ -269,8 +271,7 @@ internal class ShellViewModel : Screen
 
     private async Task OnCheckForUpdateAsync(bool userInvoked)
     {
-        string packageName =
-            await this.applicationUpdate.GetUpdatePackageAsync(userInvoked, this.version, CultureInfo.CurrentUICulture);
+        string packageName = await this.applicationUpdate.GetUpdatePackageAsync(userInvoked);
         if (string.IsNullOrWhiteSpace(packageName))
         {
             return;

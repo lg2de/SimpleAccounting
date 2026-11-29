@@ -532,7 +532,25 @@ Choosing 'No' will result in the deletion of the backup file.</value>
   </data>
   <data name="Update_ProcessFailedX2" xml:space="preserve">
     <value>The update process failed with exit code {0}.
-Output: {1}</value>
+For details see log file: {1}</value>
+  </data>
+  <data name="Update_ProcessFailedX3" xml:space="preserve">
+    <value>The update process failed with exit code {0}.
+{1}
+For details see log file: {2}</value>
+  </data>
+  <data name="Update_SucceededX1" xml:space="preserve">
+    <value>SimpleAccounting was updated to version {0}.</value>
+  </data>
+  <data name="Update_FailedX3" xml:space="preserve">
+    <value>The update to version {0} failed:
+{1}
+For details see log file: {2}</value>
+  </data>
+  <data name="Update_FailedX2" xml:space="preserve">
+    <value>The update failed:
+{0}
+For details see log file: {1}</value>
   </data>
   <data name="CloseYear_TextOptionDescription" xml:space="preserve">
     <value>Text for opening bookings</value>
@@ -606,9 +624,6 @@ Without such configuration for at least one account, this function is disabled.<
   </data>
   <data name="JournalContextMenu_Edit" xml:space="preserve">
     <value>Edit entry</value>
-  </data>
-  <data name="Update_SkipVersion" xml:space="preserve">
-    <value>No, skip this version!</value>
   </data>
   <data name="Question_ExistingFileReservationX4" xml:space="preserve">
     <value>The project

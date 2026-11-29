@@ -6,57 +6,112 @@ namespace lg2de.SimpleAccounting.Extensions;
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using Octokit;
 
 internal static class GithubReleaseExtensions
 {
+    /// <summary>
+    ///     Gets the latest release newer than the current version.
+    /// </summary>
+    /// <param name="releases">The available releases.</param>
+    /// <param name="currentVersion">The current version, e.g. "2.1.0" or "2.1.0-beta1".</param>
+    /// <returns>The latest newer release or <c>null</c> if there is none.</returns>
+    /// <remarks>
+    ///     Pre-releases are considered only if the current version is a pre-release.
+    ///     Releases without packages (assets) are ignored.
+    ///     Versions which cannot be parsed (e.g. development builds) are ignored.
+    /// </remarks>
     public static Release? GetNewRelease(this IEnumerable<Release> releases, string currentVersion)
     {
-        bool isPreRelease = currentVersion.Contains("beta", StringComparison.InvariantCultureIgnoreCase);
-        var candidates = releases.Where(x => !x.Draft);
-        if (!isPreRelease)
+        var current = ReleaseVersion.TryParse(currentVersion);
+        if (current == null)
         {
-            candidates = candidates.Where(x => !x.Prerelease);
+            return null;
         }
 
-        return candidates.SingleOrDefault(
-            x => x.Assets != null && x.Assets.Any() && IsGreater(x.TagName, currentVersion));
+        bool isPreRelease = current.PreRelease.Length > 0;
+        return releases
+            .Where(x => !x.Draft && (isPreRelease || !x.Prerelease) && x.Assets != null && x.Assets.Any())
+            .Select(x => (Release: x, Version: ReleaseVersion.TryParse(x.TagName)))
+            .Where(x => x.Version != null && x.Version.CompareTo(current) > 0)
+            .OrderByDescending(x => x.Version)
+            .Select(x => x.Release)
+            .FirstOrDefault();
+    }
 
-        static bool IsGreater(string tag, string current)
+    /// <summary>
+    ///     Represents a version like "2.1.0" or "2.1.0-beta1".
+    /// </summary>
+    private sealed class ReleaseVersion : IComparable<ReleaseVersion>
+    {
+        private ReleaseVersion(Version main, string preRelease)
         {
-            if (tag == current)
+            this.Main = main;
+            this.PreRelease = preRelease;
+        }
+
+        public Version Main { get; }
+
+        public string PreRelease { get; }
+
+        public static ReleaseVersion? TryParse(string text)
+        {
+            var elements = text.Split('-', 2);
+            return Version.TryParse(elements[0], out var main)
+                ? new ReleaseVersion(main, elements.Length > 1 ? elements[1] : string.Empty)
+                : null;
+        }
+
+        public int CompareTo(ReleaseVersion? other)
+        {
+            ArgumentNullException.ThrowIfNull(other);
+
+            int result = this.Main.CompareTo(other.Main);
+            return result != 0 ? result : ComparePreRelease(this.PreRelease, other.PreRelease);
+        }
+
+        private static int ComparePreRelease(string first, string second)
+        {
+            if (first == second)
             {
-                return false;
+                return 0;
             }
 
-            var tagElements = tag.Split('-');
-            var tagMain = tagElements[0];
-            var tagBeta = tagElements.Length > 1 ? tagElements[1] : string.Empty;
-            var currentElements = current.Split('-');
-            var currentMain = currentElements[0];
-            var currentBeta = currentElements.Length > 1 ? currentElements[1] : string.Empty;
-
-            if (string.Compare(tagMain, currentMain, StringComparison.Ordinal) > 0)
+            // the release is greater than any of its pre-releases
+            if (first.Length == 0)
             {
-                // new release
-                return true;
+                return 1;
             }
 
-            if (tagMain == currentMain)
+            if (second.Length == 0)
             {
-                // same target version -> check beta
-                if (string.IsNullOrEmpty(tagBeta))
-                {
-                    // update from beta to release?
-                    return !string.IsNullOrEmpty(currentBeta);
-                }
-
-                return string.Compare(tagBeta, currentBeta, StringComparison.Ordinal) > 0;
+                return -1;
             }
 
-            // older release version
-            return false;
+            // compare numbers numerically, e.g. "beta10" is greater than "beta9"
+            var (firstPrefix, firstNumber) = SplitNumber(first);
+            var (secondPrefix, secondNumber) = SplitNumber(second);
+            if (firstPrefix == secondPrefix && firstNumber.HasValue && secondNumber.HasValue)
+            {
+                return firstNumber.Value.CompareTo(secondNumber.Value);
+            }
+
+            return string.CompareOrdinal(first, second);
+        }
+
+        private static (string Prefix, int? Number) SplitNumber(string text)
+        {
+            int position = text.Length;
+            while (position > 0 && char.IsAsciiDigit(text[position - 1]))
+            {
+                position--;
+            }
+
+            return int.TryParse(text[position..], NumberStyles.None, CultureInfo.InvariantCulture, out int number)
+                ? (text[..position], number)
+                : (text, null);
         }
     }
 }

@@ -6,6 +6,7 @@ namespace lg2de.SimpleAccounting.UnitTests.Extensions;
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using lg2de.SimpleAccounting.Extensions;
 using Octokit;
 using Xunit;
@@ -24,6 +25,16 @@ public class GithubReleaseExtensionTests
     [InlineData("2.0.0", "2.0.0-beta1", null)] // release is greater than beta
     [InlineData("2.0.0-beta1", "2.0.0", "2.0.0")] // update to release
     [InlineData("2.0.0", "2.0.1-beta1", null)] // do not update to beta
+    [InlineData("3.9.0", "3.10.0", "3.10.0")] // numeric comparison
+    [InlineData("3.10.0", "3.9.0", null)]
+    [InlineData("9.0.0", "10.0.0", "10.0.0")]
+    [InlineData("2.0.0-beta9", "2.0.0-beta10", "2.0.0-beta10")]
+    [InlineData("2.0.0-beta10", "2.0.0-beta9", null)]
+    [InlineData("2.0.0-alpha2", "2.0.0-beta1", "2.0.0-beta1")]
+    [InlineData("2.0.0-beta", "2.0.0-rc", "2.0.0-rc")]
+    [InlineData("DEVEL", "2.0.0", null)] // development build
+    [InlineData("DEVEL-abcdef12", "2.0.0", null)]
+    [InlineData("2.0.0", "invalid", null)]
     public void GetNewRelease_TestScenarios(
         string currentVersion,
         string availableVersion,
@@ -48,6 +59,32 @@ public class GithubReleaseExtensionTests
         var result = releases.GetNewRelease("2.0.0");
 
         result.Should().BeNull();
+    }
+
+    [Theory]
+    [InlineData("2.4.1", "2.5.0,3.0.0,2.4.1,2.4.0", "3.0.0")] // a version was skipped
+    [InlineData("2.4.1", "3.0.0,2.5.0", "3.0.0")]
+    [InlineData("2.0.0-beta1", "2.0.0-beta2,2.0.0", "2.0.0")]
+    [InlineData("2.0.0-beta1", "2.0.0-beta2,2.0.1-beta1", "2.0.1-beta1")]
+    [InlineData("2.0.0", "2.1.0,2.2.0-beta1", "2.1.0")]
+    public void GetNewRelease_SeveralNewerReleases_LatestSelected(
+        string currentVersion, string availableVersions, string expectedVersion)
+    {
+        var releases = availableVersions.Split(',').SelectMany(tag => CreateRelease(tag)).ToList();
+
+        var result = releases.GetNewRelease(currentVersion);
+
+        result.Should().BeEquivalentTo(new { TagName = expectedVersion });
+    }
+
+    [Fact]
+    public void GetNewRelease_LatestReleaseWithoutAssets_PreviousReleaseSelected()
+    {
+        var releases = CreateRelease("3.1.0", assetName1: null).Concat(CreateRelease("3.0.0")).ToList();
+
+        var result = releases.GetNewRelease("2.0.0");
+
+        result.Should().BeEquivalentTo(new { TagName = "3.0.0" });
     }
 
     internal static IReadOnlyList<Release> CreateRelease(
@@ -83,7 +120,8 @@ public class GithubReleaseExtensionTests
             : base(
                 url: string.Empty, id: 1, nodeId: string.Empty, name, label: string.Empty, state: string.Empty,
                 contentType: string.Empty, size: 0, downloadCount: 0, createdAt: DateTimeOffset.MinValue,
-                updatedAt: DateTimeOffset.MinValue, browserDownloadUrl: string.Empty, new Author())
+                updatedAt: DateTimeOffset.MinValue, browserDownloadUrl: $"https://github.com/download/{name}",
+                new Author())
         {
         }
     }
