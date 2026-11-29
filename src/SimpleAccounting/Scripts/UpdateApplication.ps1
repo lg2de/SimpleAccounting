@@ -57,8 +57,11 @@ function Start-Logging {
   }
 }
 
-function Write-Log([string]$message) {
-  Write-Information $message
+function Write-Log([string]$message, [switch]$logFileOnly) {
+  # details (e.g. output of tools) are written into the log file only to keep the console readable
+  if (-not $logFileOnly) {
+    Write-Information $message
+  }
   if ($script:logEnabled) {
     # logging must never break the update
     $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $message"
@@ -137,7 +140,7 @@ function Copy-Files([string]$source, [string]$destination) {
   # retries handle files which are still locked shortly after the application exited
   $output = & robocopy.exe $source $destination /E /R:10 /W:1 /NP /NFL /NDL /NJH
   $robocopyExitCode = $LASTEXITCODE
-  $output | Where-Object { $_ } | ForEach-Object { Write-Log $_ }
+  $output | Where-Object { $_ } | ForEach-Object { Write-Log $_ -logFileOnly }
   if ($robocopyExitCode -ge 8) {
     throw "Copying the files failed (robocopy exit code $robocopyExitCode)."
   }
@@ -182,9 +185,9 @@ function Install-Files([string]$source) {
   $process = Start-Process @startParameters
 
   if (Test-Path -LiteralPath $installLogFile) {
-    Write-Log "----- log of installation process -----"
-    Get-Content -LiteralPath $installLogFile | ForEach-Object { Write-Log $_ }
-    Write-Log "----- end of log of installation process -----"
+    Write-Log "----- log of installation process -----" -logFileOnly
+    Get-Content -LiteralPath $installLogFile | ForEach-Object { Write-Log $_ -logFileOnly }
+    Write-Log "----- end of log of installation process -----" -logFileOnly
   }
 
   if ($process.ExitCode -ne 0) {
