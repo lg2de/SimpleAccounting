@@ -273,7 +273,7 @@ internal class ShellViewModel : Screen
     private async Task OnCheckForUpdateAsync(bool userInvoked)
     {
         string packageName =
-            await this.applicationUpdate.GetUpdatePackageAsync(userInvoked, this.version, CultureInfo.CurrentUICulture);
+            await this.applicationUpdate.GetUpdatePackageAsync(userInvoked, this.version);
         if (string.IsNullOrWhiteSpace(packageName))
         {
             return;

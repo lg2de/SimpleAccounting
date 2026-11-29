@@ -4,7 +4,6 @@
 
 namespace lg2de.SimpleAccounting.Infrastructure;
 
-using System.Globalization;
 using System.Threading.Tasks;
 
 /// <summary>
@@ -12,7 +11,7 @@ using System.Threading.Tasks;
 /// </summary>
 internal interface IApplicationUpdate
 {
-    Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion, CultureInfo cultureInfo);
+    Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion);
 
     bool StartUpdateProcess(string packageName, bool dryRun);
 

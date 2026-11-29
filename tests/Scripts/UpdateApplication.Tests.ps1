@@ -400,7 +400,8 @@ Describe "UpdateApplication.ps1" {
 
   Context "automatic detection" {
     It "updates the installation of the running application after closing it" {
-      $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+      # the parameter of the script hides $targetFolder in mocks
+      $installationFolder = $targetFolder
       $package = New-Package
       Mock Get-Process { New-ApplicationProcess $installationFolder } -ParameterFilter { $Name -eq "SimpleAccounting" }
 
@@ -430,7 +431,8 @@ Describe "UpdateApplication.ps1" {
         }
 
         $package = New-Package
-        $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+        # the parameter of the script hides $targetFolder in mocks
+        $installationFolder = $targetFolder
         $windowHandle = $windowProcess.MainWindowHandle
         Mock Get-Process {
           New-ApplicationProcess $installationFolder -mainWindowHandle $windowHandle
@@ -448,7 +450,8 @@ Describe "UpdateApplication.ps1" {
     }
 
     It "closes all running applications of the same installation" {
-      $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+      # the parameter of the script hides $targetFolder in mocks
+      $installationFolder = $targetFolder
       $package = New-Package
       $otherProcess = Start-Process -FilePath "cmd.exe" -ArgumentList "/c exit 0" -WindowStyle Hidden -PassThru
       $otherProcess.WaitForExit()
@@ -464,7 +467,8 @@ Describe "UpdateApplication.ps1" {
     }
 
     It "fails without changes if applications of different installations are running" {
-      $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+      # the parameter of the script hides $targetFolder in mocks
+      $installationFolder = $targetFolder
       $package = New-Package
       $otherFolder = Join-Path $workFolder "other"
       Mock Get-Process {
