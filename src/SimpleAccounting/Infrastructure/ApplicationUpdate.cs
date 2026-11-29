@@ -11,13 +11,11 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Threading.Tasks;
 using System.Windows;
 using Caliburn.Micro;
 using lg2de.SimpleAccounting.Abstractions;
 using lg2de.SimpleAccounting.Extensions;
-using lg2de.SimpleAccounting.Model;
 using lg2de.SimpleAccounting.Presentation;
 using lg2de.SimpleAccounting.Properties;
 using Octokit;
@@ -33,22 +31,22 @@ internal class ApplicationUpdate : IApplicationUpdate
     private readonly IDialogs dialogs;
     private readonly IWindowManager windowManager;
     private readonly IFileSystem fileSystem;
-    private readonly IHttpClient httpClient;
     private readonly IProcess process;
     private readonly IClipboard clipboard;
+    private readonly IClock clock;
 
     private Release? newRelease;
 
     public ApplicationUpdate(
-        IDialogs dialogs, IWindowManager windowManager, IFileSystem fileSystem, IHttpClient httpClient,
-        IProcess process, IClipboard clipboard)
+        IDialogs dialogs, IWindowManager windowManager, IFileSystem fileSystem, IProcess process,
+        IClipboard clipboard, IClock clock)
     {
         this.dialogs = dialogs;
         this.windowManager = windowManager;
         this.fileSystem = fileSystem;
-        this.httpClient = httpClient;
         this.process = process;
         this.clipboard = clipboard;
+        this.clock = clock;
     }
 
     internal const string ScriptResourceName = "lg2de.SimpleAccounting.Scripts.UpdateApplication.ps1";
@@ -56,7 +54,22 @@ internal class ApplicationUpdate : IApplicationUpdate
     internal static string PowerShellPath => Environment.ExpandEnvironmentVariables(
         @"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe");
 
+    /// <summary>
+    ///     Gets the maximum age of the status file to be reported.
+    ///     The application is restarted immediately after the update.
+    /// </summary>
+    internal static readonly TimeSpan MaximumStatusAge = TimeSpan.FromDays(1);
+
+    internal const string SmallPackageName = "SimpleAccounting.zip";
+
+    internal const string SelfContainedPackageName = "SimpleAccounting-self-contained.zip";
+
     internal int WaitTimeMilliseconds { get; init; } = 5000;
+
+    internal string ApplicationFolder { get; init; } =
+        Path.GetDirectoryName(typeof(ApplicationUpdate).Assembly.Location)!;
+
+    internal string CurrentVersion { get; init; } = typeof(ApplicationUpdate).GetInformationalVersion();
 
     internal string StatusFilePath { get; init; } =
         Path.Combine(Path.GetTempPath(), "SimpleAccounting-UpdateStatus.json");
@@ -96,11 +109,11 @@ internal class ApplicationUpdate : IApplicationUpdate
         return string.Join(" ", arguments);
     }
 
-    public async Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion, CultureInfo cultureInfo)
+    public async Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion)
     {
         IReadOnlyList<Release> releases = await this.GetAllReleasesAsync();
         return releases.Any()
-            ? await this.AskForUpdateAsync(userInvoked, releases, currentVersion, cultureInfo)
+            ? this.AskForUpdate(userInvoked, releases, currentVersion)
             : string.Empty;
     }
 
@@ -133,7 +146,7 @@ internal class ApplicationUpdate : IApplicationUpdate
         var parameters = new UpdateScriptParameters(
             scriptPath,
             asset == null ? null : new Uri(asset.BrowserDownloadUrl),
-            Path.GetDirectoryName(this.GetType().Assembly.Location)!,
+            this.ApplicationFolder,
             Environment.ProcessId,
             expectedVersion,
             this.StatusFilePath,
@@ -159,14 +172,23 @@ internal class ApplicationUpdate : IApplicationUpdate
 
     public void ReportLastUpdateResult()
     {
+        // The age must be determined before the status file is read and deleted.
+        var statusAge = this.clock.Now() - this.fileSystem.GetLastWriteTime(this.StatusFilePath);
         var status = this.TryReadStatus();
-        if (status == null)
+        if (status == null || statusAge > MaximumStatusAge)
         {
+            // The status file may be left by an update to a version which does not evaluate it.
             return;
         }
 
         if (status.Success)
         {
+            if (status.Version != this.CurrentVersion)
+            {
+                // The success is not related to this installation, e.g. another installation was updated.
+                return;
+            }
+
             this.dialogs.ShowMessageBox(
                 string.Format(CultureInfo.CurrentUICulture, Resources.Update_SucceededX1, status.Version),
                 Resources.Header_CheckForUpdates, icon: MessageBoxImage.Information);
@@ -216,14 +238,18 @@ internal class ApplicationUpdate : IApplicationUpdate
         }
     }
 
-    [SuppressMessage("Minor Code Smell", "S1075:URIs should not be hardcoded", Justification = "Checked.")]
-    internal async Task<string> AskForUpdateAsync(
-        bool userInvoked, IEnumerable<Release> releases, string currentVersion, CultureInfo cultureInfo)
+    internal string AskForUpdate(bool userInvoked, IEnumerable<Release> releases, string currentVersion)
     {
+        // The package matching the current installation is updated, see also UpdateApplication.ps1.
+        string packageName = this.fileSystem.FileExists(Path.Combine(this.ApplicationFolder, "coreclr.dll"))
+            ? SelfContainedPackageName
+            : SmallPackageName;
         this.newRelease = releases.GetNewRelease(currentVersion);
         string caption = Resources.Header_CheckForUpdates;
-        if (this.newRelease == null)
+        if (this.newRelease?.Assets.Any(x => x.Name == packageName) != true)
         {
+            // no new version or its package is not (yet) available
+            this.newRelease = null;
             if (userInvoked)
             {
                 this.dialogs.ShowMessageBox(Resources.Update_UpToDate, caption);
@@ -232,41 +258,11 @@ internal class ApplicationUpdate : IApplicationUpdate
             return string.Empty;
         }
 
-        string releaseDataXml;
-        try
-        {
-            releaseDataXml = await this.httpClient.GetStringAsync(
-                new Uri("https://lg2de.github.io/SimpleAccounting/ReleaseData.xml"));
-        }
-        catch (HttpRequestException exception)
-        {
-            this.dialogs.ShowMessageBox(exception.Message, caption, icon: MessageBoxImage.Error);
-            return string.Empty;
-        }
-
-        var releaseData = ReleaseData.Deserialize(releaseDataXml);
-        var releaseMap = releaseData.Releases?.ToDictionary(
-            x => x.FileName?.ToUpperInvariant() ?? "<unknown>",
-            x => cultureInfo.Parent.TwoLetterISOLanguageName == "de" ? x.GermanDescription : x.EnglishDescription);
-        var vm = new UpdateOptionsViewModel(
-            string.Format(cultureInfo, Resources.Question_UpdateToVersionX, this.newRelease.TagName))
-        {
-            DisplayName = caption
-        };
-        string selectedPackage = string.Empty;
-        foreach (string assetName in this.newRelease.Assets.Select(x => x.Name))
-        {
-            vm.AddOption(
-                releaseMap?.GetValueOrDefault(assetName.ToUpperInvariant(), assetName) ?? "<unknown>",
-                new AsyncCommand(() =>
-                {
-                    selectedPackage = assetName;
-                    return vm.TryCloseAsync(dialogResult: true);
-                }));
-        }
-
-        var result = await this.windowManager.ShowDialogAsync(vm);
-        return result == true ? selectedPackage : string.Empty;
+        var question = string.Format(
+            CultureInfo.CurrentUICulture, Resources.Question_UpdateToVersionX, this.newRelease.TagName);
+        var result = this.dialogs.ShowMessageBox(
+            question, caption, MessageBoxButton.YesNo, MessageBoxImage.Question);
+        return result == MessageBoxResult.Yes ? packageName : string.Empty;
     }
 
     /// <summary>

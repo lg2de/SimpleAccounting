@@ -1396,15 +1396,6 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to No, skip this version!.
-        /// </summary>
-        public static string Update_SkipVersion {
-            get {
-                return ResourceManager.GetString("Update_SkipVersion", resourceCulture);
-            }
-        }
-
-        /// <summary>
         ///   Looks up a localized string similar to SimpleAccounting was updated to version {0}..
         /// </summary>
         public static string Update_SucceededX1 {

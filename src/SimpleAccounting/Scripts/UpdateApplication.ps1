@@ -39,7 +39,8 @@ param (
 )
 
 $ErrorActionPreference = "Stop"
-$ProgressPreference = "SilentlyContinue" # progress bar slows down downloads significantly
+# progress bar slows down downloads significantly
+$ProgressPreference = "SilentlyContinue"
 # All messages are shown in the console as information, see Write-Log.
 $InformationPreference = "Continue"
 $applicationFileName = "SimpleAccounting.exe"

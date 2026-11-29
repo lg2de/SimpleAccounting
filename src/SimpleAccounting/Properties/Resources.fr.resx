@@ -612,9 +612,6 @@ Sans une telle configuration pour au moins un compte, cette fonction est désact
   <data name="JournalContextMenu_Edit" xml:space="preserve">
     <value>Modifier l'entrée</value>
   </data>
-  <data name="Update_SkipVersion" xml:space="preserve">
-    <value>Non, passez cette version!</value>
-  </data>
   <data name="Question_ExistingFileReservationX4" xml:space="preserve">
   <value>Le projet
 {0}

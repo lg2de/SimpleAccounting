@@ -601,9 +601,6 @@ Ohne eine solche Konfiguration für mindestens ein Konto ist diese Funktion deak
   <data name="JournalContextMenu_Edit" xml:space="preserve">
     <value>Eintrag bearbeiten</value>
   </data>
-  <data name="Update_SkipVersion" xml:space="preserve">
-    <value>Nein, diese Version überspringen!</value>
-  </data>
     <data name="Question_ExistingFileReservationX4" xml:space="preserve">
     <value>Das Projekt
 {0}
