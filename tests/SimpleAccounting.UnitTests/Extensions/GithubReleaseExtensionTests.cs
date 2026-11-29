@@ -83,7 +83,8 @@ public class GithubReleaseExtensionTests
             : base(
                 url: string.Empty, id: 1, nodeId: string.Empty, name, label: string.Empty, state: string.Empty,
                 contentType: string.Empty, size: 0, downloadCount: 0, createdAt: DateTimeOffset.MinValue,
-                updatedAt: DateTimeOffset.MinValue, browserDownloadUrl: string.Empty, new Author())
+                updatedAt: DateTimeOffset.MinValue, browserDownloadUrl: $"https://github.com/download/{name}",
+                new Author())
         {
         }
     }
