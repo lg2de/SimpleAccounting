@@ -41,8 +41,7 @@ public partial class ShellViewModelTests
 
         await ((IActivate)sut).ActivateAsync();
 
-        await applicationUpdate.Received(1).GetUpdatePackageAsync(
-            Arg.Any<bool>(), Arg.Any<string>());
+        await applicationUpdate.Received(1).GetUpdatePackageAsync(Arg.Any<bool>());
     }
 
     [WpfFact]
@@ -53,8 +52,7 @@ public partial class ShellViewModelTests
 
         await ((IActivate)sut).ActivateAsync();
 
-        await applicationUpdate.DidNotReceive().GetUpdatePackageAsync(
-            Arg.Any<bool>(), Arg.Any<string>());
+        await applicationUpdate.DidNotReceive().GetUpdatePackageAsync(Arg.Any<bool>());
     }
 
     [WpfFact]
@@ -68,7 +66,7 @@ public partial class ShellViewModelTests
         Received.InOrder(() =>
         {
             applicationUpdate.ReportLastUpdateResult();
-            applicationUpdate.GetUpdatePackageAsync(Arg.Any<bool>(), Arg.Any<string>());
+            applicationUpdate.GetUpdatePackageAsync(Arg.Any<bool>());
         });
     }
 

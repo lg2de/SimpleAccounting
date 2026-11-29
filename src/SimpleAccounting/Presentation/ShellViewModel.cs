@@ -6,7 +6,6 @@ namespace lg2de.SimpleAccounting.Presentation;
 
 using System;
 using System.Diagnostics.CodeAnalysis;
-using System.Globalization;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -272,8 +271,7 @@ internal class ShellViewModel : Screen
 
     private async Task OnCheckForUpdateAsync(bool userInvoked)
     {
-        string packageName =
-            await this.applicationUpdate.GetUpdatePackageAsync(userInvoked, this.version);
+        string packageName = await this.applicationUpdate.GetUpdatePackageAsync(userInvoked);
         if (string.IsNullOrWhiteSpace(packageName))
         {
             return;

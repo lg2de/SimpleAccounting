@@ -28,6 +28,18 @@ using Octokit;
     Justification = "Only interfaces and github API DTOs are referenced.")]
 internal class ApplicationUpdate : IApplicationUpdate
 {
+    internal const string ScriptResourceName = "lg2de.SimpleAccounting.Scripts.UpdateApplication.ps1";
+
+    internal const string SmallPackageName = "SimpleAccounting.zip";
+
+    internal const string SelfContainedPackageName = "SimpleAccounting-self-contained.zip";
+
+    /// <summary>
+    ///     Gets the maximum age of the status file to be reported.
+    ///     The application is restarted immediately after the update.
+    /// </summary>
+    internal static readonly TimeSpan MaximumStatusAge = TimeSpan.FromDays(1);
+
     private readonly IDialogs dialogs;
     private readonly IWindowManager windowManager;
     private readonly IFileSystem fileSystem;
@@ -49,20 +61,8 @@ internal class ApplicationUpdate : IApplicationUpdate
         this.clock = clock;
     }
 
-    internal const string ScriptResourceName = "lg2de.SimpleAccounting.Scripts.UpdateApplication.ps1";
-
     internal static string PowerShellPath => Environment.ExpandEnvironmentVariables(
         @"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe");
-
-    /// <summary>
-    ///     Gets the maximum age of the status file to be reported.
-    ///     The application is restarted immediately after the update.
-    /// </summary>
-    internal static readonly TimeSpan MaximumStatusAge = TimeSpan.FromDays(1);
-
-    internal const string SmallPackageName = "SimpleAccounting.zip";
-
-    internal const string SelfContainedPackageName = "SimpleAccounting-self-contained.zip";
 
     internal int WaitTimeMilliseconds { get; init; } = 5000;
 
@@ -109,11 +109,11 @@ internal class ApplicationUpdate : IApplicationUpdate
         return string.Join(" ", arguments);
     }
 
-    public async Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion)
+    public async Task<string> GetUpdatePackageAsync(bool userInvoked)
     {
         IReadOnlyList<Release> releases = await this.GetAllReleasesAsync();
         return releases.Any()
-            ? this.AskForUpdate(userInvoked, releases, currentVersion)
+            ? this.AskForUpdate(userInvoked, releases)
             : string.Empty;
     }
 
@@ -141,7 +141,7 @@ internal class ApplicationUpdate : IApplicationUpdate
         // select the new version, for dry run the current version is re-installed
         var asset = this.newRelease?.Assets.FirstOrDefault(x => x.Name == packageName);
         string expectedVersion = dryRun
-            ? this.GetType().GetInformationalVersion()
+            ? this.CurrentVersion
             : this.newRelease?.TagName ?? string.Empty;
         var parameters = new UpdateScriptParameters(
             scriptPath,
@@ -163,9 +163,12 @@ internal class ApplicationUpdate : IApplicationUpdate
 
         // The script exited before this application - it failed.
         var status = this.TryReadStatus();
-        var message = string.Format(
-            CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX3, updateProcess?.ExitCode ?? -1,
-            status?.Message ?? string.Empty, this.LogFilePath);
+        int exitCode = updateProcess?.ExitCode ?? -1;
+        var message = string.IsNullOrEmpty(status?.Message)
+            ? string.Format(CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX2, exitCode, this.LogFilePath)
+            : string.Format(
+                CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX3, exitCode, status.Message,
+                this.LogFilePath);
         this.dialogs.ShowMessageBox(message, Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
         return false;
     }
@@ -195,11 +198,13 @@ internal class ApplicationUpdate : IApplicationUpdate
             return;
         }
 
-        this.dialogs.ShowMessageBox(
-            string.Format(
-                CultureInfo.CurrentUICulture, Resources.Update_FailedX3, status.Version, status.Message,
-                status.LogFile ?? this.LogFilePath),
-            Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
+        // The version is unknown if the update failed before the package was extracted.
+        string logFile = status.LogFile ?? this.LogFilePath;
+        string message = string.IsNullOrEmpty(status.Version)
+            ? string.Format(CultureInfo.CurrentUICulture, Resources.Update_FailedX2, status.Message, logFile)
+            : string.Format(
+                CultureInfo.CurrentUICulture, Resources.Update_FailedX3, status.Version, status.Message, logFile);
+        this.dialogs.ShowMessageBox(message, Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
     }
 
     [SuppressMessage(
@@ -238,13 +243,13 @@ internal class ApplicationUpdate : IApplicationUpdate
         }
     }
 
-    internal string AskForUpdate(bool userInvoked, IEnumerable<Release> releases, string currentVersion)
+    internal string AskForUpdate(bool userInvoked, IEnumerable<Release> releases)
     {
         // The package matching the current installation is updated, see also UpdateApplication.ps1.
         string packageName = this.fileSystem.FileExists(Path.Combine(this.ApplicationFolder, "coreclr.dll"))
             ? SelfContainedPackageName
             : SmallPackageName;
-        this.newRelease = releases.GetNewRelease(currentVersion);
+        this.newRelease = releases.GetNewRelease(this.CurrentVersion);
         string caption = Resources.Header_CheckForUpdates;
         if (this.newRelease?.Assets.Any(x => x.Name == packageName) != true)
         {

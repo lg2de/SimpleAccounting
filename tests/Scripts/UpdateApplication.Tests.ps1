@@ -396,6 +396,19 @@ Describe "UpdateApplication.ps1" {
       $exitCode | Should -Be 1
       $global:UpdateTestPopupText | Should -Match "99\.9\.9"
     }
+
+    It "shows error if the application cannot be restarted although it is up to date" {
+      Copy-Item -LiteralPath $referenceApplication -Destination (Join-Path $targetFolder "SimpleAccounting.exe")
+      $package = New-Package
+      Mock Start-Process { throw "cannot start" }
+      Mock New-Object { New-PopupShell } -ParameterFilter { $ComObject -eq "WScript.Shell" }
+
+      $exitCode = Invoke-Update @{ assetUrl = $package; noRestart = $false }
+
+      $exitCode | Should -Be 0
+      $global:UpdateTestPopupText | Should -Match "could not be started: cannot start"
+      $global:UpdateTestPopupText | Should -Not -Match "updated" -Because "nothing was updated"
+    }
   }
 
   Context "automatic detection" {
@@ -542,13 +555,28 @@ Describe "UpdateApplication.ps1" {
       }
     }
 
-    It "reports the version of the package if no version is expected" {
+    It "installs the package and reports its version if no version is expected and the installed one is unknown" {
+      # the version of the application in the target folder is not available
       $package = New-Package
 
       $exitCode = Invoke-Update @{ assetUrl = $package }
 
       $exitCode | Should -Be 0
+      Get-TargetContent "new.txt" | Should -Be "new"
       (Get-Status).Version | Should -Be $referenceVersion
+    }
+
+    It "does not install the package if the installed version is up to date" {
+      # e.g. the latest release is installed already or a newer pre-release is installed
+      Copy-Item -LiteralPath $referenceApplication -Destination (Join-Path $targetFolder "SimpleAccounting.exe")
+      $package = New-Package
+
+      $exitCode = Invoke-Update @{ assetUrl = $package }
+
+      $exitCode | Should -Be 0
+      Join-Path $targetFolder "new.txt" | Should -Not -Exist
+      $statusFile | Should -Not -Exist -Because "there is no update to be reported"
+      $consoleOutput | Should -Match "is up to date"
     }
   }
 
@@ -591,5 +619,34 @@ Describe "UpdateApplication.ps1" {
       $exitCode | Should -Be 1
       Get-Log | Should -Match "Writing status file .* failed"
     }
+  }
+}
+
+Describe "Compare-ApplicationVersion" {
+  BeforeAll {
+    # dot-sourcing defines the functions of the script without executing it
+    . $scriptPath
+  }
+
+  It "compares '<first>' with '<second>' as <expected>" -TestCases @(
+    @{ first = "3.0.0"; second = "2.5.0"; expected = 1 }
+    @{ first = "2.5.0"; second = "3.0.0"; expected = -1 }
+    @{ first = "3.0.0"; second = "3.0.0"; expected = 0 }
+    @{ first = "3.10.0"; second = "3.9.0"; expected = 1 }
+    @{ first = "3.0.0"; second = "3.0.0-beta1"; expected = 1 }
+    @{ first = "3.0.0-beta1"; second = "3.0.0"; expected = -1 }
+    @{ first = "3.0.0-beta1"; second = "3.0.0-beta1"; expected = 0 }
+    @{ first = "3.0.0-beta10"; second = "3.0.0-beta9"; expected = 1 }
+    @{ first = "3.0.0-alpha2"; second = "3.0.0-beta1"; expected = -1 }
+    @{ first = "3.0.0-beta"; second = "3.0.0-rc"; expected = -1 }
+  ) {
+    Compare-ApplicationVersion $first $second | Should -Be $expected
+  }
+
+  It "cannot compare '<first>' with '<second>'" -TestCases @(
+    @{ first = "DEVEL"; second = "3.0.0" }
+    @{ first = "3.0.0"; second = "" }
+  ) {
+    Compare-ApplicationVersion $first $second | Should -BeNullOrEmpty
   }
 }

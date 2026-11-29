@@ -85,8 +85,11 @@ The script
 * finds the installation by the running application (or in the current folder),
 * closes the application (you will be asked to save modified data),
 * downloads the latest release package matching your installation (self-contained or small),
+* installs it only if it is newer than your installation (or if the version of your installation is unknown),
 * asks for administrator permission if required to update the installation folder,
-* and restarts the application, which reports the result.
+* and restarts the application, which reports the result of the update.
+
+If your installation is up to date already, the script reports this in the PowerShell window only.
 
 All steps are logged into `%TEMP%\SimpleAccounting-Update.log`.
 
