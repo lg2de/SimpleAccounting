@@ -22,7 +22,7 @@ using Xunit;
 public class ApplicationUpdateTests
 {
     [CulturedFact(["en"])]
-    public async Task StartUpdateProcess_UpdateProcessFailed_UpdateAborted()
+    public async Task StartUpdateProcess_UpdateProcessFailed_ProcessStartedOnceAndFailureDetailsShown()
     {
         var dialogs = Substitute.For<IDialogs>();
         var windowsManager = Substitute.For<IWindowManager>();
@@ -32,18 +32,155 @@ public class ApplicationUpdateTests
             "<ReleaseData><Release FileName=\"package-name.zip\"><EnglishDescription>eng</EnglishDescription></Release></ReleaseData>");
         var processApi = Substitute.For<IProcess>();
         processApi.Start(Arg.Any<ProcessStartInfo>())
-            .Returns(Process.Start(new ProcessStartInfo("cmd.exe", "/c exit 5") { RedirectStandardError = true }));
+            .Returns(Process.Start(new ProcessStartInfo("cmd.exe", "/c exit 5") { CreateNoWindow = true }));
         var sut = new ApplicationUpdate(dialogs, windowsManager, fileSystem, httpClient, processApi, null!)
         {
-            WaitTimeMilliseconds = 1000
+            WaitTimeMilliseconds = 5000, StatusFilePath = "C:\\status.json", LogFilePath = "C:\\update.log"
         };
         var releases = GithubReleaseExtensionTests.CreateRelease("2.1", "package-name.zip");
         await sut.AskForUpdateAsync(userInvoked: false, releases, "2.0", CultureInfo.InvariantCulture);
+        fileSystem.FileExists("C:\\status.json").Returns(false, true);
+        fileSystem.ReadAllTextFromFile("C:\\status.json").Returns(
+            """{ "Success": false, "Version": "2.1", "Message": "download failed", "LogFile": "C:\\update.log" }""");
 
         sut.StartUpdateProcess("package-name.zip", dryRun: false).Should().BeFalse();
+
+        processApi.Received(1).Start(Arg.Any<ProcessStartInfo>());
         dialogs.Received(1).ShowMessageBox(
-            Arg.Is<string>(s => s.Contains("code 5.", StringComparison.InvariantCulture)),
+            Arg.Is<string>(s =>
+                s.Contains("code 5.", StringComparison.InvariantCulture)
+                && s.Contains("download failed", StringComparison.InvariantCulture)
+                && s.Contains("C:\\update.log", StringComparison.InvariantCulture)),
             Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
+        fileSystem.Received(1).FileDelete("C:\\status.json");
+    }
+
+    [CulturedFact(["en"])]
+    public void StartUpdateProcess_UpdateProcessFailedWithoutStatus_ExitCodeAndLogFileShown()
+    {
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        var processApi = Substitute.For<IProcess>();
+        processApi.Start(Arg.Any<ProcessStartInfo>())
+            .Returns(Process.Start(new ProcessStartInfo("cmd.exe", "/c exit 5") { CreateNoWindow = true }));
+        var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, processApi, null!)
+        {
+            WaitTimeMilliseconds = 5000, StatusFilePath = "C:\\status.json", LogFilePath = "C:\\update.log"
+        };
+
+        sut.StartUpdateProcess(string.Empty, dryRun: true).Should().BeFalse();
+
+        dialogs.Received(1).ShowMessageBox(
+            Arg.Is<string>(s =>
+                s.Contains("code 5.", StringComparison.InvariantCulture)
+                && s.Contains("C:\\update.log", StringComparison.InvariantCulture)),
+            Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
+    }
+
+    [Fact]
+    public void BuildScriptArguments_PathsWithSpaces_AllValuesQuoted()
+    {
+        var parameters = new UpdateScriptParameters(
+            @"C:\Temp Folder\script.ps1", "https://host/file.zip", @"C:\Program Files\SimpleAccounting", 42,
+            "2.1.0", @"C:\Temp Folder\status.json", @"C:\Temp Folder\update.log", DryRun: false);
+
+        var arguments = ApplicationUpdate.BuildScriptArguments(parameters);
+
+        arguments.Should().Be(
+            "-NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"C:\\Temp Folder\\script.ps1\""
+            + " -assetUrl \"https://host/file.zip\" -targetFolder \"C:\\Program Files\\SimpleAccounting\""
+            + " -processId 42 -statusFile \"C:\\Temp Folder\\status.json\" -logFile \"C:\\Temp Folder\\update.log\""
+            + " -dryRun 0 -expectedVersion \"2.1.0\"");
+    }
+
+    [Fact]
+    public void BuildScriptArguments_NoExpectedVersion_ParameterOmitted()
+    {
+        var parameters = new UpdateScriptParameters(
+            "script.ps1", "url", "target", 42, string.Empty, "status.json", "update.log", DryRun: true);
+
+        var arguments = ApplicationUpdate.BuildScriptArguments(parameters);
+
+        arguments.Should().NotContain("-expectedVersion").And.Contain("-dryRun 1");
+    }
+
+    [Fact]
+    public void ReportLastUpdateResult_NoStatusFile_NothingReported()
+    {
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, null!)
+        {
+            StatusFilePath = "C:\\status.json"
+        };
+
+        sut.ReportLastUpdateResult();
+
+        dialogs.ReceivedCalls().Should().BeEmpty();
+        fileSystem.DidNotReceive().FileDelete(Arg.Any<string>());
+    }
+
+    [CulturedFact(["en"])]
+    public void ReportLastUpdateResult_UpdateSucceeded_SuccessReportedAndStatusFileDeleted()
+    {
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        fileSystem.FileExists("C:\\status.json").Returns(true);
+        fileSystem.ReadAllTextFromFile("C:\\status.json").Returns(
+            """{ "Success": true, "Version": "2.1.0", "Message": "", "LogFile": "C:\\update.log" }""");
+        var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, null!)
+        {
+            StatusFilePath = "C:\\status.json"
+        };
+
+        sut.ReportLastUpdateResult();
+
+        dialogs.Received(1).ShowMessageBox(
+            Arg.Is<string>(s => s.Contains("2.1.0", StringComparison.InvariantCulture)),
+            Resources.Header_CheckForUpdates, icon: MessageBoxImage.Information);
+        fileSystem.Received(1).FileDelete("C:\\status.json");
+    }
+
+    [CulturedFact(["en"])]
+    public void ReportLastUpdateResult_UpdateFailed_FailureWithLogFileReportedAndStatusFileDeleted()
+    {
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        fileSystem.FileExists("C:\\status.json").Returns(true);
+        fileSystem.ReadAllTextFromFile("C:\\status.json").Returns(
+            """{ "Success": false, "Version": "2.1.0", "Message": "access denied", "LogFile": "C:\\update.log" }""");
+        var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, null!)
+        {
+            StatusFilePath = "C:\\status.json"
+        };
+
+        sut.ReportLastUpdateResult();
+
+        dialogs.Received(1).ShowMessageBox(
+            Arg.Is<string>(s =>
+                s.Contains("2.1.0", StringComparison.InvariantCulture)
+                && s.Contains("access denied", StringComparison.InvariantCulture)
+                && s.Contains("C:\\update.log", StringComparison.InvariantCulture)),
+            Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
+        fileSystem.Received(1).FileDelete("C:\\status.json");
+    }
+
+    [Fact]
+    public void ReportLastUpdateResult_InvalidStatusFile_NothingReportedAndStatusFileDeleted()
+    {
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        fileSystem.FileExists("C:\\status.json").Returns(true);
+        fileSystem.ReadAllTextFromFile("C:\\status.json").Returns("garbage");
+        var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, null!)
+        {
+            StatusFilePath = "C:\\status.json"
+        };
+
+        sut.ReportLastUpdateResult();
+
+        dialogs.ReceivedCalls().Should().BeEmpty();
+        fileSystem.Received(1).FileDelete("C:\\status.json");
     }
 
     [Theory]
@@ -192,8 +329,9 @@ public class ApplicationUpdateTests
             .Returns(Process.Start(new ProcessStartInfo("cmd.exe", "/c ping 127.0.0.1")));
         var sut = new ApplicationUpdate(dialogs, windowsManager, fileSystem, httpClient, processApi, null!)
         {
-            WaitTimeMilliseconds = 0
+            WaitTimeMilliseconds = 0, StatusFilePath = "C:\\status.json", LogFilePath = "C:\\update.log"
         };
+        fileSystem.FileExists("C:\\status.json").Returns(true);
         var releases = GithubReleaseExtensionTests.CreateRelease("2.1", "package-name.zip");
         dialogs.ShowMessageBox(
                 Arg.Any<string>(),
@@ -210,9 +348,23 @@ public class ApplicationUpdateTests
 
         fileSystem.Received(1).WriteAllTextIntoFile(
             Arg.Is<string>(x => x.Contains(Path.GetTempPath(), StringComparison.InvariantCulture)), Arg.Any<string>());
-        processApi.Received(1).Start(Arg.Is<ProcessStartInfo>(i => i.FileName.EndsWith("powershell.exe")));
         processApi.Received(1).Start(
             Arg.Is<ProcessStartInfo>(i =>
-                i.Arguments.Contains("-File \"") && i.Arguments.Contains("-targetFolder \"")));
+                i.FileName.EndsWith("powershell.exe")
+                && i.Arguments.Contains("-File \"")
+                && i.Arguments.Contains("-targetFolder \"")
+                && i.Arguments.Contains("-expectedVersion \"2.1\"")
+                && i.Arguments.Contains("-statusFile \"C:\\status.json\"")
+                && i.Arguments.Contains("-logFile \"C:\\update.log\"")
+                && i.Arguments.Contains("-dryRun 0")));
+        Received.InOrder(() =>
+        {
+            // a status file of a previous update must not be reported again
+            fileSystem.FileDelete("C:\\status.json");
+            processApi.Start(Arg.Any<ProcessStartInfo>());
+        });
+        dialogs.DidNotReceive().ShowMessageBox(
+            Arg.Any<string>(), Arg.Any<string>(), Arg.Any<MessageBoxButton>(), MessageBoxImage.Error,
+            Arg.Any<MessageBoxResult>());
     }
 }

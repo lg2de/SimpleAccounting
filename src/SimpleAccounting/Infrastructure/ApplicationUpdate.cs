@@ -51,7 +51,42 @@ internal class ApplicationUpdate : IApplicationUpdate
         this.clipboard = clipboard;
     }
 
-    internal int WaitTimeMilliseconds { get; set; } = 5000;
+    internal const string ScriptResourceName = "lg2de.SimpleAccounting.Scripts.UpdateApplication.ps1";
+
+    internal static string PowerShellPath => Environment.ExpandEnvironmentVariables(
+        @"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe");
+
+    internal int WaitTimeMilliseconds { get; init; } = 5000;
+
+    internal string StatusFilePath { get; init; } =
+        Path.Combine(Path.GetTempPath(), "SimpleAccounting-UpdateStatus.json");
+
+    internal string LogFilePath { get; init; } = Path.Combine(Path.GetTempPath(), "SimpleAccounting-Update.log");
+
+    internal static string BuildScriptArguments(UpdateScriptParameters parameters)
+    {
+        var arguments = new List<string>
+        {
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy Bypass",
+            $"-File \"{parameters.ScriptPath}\"",
+            $"-assetUrl \"{parameters.AssetUrl}\"",
+            $"-targetFolder \"{parameters.TargetFolder}\"",
+            $"-processId {parameters.ProcessId}",
+            $"-statusFile \"{parameters.StatusFile}\"",
+            $"-logFile \"{parameters.LogFile}\"",
+            $"-dryRun {(parameters.DryRun ? "1" : "0")}"
+        };
+
+        if (!string.IsNullOrEmpty(parameters.ExpectedVersion))
+        {
+            // Windows PowerShell drops empty arguments, so we must not pass it at all.
+            arguments.Add($"-expectedVersion \"{parameters.ExpectedVersion}\"");
+        }
+
+        return string.Join(" ", arguments);
+    }
 
     public async Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion, CultureInfo cultureInfo)
     {
@@ -64,8 +99,7 @@ internal class ApplicationUpdate : IApplicationUpdate
     public bool StartUpdateProcess(string packageName, bool dryRun)
     {
         // load script from resources and write into a temporary file
-        const string resourceName = "lg2de.SimpleAccounting.Scripts.UpdateApplication.ps1";
-        var stream = this.GetType().Assembly.GetManifestResourceStream(resourceName);
+        var stream = this.GetType().Assembly.GetManifestResourceStream(ScriptResourceName);
         if (stream == null)
         {
             // script wasn't found :(
@@ -77,46 +111,65 @@ internal class ApplicationUpdate : IApplicationUpdate
         string scriptPath = Path.Combine(Path.GetTempPath(), "UpdateApplication.ps1");
         this.fileSystem.WriteAllTextIntoFile(scriptPath, script);
 
-        // select and download the new version
+        // a status file of a previous update must not be reported again
+        if (this.fileSystem.FileExists(this.StatusFilePath))
+        {
+            this.fileSystem.FileDelete(this.StatusFilePath);
+        }
+
+        // select the new version, for dry run the current version is re-installed
         var asset = this.newRelease?.Assets.FirstOrDefault(x => x.Name == packageName);
-
-        var assetUrl = asset?.BrowserDownloadUrl ?? "dummy-asset";
-        var targetFolder = Path.GetDirectoryName(this.GetType().Assembly.Location);
-        int processId = Environment.ProcessId;
-        string fileName = Environment.ExpandEnvironmentVariables(
-            @"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe");
-        var arguments = new[]
+        string expectedVersion = dryRun
+            ? this.GetType().GetInformationalVersion()
+            : this.newRelease?.TagName ?? string.Empty;
+        var parameters = new UpdateScriptParameters(
+            scriptPath,
+            asset?.BrowserDownloadUrl ?? "dummy-asset",
+            Path.GetDirectoryName(this.GetType().Assembly.Location)!,
+            Environment.ProcessId,
+            expectedVersion,
+            this.StatusFilePath,
+            this.LogFilePath,
+            dryRun);
+        var info = new ProcessStartInfo(PowerShellPath, BuildScriptArguments(parameters));
+        using var updateProcess = this.process.Start(info);
+        if (updateProcess != null && !updateProcess.WaitForExit(this.WaitTimeMilliseconds))
         {
-            "-ExecutionPolicy Bypass", $"-File \"{scriptPath}\"", $"-assetUrl {assetUrl}",
-            $"-targetFolder \"{targetFolder}\"", $"-processId {processId}", $"-dryRun {(dryRun ? "1" : "0")}"
-        };
-        var info = new ProcessStartInfo(fileName, string.Join(" ", arguments));
-        var updateProcess = this.process.Start(info);
-
-        var exited = updateProcess?.WaitForExit(this.WaitTimeMilliseconds) == true;
-        if (!exited)
-        {
-            // succeed
+            // The script is running and waiting for this application to exit.
+            // The result of the update will be reported after restart, see ReportLastUpdateResult.
             return true;
         }
 
-        // failed - retry with capturing output
-        info.RedirectStandardError = true;
-        info.WindowStyle = ProcessWindowStyle.Hidden;
-        updateProcess = this.process.Start(info);
-        exited = updateProcess?.WaitForExit(this.WaitTimeMilliseconds) == true;
-        if (!exited)
-        {
-            // succeed
-            return true;
-        }
-
-        var exitCode = updateProcess!.ExitCode;
-        var errorOutput = updateProcess.StandardError.ReadToEnd();
+        // The script exited before this application - it failed.
+        var status = this.TryReadStatus();
         var message = string.Format(
-            CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX2, exitCode, errorOutput);
+            CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX3, updateProcess?.ExitCode ?? -1,
+            status?.Message ?? string.Empty, this.LogFilePath);
         this.dialogs.ShowMessageBox(message, Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
         return false;
+    }
+
+    public void ReportLastUpdateResult()
+    {
+        var status = this.TryReadStatus();
+        if (status == null)
+        {
+            return;
+        }
+
+        if (status.Success)
+        {
+            this.dialogs.ShowMessageBox(
+                string.Format(CultureInfo.CurrentUICulture, Resources.Update_SucceededX1, status.Version),
+                Resources.Header_CheckForUpdates, icon: MessageBoxImage.Information);
+            return;
+        }
+
+        this.dialogs.ShowMessageBox(
+            string.Format(
+                CultureInfo.CurrentUICulture, Resources.Update_FailedX3, status.Version, status.Message,
+                status.LogFile ?? this.LogFilePath),
+            Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
     }
 
     [SuppressMessage(
@@ -206,5 +259,36 @@ internal class ApplicationUpdate : IApplicationUpdate
 
         var result = await this.windowManager.ShowDialogAsync(vm);
         return result == true ? selectedPackage : string.Empty;
+    }
+
+    /// <summary>
+    ///     Reads and deletes the status file written by the update script.
+    /// </summary>
+    private UpdateStatus? TryReadStatus()
+    {
+        if (!this.fileSystem.FileExists(this.StatusFilePath))
+        {
+            return null;
+        }
+
+        try
+        {
+            return UpdateStatus.Parse(this.fileSystem.ReadAllTextFromFile(this.StatusFilePath));
+        }
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+        {
+            return null;
+        }
+        finally
+        {
+            try
+            {
+                this.fileSystem.FileDelete(this.StatusFilePath);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                // ignore, the status may be reported again
+            }
+        }
     }
 }

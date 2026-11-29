@@ -523,9 +523,18 @@ Si vous répondez Non", le fichier de sauvegarde sera supprimé."</value>
     <data name="Question_UpdateToVersionX" xml:space="preserve">
     <value>Voulez-vous passer à la version {0} ?</value>
   </data>
-    <data name="Update_ProcessFailedX2" xml:space="preserve">
+    <data name="Update_ProcessFailedX3" xml:space="preserve">
     <value>Le processus de mise à jour a échoué avec le code de sortie {0}.
-Sortie d'erreur: {1}</value>
+{1}
+Pour plus de détails, consultez le fichier de log: {2}</value>
+  </data>
+  <data name="Update_SucceededX1" xml:space="preserve">
+    <value>SimpleAccounting a été mis à jour vers la version {0}.</value>
+  </data>
+  <data name="Update_FailedX3" xml:space="preserve">
+    <value>La mise à jour vers la version {0} a échoué:
+{1}
+Pour plus de détails, consultez le fichier de log: {2}</value>
   </data>
     <data name="CloseYear_TextOptionDescription" xml:space="preserve">
     <value>Texte pour l'ouverture des journalisations</value>

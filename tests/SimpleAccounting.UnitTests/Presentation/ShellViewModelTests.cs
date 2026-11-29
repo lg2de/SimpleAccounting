@@ -58,6 +58,21 @@ public partial class ShellViewModelTests
     }
 
     [WpfFact]
+    public async Task OnActivate_Startup_LastUpdateResultReportedBeforeUpdateCheck()
+    {
+        var sut = CreateSut(out IApplicationUpdate applicationUpdate, out _);
+        sut.ProjectData.Settings.LastUpdateCheck = DateTime.Parse("2001-01-01", CultureInfo.InvariantCulture);
+
+        await ((IActivate)sut).ActivateAsync();
+
+        Received.InOrder(() =>
+        {
+            applicationUpdate.ReportLastUpdateResult();
+            applicationUpdate.GetUpdatePackageAsync(Arg.Any<bool>(), Arg.Any<string>(), Arg.Any<CultureInfo>());
+        });
+    }
+
+    [WpfFact]
     public async Task OnActivate_NewProjectModifiedAfterSave_AutoSaveActive()
     {
         var sut = CreateSut(out IFileSystem fileSystem);
