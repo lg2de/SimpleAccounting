@@ -69,6 +69,35 @@ function Write-Log([string]$message, [switch]$logFileOnly) {
   }
 }
 
+function Show-Application($process) {
+  $handle = $process.MainWindowHandle
+  if ($null -eq $handle -or $handle -eq [IntPtr]::Zero) {
+    return
+  }
+
+  if (-not ("SimpleAccountingUpdate.User32" -as [type])) {
+    Add-Type -Namespace SimpleAccountingUpdate -Name User32 -MemberDefinition @'
+[DllImport("user32.dll")] public static extern bool IsIconic(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+[DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr hWnd);
+[DllImport("user32.dll")] public static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
+'@
+  }
+
+  if ([SimpleAccountingUpdate.User32]::IsIconic($handle)) {
+    $swRestore = 9
+    $null = [SimpleAccountingUpdate.User32]::ShowWindow($handle, $swRestore)
+  }
+
+  # Windows allows changing the foreground window only by the process which received the last input.
+  # The user typed into the console, so pressing the ALT key is simulated to get the permission.
+  $vkMenu = 0x12
+  $keyUp = 2
+  [SimpleAccountingUpdate.User32]::keybd_event($vkMenu, 0, 0, [UIntPtr]::Zero)
+  [SimpleAccountingUpdate.User32]::keybd_event($vkMenu, 0, $keyUp, [UIntPtr]::Zero)
+  $null = [SimpleAccountingUpdate.User32]::SetForegroundWindow($handle)
+}
+
 function Find-Installation {
   $processes = @(Get-Process -Name "SimpleAccounting" -ErrorAction SilentlyContinue | Where-Object { $_.Path })
   $folders = @($processes | ForEach-Object { Split-Path -Parent $_.Path } | Sort-Object -Unique)
@@ -80,8 +109,11 @@ function Find-Installation {
   if ($folders.Count -eq 1) {
     $processIds = @($processes | ForEach-Object { $_.Id })
     Write-Log "Found running application (process $($processIds -join ', ')) in '$($folders[0])', asking it to close..."
-    # The application asks the user to save modified data.
-    $processes | ForEach-Object { $null = $_.CloseMainWindow() }
+    # The application asks the user to save modified data, so it must be visible in front of the console.
+    $processes | ForEach-Object {
+      Show-Application $_
+      $null = $_.CloseMainWindow()
+    }
     return [PSCustomObject]@{ Folder = $folders[0]; ProcessIds = $processIds }
   }
 
@@ -311,7 +343,7 @@ try {
   $exitCode = 1
   $errorMessage = $_.Exception.Message
   Write-Log "ERROR: $errorMessage"
-  Write-Log $_.ScriptStackTrace
+  Write-Log $_.ScriptStackTrace -logFileOnly
   try {
     Write-Status $false $errorMessage
   } catch {
