@@ -85,8 +85,13 @@ BeforeAll {
     return $shell
   }
 
-  function New-ApplicationProcess([string]$folder, [int]$id = $exitedProcessId) {
-    $process = [PSCustomObject]@{ Id = $id; Path = Join-Path $folder "SimpleAccounting.exe" }
+  function New-ApplicationProcess(
+    [string]$folder, [int]$id = $exitedProcessId, [IntPtr]$mainWindowHandle = [IntPtr]::Zero) {
+    $process = [PSCustomObject]@{
+      Id = $id
+      Path = Join-Path $folder "SimpleAccounting.exe"
+      MainWindowHandle = $mainWindowHandle
+    }
     $process | Add-Member -MemberType ScriptMethod -Name CloseMainWindow -Value {
       $global:UpdateTestClosedProcesses += @($this.Id)
       return $true
@@ -166,6 +171,9 @@ Describe "UpdateApplication.ps1" {
       $exitCode | Should -Be 1
       Get-TargetContent "SimpleAccounting.exe" | Should -Be "old application"
       Join-Path $targetFolder "new.txt" | Should -Not -Exist
+      $consoleOutput | Should -Match "ERROR: The package contains version"
+      Get-Log | Should -Match "<ScriptBlock>"
+      $consoleOutput | Should -Not -Match "<ScriptBlock>" -Because "the stack trace is written into the log file only"
     }
 
     It "fails without changes if the download fails" {
@@ -403,6 +411,40 @@ Describe "UpdateApplication.ps1" {
       Get-TargetContent "new.txt" | Should -Be "new"
       $global:UpdateTestClosedProcesses | Should -Be @($exitedProcessId)
       Get-Log | Should -Match "Found running application"
+    }
+
+    It "restores the minimized application window before asking it to close" {
+      # A separate process with a real minimized window represents the application.
+      $windowScript = "Add-Type -AssemblyName System.Windows.Forms; `$f = New-Object Windows.Forms.Form; " +
+        "`$f.Text = 'SimpleAccounting test'; `$f.WindowState = 'Minimized'; `$f.ShowDialog()"
+      $windowProcess = Start-Process -FilePath (Join-Path $PSHOME "powershell.exe") -PassThru `
+        -ArgumentList "-NoProfile -WindowStyle Hidden -Command `"$windowScript`""
+      try {
+        for ($i = 0; $i -lt 100 -and $windowProcess.MainWindowHandle -eq [IntPtr]::Zero; $i++) {
+          Start-Sleep -Milliseconds 100
+          $windowProcess.Refresh()
+        }
+        if ($windowProcess.MainWindowHandle -eq [IntPtr]::Zero) {
+          Set-ItResult -Skipped -Because "windows cannot be created in this environment"
+          return
+        }
+
+        $package = New-Package
+        $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+        $windowHandle = $windowProcess.MainWindowHandle
+        Mock Get-Process {
+          New-ApplicationProcess $installationFolder -mainWindowHandle $windowHandle
+        } -ParameterFilter { $Name -eq "SimpleAccounting" }
+
+        $exitCode = Invoke-AutomaticUpdate @{ assetUrl = $package }
+
+        $exitCode | Should -Be 0
+        $global:UpdateTestClosedProcesses | Should -Be @($exitedProcessId)
+        # the type is defined by the script
+        [SimpleAccountingUpdate.User32]::IsIconic($windowHandle) | Should -BeFalse
+      } finally {
+        Stop-Process -Id $windowProcess.Id -Force -ErrorAction SilentlyContinue
+      }
     }
 
     It "closes all running applications of the same installation" {
