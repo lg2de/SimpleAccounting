@@ -15,4 +15,9 @@ internal interface IApplicationUpdate
     Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion, CultureInfo cultureInfo);
 
     bool StartUpdateProcess(string packageName, bool dryRun);
+
+    /// <summary>
+    ///     Reports the result of the last update process, if available.
+    /// </summary>
+    void ReportLastUpdateResult();
 }

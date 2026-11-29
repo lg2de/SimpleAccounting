@@ -530,9 +530,18 @@ Choosing 'No' will result in the deletion of the backup file.</value>
   <data name="Question_UpdateToVersionX" xml:space="preserve">
     <value>Do you want to update to version {0}?</value>
   </data>
-  <data name="Update_ProcessFailedX2" xml:space="preserve">
+  <data name="Update_ProcessFailedX3" xml:space="preserve">
     <value>The update process failed with exit code {0}.
-Output: {1}</value>
+{1}
+For details see log file: {2}</value>
+  </data>
+  <data name="Update_SucceededX1" xml:space="preserve">
+    <value>SimpleAccounting was updated to version {0}.</value>
+  </data>
+  <data name="Update_FailedX3" xml:space="preserve">
+    <value>The update to version {0} failed:
+{1}
+For details see log file: {2}</value>
   </data>
   <data name="CloseYear_TextOptionDescription" xml:space="preserve">
     <value>Text for opening bookings</value>

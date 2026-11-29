@@ -259,6 +259,9 @@ internal class ShellViewModel : Screen
 
     private async Task CheckForUpdateAfterStartAsync()
     {
+        // The application may have been restarted by the update process.
+        this.applicationUpdate.ReportLastUpdateResult();
+
         var lastCheckTimeout = this.clock.Now() - this.ProjectData.Settings.LastUpdateCheck;
         if (lastCheckTimeout > TimeSpan.FromDays(1))
         {
