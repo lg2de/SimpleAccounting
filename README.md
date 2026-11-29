@@ -67,6 +67,29 @@ Extract the ZIP archive into your preferred destination directory.
 
 Start `SimpleAccounting.exe`.
 
+## Update
+
+The application checks for new versions after start and updates itself on request.
+
+If the update from within the application does not work, e.g. with older versions,
+you can update an existing installation with the following PowerShell command.
+Start SimpleAccounting first (or open PowerShell in the installation folder),
+then copy the command into a PowerShell window and execute it:
+
+```powershell
+$s = "$env:TEMP\UpdateApplication.ps1"; [Net.ServicePointManager]::SecurityProtocol = 'Tls12'; irm https://raw.githubusercontent.com/lg2de/SimpleAccounting/main/src/SimpleAccounting/Scripts/UpdateApplication.ps1 -OutFile $s; powershell -NoProfile -ExecutionPolicy Bypass -File $s
+```
+
+The script
+
+* finds the installation by the running application (or in the current folder),
+* closes the application (you will be asked to save modified data),
+* downloads the latest release package matching your installation (self-contained or small),
+* asks for administrator permission if required to update the installation folder,
+* and restarts the application, which reports the result.
+
+All steps are logged into `%TEMP%\SimpleAccounting-Update.log`.
+
 ## Contribution
 
 Contributions are welcome!
