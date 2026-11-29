@@ -1,6 +1,7 @@
 ﻿<#
   Updates an installation of SimpleAccounting.
   The script is started by the application (see ApplicationUpdate.cs).
+  It is tested by tests/Scripts/UpdateApplication.Tests.ps1.
 
   Steps:
   1. wait for the application to exit
@@ -33,21 +34,29 @@ param (
 
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue" # progress bar slows down downloads significantly
+# All messages are shown in the console as information, see Write-Log.
+$InformationPreference = "Continue"
 $applicationFileName = "SimpleAccounting.exe"
+$scriptArguments = ($PSBoundParameters.GetEnumerator() | ForEach-Object { "-$($_.Key) '$($_.Value)'" }) -join " "
+$logEnabled = $false
 
 function Start-Logging {
   try {
-    Start-Transcript -LiteralPath $logFile -Force | Out-Null
+    $header = "SimpleAccounting update started by $env:USERNAME on $env:COMPUTERNAME" +
+      " with PowerShell $($PSVersionTable.PSVersion) and arguments: $scriptArguments"
+    Set-Content -LiteralPath $logFile -Value $header -Encoding UTF8
+    $script:logEnabled = $true
   } catch {
-    Write-Host "Logging into '$logFile' failed: $($_.Exception.Message)"
+    Write-Information "Logging into '$logFile' is not possible: $($_.Exception.Message)"
   }
 }
 
-function Stop-Logging {
-  try {
-    Stop-Transcript | Out-Null
-  } catch {
-    # logging was not started
+function Write-Log([string]$message) {
+  Write-Information $message
+  if ($script:logEnabled) {
+    # logging must never break the update
+    $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $message"
+    Add-Content -LiteralPath $logFile -Value $line -Encoding UTF8 -ErrorAction SilentlyContinue
   }
 }
 
@@ -82,11 +91,11 @@ function Test-WriteAccess([string]$path) {
 }
 
 function Copy-Files([string]$source, [string]$destination) {
-  Write-Host "Copying files from '$source' into '$destination'..."
+  Write-Log "Copying files from '$source' into '$destination'..."
   # retries handle files which are still locked shortly after the application exited
   $output = & robocopy.exe $source $destination /E /R:10 /W:1 /NP /NFL /NDL /NJH
   $robocopyExitCode = $LASTEXITCODE
-  $output | ForEach-Object { Write-Host $_ }
+  $output | Where-Object { $_ } | ForEach-Object { Write-Log $_ }
   if ($robocopyExitCode -ge 8) {
     throw "Copying the files failed (robocopy exit code $robocopyExitCode)."
   }
@@ -122,18 +131,18 @@ function Install-Files([string]$source) {
     PassThru = $true
   }
   if ($needsElevation) {
-    Write-Host "Installing in separate process as administrator..."
+    Write-Log "Installing in separate process as administrator..."
     $startParameters.Verb = "RunAs"
   } else {
-    Write-Host "Installing in separate process..."
+    Write-Log "Installing in separate process..."
   }
 
   $process = Start-Process @startParameters
 
   if (Test-Path -LiteralPath $installLogFile) {
-    Write-Host "----- log of installation process -----"
-    Get-Content -LiteralPath $installLogFile | ForEach-Object { Write-Host $_ }
-    Write-Host "----- end of log of installation process -----"
+    Write-Log "----- log of installation process -----"
+    Get-Content -LiteralPath $installLogFile | ForEach-Object { Write-Log $_ }
+    Write-Log "----- end of log of installation process -----"
   }
 
   if ($process.ExitCode -ne 0) {
@@ -165,10 +174,8 @@ if ($installOnly) {
   try {
     Copy-Files $stagingFolder $targetFolder
   } catch {
-    Write-Host "ERROR: $($_.Exception.Message)"
+    Write-Log "ERROR: $($_.Exception.Message)"
     $exitCode = 1
-  } finally {
-    Stop-Logging
   }
 
   exit $exitCode
@@ -182,8 +189,7 @@ $exitCode = 0
 $applicationExited = $false
 $workFolder = Join-Path $env:TEMP ("SimpleAccounting-Update-" + [System.IO.Path]::GetRandomFileName())
 try {
-  Write-Host "Updating SimpleAccounting in '$targetFolder' to version '$expectedVersion'..."
-  Write-Host "PowerShell version $($PSVersionTable.PSVersion)"
+  Write-Log "Updating SimpleAccounting in '$targetFolder' to version '$expectedVersion'..."
   Add-Type -AssemblyName System.IO.Compression.FileSystem
 
   Remove-Item -LiteralPath $statusFile -ErrorAction SilentlyContinue
@@ -192,7 +198,7 @@ try {
   $null = New-Item -ItemType Directory -Path $packageFolder -Force
 
   if ($processId -gt 0) {
-    Write-Host "Waiting for application (process $processId) to finish..."
+    Write-Log "Waiting for application (process $processId) to finish..."
     Wait-Process -Id $processId -Timeout 120 -ErrorAction SilentlyContinue
     if (Get-Process -Id $processId -ErrorAction SilentlyContinue) {
       throw "The application (process $processId) is still running."
@@ -201,18 +207,18 @@ try {
   $applicationExited = $true
 
   if ($dryRun -eq 1) {
-    Write-Host "Simulating download by packaging the current installation..."
+    Write-Log "Simulating download by packaging the current installation..."
     [System.IO.Compression.ZipFile]::CreateFromDirectory($targetFolder, $packageFile)
   } else {
-    Write-Host "Download new release from '$assetUrl'..."
+    Write-Log "Download new release from '$assetUrl'..."
     Invoke-WebRequest -Uri $assetUrl -OutFile $packageFile -UseBasicParsing
   }
 
-  Write-Host "Extracting package..."
+  Write-Log "Extracting package..."
   [System.IO.Compression.ZipFile]::ExtractToDirectory($packageFile, $packageFolder)
 
   $packageVersion = Get-ApplicationVersion $packageFolder
-  Write-Host "The package contains version '$packageVersion'."
+  Write-Log "The package contains version '$packageVersion'."
   if ($expectedVersion -and $packageVersion -ne $expectedVersion) {
     throw "The package contains version '$packageVersion' instead of the expected version '$expectedVersion'."
   }
@@ -224,30 +230,29 @@ try {
     throw "After installation, the application has version '$installedVersion' instead of '$packageVersion'."
   }
 
-  Write-Host "Update to version '$installedVersion' succeeded."
+  Write-Log "Update to version '$installedVersion' succeeded."
   Write-Status $true ""
 } catch {
   $exitCode = 1
   $errorMessage = $_.Exception.Message
-  Write-Host "ERROR: $errorMessage"
-  Write-Host $_.ScriptStackTrace
+  Write-Log "ERROR: $errorMessage"
+  Write-Log $_.ScriptStackTrace
   try {
     Write-Status $false $errorMessage
   } catch {
-    Write-Host "Writing status file '$statusFile' failed: $($_.Exception.Message)"
+    Write-Log "Writing status file '$statusFile' failed: $($_.Exception.Message)"
   }
 } finally {
   Remove-Item -LiteralPath $workFolder -Recurse -Force -ErrorAction SilentlyContinue
 }
 
 if ($applicationExited -and -not $noRestart) {
-  Write-Host "Re-starting application..."
+  Write-Log "Re-starting application..."
   try {
     # The application reports the result of the update based on the status file.
     Start-Process -FilePath (Join-Path $targetFolder $applicationFileName) -WorkingDirectory $targetFolder
   } catch {
-    Write-Host "ERROR: Re-starting application failed: $($_.Exception.Message)"
-    Stop-Logging
+    Write-Log "ERROR: Re-starting application failed: $($_.Exception.Message)"
     if ($exitCode -eq 0) {
       Show-Error "The application was updated, but could not be started: $($_.Exception.Message)"
     } else {
@@ -256,5 +261,4 @@ if ($applicationExited -and -not $noRestart) {
   }
 }
 
-Stop-Logging
 exit $exitCode

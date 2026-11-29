@@ -81,7 +81,7 @@ public class ApplicationUpdateTests
     public void BuildScriptArguments_PathsWithSpaces_AllValuesQuoted()
     {
         var parameters = new UpdateScriptParameters(
-            @"C:\Temp Folder\script.ps1", "https://host/file.zip", @"C:\Program Files\SimpleAccounting", 42,
+            @"C:\Temp Folder\script.ps1", new Uri("https://host/file.zip"), @"C:\Program Files\SimpleAccounting", 42,
             "2.1.0", @"C:\Temp Folder\status.json", @"C:\Temp Folder\update.log", DryRun: false);
 
         var arguments = ApplicationUpdate.BuildScriptArguments(parameters);
@@ -94,14 +94,53 @@ public class ApplicationUpdateTests
     }
 
     [Fact]
-    public void BuildScriptArguments_NoExpectedVersion_ParameterOmitted()
+    public void BuildScriptArguments_DryRunWithoutAssetAndVersion_ParametersOmitted()
     {
         var parameters = new UpdateScriptParameters(
-            "script.ps1", "url", "target", 42, string.Empty, "status.json", "update.log", DryRun: true);
+            "script.ps1", AssetUrl: null, "target", 42, string.Empty, "status.json", "update.log", DryRun: true);
 
         var arguments = ApplicationUpdate.BuildScriptArguments(parameters);
 
-        arguments.Should().NotContain("-expectedVersion").And.Contain("-dryRun 1");
+        arguments.Should().NotContain("-expectedVersion").And.NotContain("-assetUrl").And.Contain("-dryRun 1");
+    }
+
+    [Fact]
+    public void ReportLastUpdateResult_StatusFileNotReadable_NothingReportedAndDeletionTried()
+    {
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        fileSystem.FileExists("C:\\status.json").Returns(true);
+        fileSystem.ReadAllTextFromFile("C:\\status.json").Returns(_ => throw new IOException("locked"));
+        var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, null!)
+        {
+            StatusFilePath = "C:\\status.json"
+        };
+
+        sut.Invoking(x => x.ReportLastUpdateResult()).Should().NotThrow();
+
+        dialogs.ReceivedCalls().Should().BeEmpty();
+        fileSystem.Received(1).FileDelete("C:\\status.json");
+    }
+
+    [CulturedFact(["en"])]
+    public void ReportLastUpdateResult_StatusFileNotDeletable_ResultReported()
+    {
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        fileSystem.FileExists("C:\\status.json").Returns(true);
+        fileSystem.ReadAllTextFromFile("C:\\status.json").Returns(
+            """{ "Success": true, "Version": "2.1.0", "Message": "", "LogFile": "C:\\update.log" }""");
+        fileSystem.When(x => x.FileDelete("C:\\status.json")).Throw(new UnauthorizedAccessException());
+        var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, null!)
+        {
+            StatusFilePath = "C:\\status.json"
+        };
+
+        sut.Invoking(x => x.ReportLastUpdateResult()).Should().NotThrow();
+
+        dialogs.Received(1).ShowMessageBox(
+            Arg.Is<string>(s => s.Contains("2.1.0", StringComparison.InvariantCulture)),
+            Resources.Header_CheckForUpdates, icon: MessageBoxImage.Information);
     }
 
     [Fact]
@@ -353,6 +392,7 @@ public class ApplicationUpdateTests
                 i.FileName.EndsWith("powershell.exe")
                 && i.Arguments.Contains("-File \"")
                 && i.Arguments.Contains("-targetFolder \"")
+                && i.Arguments.Contains("-assetUrl \"https://github.com/download/package-name.zip\"")
                 && i.Arguments.Contains("-expectedVersion \"2.1\"")
                 && i.Arguments.Contains("-statusFile \"C:\\status.json\"")
                 && i.Arguments.Contains("-logFile \"C:\\update.log\"")

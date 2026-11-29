@@ -70,14 +70,22 @@ internal class ApplicationUpdate : IApplicationUpdate
             "-NoProfile",
             "-NonInteractive",
             "-ExecutionPolicy Bypass",
-            $"-File \"{parameters.ScriptPath}\"",
-            $"-assetUrl \"{parameters.AssetUrl}\"",
+            $"-File \"{parameters.ScriptPath}\""
+        };
+
+        if (parameters.AssetUrl != null)
+        {
+            arguments.Add($"-assetUrl \"{parameters.AssetUrl.AbsoluteUri}\"");
+        }
+
+        arguments.AddRange(
+        [
             $"-targetFolder \"{parameters.TargetFolder}\"",
             $"-processId {parameters.ProcessId}",
             $"-statusFile \"{parameters.StatusFile}\"",
             $"-logFile \"{parameters.LogFile}\"",
             $"-dryRun {(parameters.DryRun ? "1" : "0")}"
-        };
+        ]);
 
         if (!string.IsNullOrEmpty(parameters.ExpectedVersion))
         {
@@ -124,7 +132,7 @@ internal class ApplicationUpdate : IApplicationUpdate
             : this.newRelease?.TagName ?? string.Empty;
         var parameters = new UpdateScriptParameters(
             scriptPath,
-            asset?.BrowserDownloadUrl ?? "dummy-asset",
+            asset == null ? null : new Uri(asset.BrowserDownloadUrl),
             Path.GetDirectoryName(this.GetType().Assembly.Location)!,
             Environment.ProcessId,
             expectedVersion,

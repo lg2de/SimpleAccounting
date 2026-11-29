@@ -14,6 +14,8 @@ using Xunit;
 /// <summary>
 ///     Executes the real update script (UpdateApplication.ps1) with Windows PowerShell
 ///     against temporary folders and local packages.
+///     It verifies the contract between application and script (arguments and status file).
+///     The behavior of the script in detail is tested by Pester, see tests/Scripts.
 /// </summary>
 public sealed class UpdateScriptTests : IDisposable
 {
@@ -68,7 +70,7 @@ public sealed class UpdateScriptTests : IDisposable
     {
         string package = this.CreatePackage();
 
-        int exitCode = this.RunScript(new Uri(package).AbsoluteUri, CurrentApplicationVersion);
+        int exitCode = this.RunScript(new Uri(package), CurrentApplicationVersion);
 
         var status = this.ReadStatus();
         status.Success.Should().BeTrue(status.Message);
@@ -90,7 +92,7 @@ public sealed class UpdateScriptTests : IDisposable
         string package = this.CreatePackage();
 
         int exitCode = this.RunScript(
-            new Uri(package).AbsoluteUri, CurrentApplicationVersion, additionalArguments: "-forceInstallProcess");
+            new Uri(package), CurrentApplicationVersion, additionalArguments: "-forceInstallProcess");
 
         var status = this.ReadStatus();
         status.Success.Should().BeTrue(status.Message);
@@ -104,7 +106,7 @@ public sealed class UpdateScriptTests : IDisposable
     {
         string package = this.CreatePackage();
 
-        int exitCode = this.RunScript(new Uri(package).AbsoluteUri, "99.9.9");
+        int exitCode = this.RunScript(new Uri(package), "99.9.9");
 
         var status = this.ReadStatus();
         status.Success.Should().BeFalse();
@@ -116,40 +118,11 @@ public sealed class UpdateScriptTests : IDisposable
     }
 
     [Fact]
-    public void Update_DownloadFails_TargetUnchangedAndFailureReported()
-    {
-        string missingPackage = Path.Combine(this.workFolder, "missing.zip");
-
-        int exitCode = this.RunScript(new Uri(missingPackage).AbsoluteUri, CurrentApplicationVersion);
-
-        var status = this.ReadStatus();
-        status.Success.Should().BeFalse();
-        exitCode.Should().NotBe(0);
-        status.Message.Should().NotBeNullOrWhiteSpace();
-        File.ReadAllText(Path.Combine(this.targetFolder, ApplicationFileName)).Should().Be("old application");
-        File.ReadAllText(this.logFile).Should().Contain(status.Message);
-    }
-
-    [Fact]
-    public void Update_InvalidPackage_TargetUnchangedAndFailureReported()
-    {
-        string package = Path.Combine(this.workFolder, "invalid.zip");
-        File.WriteAllText(package, "this is not a zip file");
-
-        int exitCode = this.RunScript(new Uri(package).AbsoluteUri, CurrentApplicationVersion);
-
-        var status = this.ReadStatus();
-        status.Success.Should().BeFalse();
-        exitCode.Should().NotBe(0);
-        File.ReadAllText(Path.Combine(this.targetFolder, ApplicationFileName)).Should().Be("old application");
-    }
-
-    [Fact]
     public void Update_DryRun_CurrentInstallationReinstalledAndSuccessReported()
     {
         File.Copy(CurrentApplicationPath, Path.Combine(this.targetFolder, ApplicationFileName), overwrite: true);
 
-        int exitCode = this.RunScript("dummy-asset", CurrentApplicationVersion, dryRun: true);
+        int exitCode = this.RunScript(assetUrl: null, CurrentApplicationVersion, dryRun: true);
 
         var status = this.ReadStatus();
         status.Success.Should().BeTrue(status.Message);
@@ -172,7 +145,7 @@ public sealed class UpdateScriptTests : IDisposable
     }
 
     private int RunScript(
-        string assetUrl, string expectedVersion, bool dryRun = false, string additionalArguments = "")
+        Uri assetUrl, string expectedVersion, bool dryRun = false, string additionalArguments = "")
     {
         // use a process which has already exited as "application" to wait for
         using var finishedProcess = Process.Start(
