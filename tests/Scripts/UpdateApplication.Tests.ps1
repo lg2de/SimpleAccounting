@@ -49,7 +49,8 @@ BeforeAll {
       $arguments[$key] = $parameters[$key]
     }
 
-    $null = & $scriptPath @arguments
+    # the console output (information stream) is captured to verify what the user sees
+    $script:consoleOutput = & $scriptPath @arguments 6>&1 | Out-String
     return $LASTEXITCODE
   }
 
@@ -148,6 +149,10 @@ Describe "UpdateApplication.ps1" {
         Should -BeLike "$referenceVersion*"
       Get-Log | Should -Match "Download new release"
       Get-Log | Should -Match "succeeded"
+      $consoleOutput | Should -Match "succeeded"
+      # robocopy prints separator lines
+      Get-Log | Should -Match "-{20,}"
+      $consoleOutput | Should -Not -Match "-{20,}" -Because "the output of robocopy is written into the log file only"
     }
 
     It "fails without changes if the package contains unexpected version" {
@@ -250,6 +255,7 @@ Describe "UpdateApplication.ps1" {
       $exitCode | Should -Be 0
       Get-TargetContent "new.txt" | Should -Be "new"
       Get-Log | Should -Match "installation log"
+      $consoleOutput | Should -Not -Match "installation log" -Because "details are written into the log file only"
       Should -Invoke Start-Process -Times 1 -Exactly -ParameterFilter {
         $arguments = $ArgumentList -join " "
         $FilePath -like "*powershell.exe" -and
