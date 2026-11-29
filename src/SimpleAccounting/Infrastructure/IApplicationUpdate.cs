@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 /// </summary>
 internal interface IApplicationUpdate
 {
-    Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion);
+    Task<string> GetUpdatePackageAsync(bool userInvoked);
 
     bool StartUpdateProcess(string packageName, bool dryRun);
 

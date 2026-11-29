@@ -518,6 +518,10 @@ Mit 'Nein' wird diese Sicherung gelöscht.</value>
   <data name="Question_UpdateToVersionX" xml:space="preserve">
     <value>Wollen Sie auf die neue Version {0} aktualisieren?</value>
   </data>
+  <data name="Update_ProcessFailedX2" xml:space="preserve">
+    <value>Der Aktualisierungsprozess ist mit dem Fehlercode {0} fehlgeschlagen.
+Details siehe Protokolldatei: {1}</value>
+  </data>
   <data name="Update_ProcessFailedX3" xml:space="preserve">
     <value>Der Aktualisierungsprozess ist mit dem Fehlercode {0} fehlgeschlagen.
 {1}
@@ -530,6 +534,11 @@ Details siehe Protokolldatei: {2}</value>
     <value>Die Aktualisierung auf Version {0} ist fehlgeschlagen:
 {1}
 Details siehe Protokolldatei: {2}</value>
+  </data>
+  <data name="Update_FailedX2" xml:space="preserve">
+    <value>Die Aktualisierung ist fehlgeschlagen:
+{0}
+Details siehe Protokolldatei: {1}</value>
   </data>
   <data name="CloseYear_TextOptionDescription" xml:space="preserve">
     <value>Text für die Eröffnungsbuchungen</value>

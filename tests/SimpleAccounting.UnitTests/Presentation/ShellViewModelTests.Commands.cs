@@ -823,7 +823,7 @@ public partial class ShellViewModelTests
                 Arg.Any<MessageBoxResult>())
             .Returns(MessageBoxResult.No);
         sut.ProjectData.IsModified = true;
-        applicationUpdate.GetUpdatePackageAsync(userInvoked: true, Arg.Any<string>())
+        applicationUpdate.GetUpdatePackageAsync(userInvoked: true)
             .Returns("package-name.zip");
         applicationUpdate.StartUpdateProcess("package-name.zip", dryRun: false).Returns(true);
         var monitor = sut.Monitor();
@@ -839,7 +839,7 @@ public partial class ShellViewModelTests
     public async Task HelpCheckForUpdateCommand_NoUpdateAvailable_UpdateProcessNotStarted()
     {
         var sut = CreateSut(out IApplicationUpdate applicationUpdate, out _);
-        applicationUpdate.GetUpdatePackageAsync(userInvoked: false, Arg.Any<string>())
+        applicationUpdate.GetUpdatePackageAsync(userInvoked: false)
             .Returns("false");
 
         await sut.Awaiting(x => x.HelpCheckForUpdateCommand.ExecuteAsync(null)).Should()
@@ -852,7 +852,7 @@ public partial class ShellViewModelTests
     public async Task HelpCheckForUpdateCommand_UserDoesNotWantToSave_UpdateProcessNotStarted()
     {
         var sut = CreateSut(out IApplicationUpdate applicationUpdate, out _);
-        applicationUpdate.GetUpdatePackageAsync(userInvoked: false, Arg.Any<string>())
+        applicationUpdate.GetUpdatePackageAsync(userInvoked: false)
             .Returns("true");
         sut.ProjectData.IsModified = true;
 

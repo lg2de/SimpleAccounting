@@ -6,11 +6,14 @@
   It can also be used stand-alone to update an existing installation, e.g. by a one-liner from the web page.
   Without target folder, the installation is detected by the running application or in the current folder.
   Without asset URL, the latest release package matching the installation is downloaded.
+  Without expected version, the package is installed only if it is newer than the installation
+  (or if the version of the installation is unknown).
 
   Steps:
   1. wait for the application to exit (detected applications are asked to close)
   2. download the package (or package the current installation for a dry run)
   3. extract the package into a staging folder and verify the contained version
+     (without expected version: skip steps 4 to 6 if the installation is up to date)
   4. copy the files into the installation folder (in a separate elevated process if required)
   5. verify the installed version
   6. write the result into the status file which is evaluated by the application on next start
@@ -23,10 +26,16 @@ param (
   [string]$targetFolder,
   # the package to be installed, latest release if not specified
   [string]$assetUrl,
+  # the application process to wait for, detected with the installation folder if not specified
   [int]$processId,
+  # the version contained in the package, the package must be newer than the installation if not specified
+  # (or the version of the installation is unknown)
   [string]$expectedVersion,
+  # the file to write the result into, evaluated by the application on next start
   [string]$statusFile = (Join-Path $env:TEMP "SimpleAccounting-UpdateStatus.json"),
+  # the file to log all steps into
   [string]$logFile = (Join-Path $env:TEMP "SimpleAccounting-Update.log"),
+  # 1 to re-install the current installation instead of downloading a package
   [int]$dryRun,
   # for testing: do not restart the application
   [switch]$noRestart,
@@ -153,6 +162,61 @@ function Get-ApplicationVersion([string]$folder) {
   return ($version -split '\+')[0]
 }
 
+function ConvertTo-ApplicationVersion([string]$text) {
+  $elements = $text -split '-', 2
+  $main = $null
+  if (-not [Version]::TryParse($elements[0], [ref]$main)) {
+    return $null
+  }
+
+  $preRelease = ""
+  if ($elements.Count -gt 1) {
+    $preRelease = $elements[1]
+  }
+
+  return [PSCustomObject]@{ Main = $main; PreRelease = $preRelease }
+}
+
+function Compare-ApplicationVersion([string]$first, [string]$second) {
+  # compares versions like "2.1.0" or "2.1.0-beta1" in the same way as GithubReleaseExtensions.cs
+  # returns nothing if one of the versions cannot be parsed
+  $firstVersion = ConvertTo-ApplicationVersion $first
+  $secondVersion = ConvertTo-ApplicationVersion $second
+  if ($null -eq $firstVersion -or $null -eq $secondVersion) {
+    return $null
+  }
+
+  $result = $firstVersion.Main.CompareTo($secondVersion.Main)
+  if ($result -ne 0) {
+    return [Math]::Sign($result)
+  }
+
+  $firstPreRelease = $firstVersion.PreRelease
+  $secondPreRelease = $secondVersion.PreRelease
+  if ($firstPreRelease -ceq $secondPreRelease) {
+    return 0
+  }
+
+  # the release is greater than any of its pre-releases
+  if (-not $firstPreRelease) {
+    return 1
+  }
+
+  if (-not $secondPreRelease) {
+    return -1
+  }
+
+  # compare numbers numerically, e.g. "beta10" is greater than "beta9"
+  $firstMatch = [regex]::Match($firstPreRelease, '^(.*?)([0-9]+)$')
+  $secondMatch = [regex]::Match($secondPreRelease, '^(.*?)([0-9]+)$')
+  if ($firstMatch.Success -and $secondMatch.Success -and
+    $firstMatch.Groups[1].Value -ceq $secondMatch.Groups[1].Value) {
+    return ([int]$firstMatch.Groups[2].Value).CompareTo([int]$secondMatch.Groups[2].Value)
+  }
+
+  return [Math]::Sign([string]::CompareOrdinal($firstPreRelease, $secondPreRelease))
+}
+
 function Test-WriteAccess([string]$path) {
   try {
     if (-not (Test-Path -LiteralPath $path)) {
@@ -247,8 +311,13 @@ function Write-Status([bool]$success, [string]$message) {
 
 function Show-Error([string]$message) {
   $shell = New-Object -ComObject "WScript.Shell"
-  $text = "$message`n`nDetails see log file:`n$logFile"
+  $text = "$message`n`nFor details see log file:`n$logFile"
   $shell.Popup($text, 0, "SimpleAccounting update failed", 16) | Out-Null
+}
+
+# ----- dot-sourcing (e.g. by tests) defines the functions only -----
+if ($MyInvocation.InvocationName -eq ".") {
+  return
 }
 
 # ----- installation process (invoked by Install-Files) -----
@@ -271,6 +340,7 @@ $exitCode = 0
 # The application is restarted only after it was exited.
 # Otherwise, the still running application reports the failure itself.
 $applicationExited = $false
+$updated = $false
 $workFolder = Join-Path $env:TEMP ("SimpleAccounting-Update-" + [System.IO.Path]::GetRandomFileName())
 $packageVersion = ""
 try {
@@ -331,15 +401,30 @@ try {
     throw "The package contains version '$packageVersion' instead of the expected version '$expectedVersion'."
   }
 
-  Install-Files $packageFolder
-
-  $installedVersion = Get-ApplicationVersion $targetFolder
-  if ($installedVersion -ne $packageVersion) {
-    throw "After installation, the application has version '$installedVersion' instead of '$packageVersion'."
+  # Without expected version (e.g. latest release), an older or the same version must not be installed.
+  # The installation may be up to date already or contain a newer pre-release.
+  # If the version of the installation is unknown, the package is installed.
+  $comparison = $null
+  if (-not $expectedVersion -and $dryRun -ne 1 -and
+    (Test-Path -LiteralPath (Join-Path $targetFolder $applicationFileName))) {
+    $previousVersion = Get-ApplicationVersion $targetFolder
+    $comparison = Compare-ApplicationVersion $packageVersion $previousVersion
   }
 
-  Write-Log "Update to version '$installedVersion' succeeded."
-  Write-Status $true ""
+  if ($null -ne $comparison -and $comparison -le 0) {
+    Write-Log "The installed version '$previousVersion' is up to date, nothing to update."
+  } else {
+    Install-Files $packageFolder
+
+    $installedVersion = Get-ApplicationVersion $targetFolder
+    if ($installedVersion -ne $packageVersion) {
+      throw "After installation, the application has version '$installedVersion' instead of '$packageVersion'."
+    }
+
+    $updated = $true
+    Write-Log "Update to version '$installedVersion' succeeded."
+    Write-Status $true ""
+  }
 } catch {
   $exitCode = 1
   $errorMessage = $_.Exception.Message
@@ -361,10 +446,12 @@ if ($applicationExited -and -not $noRestart) {
     Start-Process -FilePath (Join-Path $targetFolder $applicationFileName) -WorkingDirectory $targetFolder
   } catch {
     Write-Log "ERROR: Re-starting application failed: $($_.Exception.Message)"
-    if ($exitCode -eq 0) {
+    if ($exitCode -ne 0) {
+      Show-Error $errorMessage
+    } elseif ($updated) {
       Show-Error "The application was updated, but could not be started: $($_.Exception.Message)"
     } else {
-      Show-Error $errorMessage
+      Show-Error "The application could not be started: $($_.Exception.Message)"
     }
   }
 }

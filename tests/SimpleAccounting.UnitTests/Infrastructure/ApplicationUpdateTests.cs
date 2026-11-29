@@ -7,6 +7,7 @@ namespace lg2de.SimpleAccounting.UnitTests.Infrastructure;
 using System;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Windows;
 using lg2de.SimpleAccounting.Abstractions;
 using lg2de.SimpleAccounting.Infrastructure;
@@ -27,10 +28,13 @@ public class ApplicationUpdateTests
             .Returns(Process.Start(new ProcessStartInfo("cmd.exe", "/c exit 5") { CreateNoWindow = true }));
         var sut = new ApplicationUpdate(dialogs, null!, fileSystem, processApi, null!, Substitute.For<IClock>())
         {
-            WaitTimeMilliseconds = 5000, StatusFilePath = "C:\\status.json", LogFilePath = "C:\\update.log"
+            WaitTimeMilliseconds = 5000,
+            StatusFilePath = "C:\\status.json",
+            LogFilePath = "C:\\update.log",
+            CurrentVersion = "2.0"
         };
         var releases = GithubReleaseExtensionTests.CreateRelease("2.1", "SimpleAccounting.zip");
-        sut.AskForUpdate(userInvoked: false, releases, "2.0");
+        sut.AskForUpdate(userInvoked: false, releases);
         fileSystem.FileExists("C:\\status.json").Returns(false, true);
         fileSystem.ReadAllTextFromFile("C:\\status.json").Returns(
             """{ "Success": false, "Version": "2.1", "Message": "download failed", "LogFile": "C:\\update.log" }""");
@@ -65,7 +69,8 @@ public class ApplicationUpdateTests
         dialogs.Received(1).ShowMessageBox(
             Arg.Is<string>(s =>
                 s.Contains("code 5.", StringComparison.InvariantCulture)
-                && s.Contains("C:\\update.log", StringComparison.InvariantCulture)),
+                && s.Contains("C:\\update.log", StringComparison.InvariantCulture)
+                && s.Split('\n', StringSplitOptions.None).All(line => line.Trim().Length > 0)),
             Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
     }
 
@@ -86,11 +91,12 @@ public class ApplicationUpdateTests
             WaitTimeMilliseconds = 0,
             StatusFilePath = "C:\\status.json",
             LogFilePath = "C:\\update.log",
-            ApplicationFolder = "C:\\App"
+            ApplicationFolder = "C:\\App",
+            CurrentVersion = "2.0"
         };
         fileSystem.FileExists("C:\\status.json").Returns(true);
         var releases = GithubReleaseExtensionTests.CreateRelease("2.1", "SimpleAccounting.zip");
-        var packageName = sut.AskForUpdate(userInvoked: false, releases, "2.0");
+        var packageName = sut.AskForUpdate(userInvoked: false, releases);
 
         sut.StartUpdateProcess(packageName, dryRun: false).Should().BeTrue();
 
@@ -115,6 +121,28 @@ public class ApplicationUpdateTests
         dialogs.DidNotReceive().ShowMessageBox(
             Arg.Any<string>(), Arg.Any<string>(), Arg.Any<MessageBoxButton>(), MessageBoxImage.Error,
             Arg.Any<MessageBoxResult>());
+    }
+
+    [Fact]
+    public void StartUpdateProcess_DryRun_CurrentVersionReinstalled()
+    {
+        var fileSystem = Substitute.For<IFileSystem>();
+        var processApi = Substitute.For<IProcess>();
+        processApi.Start(Arg.Any<ProcessStartInfo>())
+            .Returns(Process.Start(new ProcessStartInfo("cmd.exe", "/c ping 127.0.0.1") { CreateNoWindow = true }));
+        var sut = new ApplicationUpdate(
+            Substitute.For<IDialogs>(), null!, fileSystem, processApi, null!, Substitute.For<IClock>())
+        {
+            WaitTimeMilliseconds = 0, CurrentVersion = "9.8.7"
+        };
+
+        sut.StartUpdateProcess(string.Empty, dryRun: true).Should().BeTrue();
+
+        processApi.Received(1).Start(
+            Arg.Is<ProcessStartInfo>(i =>
+                i.Arguments.Contains("-expectedVersion \"9.8.7\"")
+                && i.Arguments.Contains("-dryRun 1")
+                && !i.Arguments.Contains("-assetUrl")));
     }
 
     [Fact]
@@ -159,12 +187,12 @@ public class ApplicationUpdateTests
         fileSystem.FileExists("C:\\App\\coreclr.dll").Returns(runtimeIncluded);
         var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, Substitute.For<IClock>())
         {
-            ApplicationFolder = "C:\\App"
+            ApplicationFolder = "C:\\App", CurrentVersion = "2.0"
         };
         var releases = GithubReleaseExtensionTests.CreateRelease(
             "2.1", "SimpleAccounting.zip", "SimpleAccounting-self-contained.zip");
 
-        var result = sut.AskForUpdate(userInvoked: false, releases, "2.0");
+        var result = sut.AskForUpdate(userInvoked: false, releases);
 
         result.Should().Be(expectedPackage);
         dialogs.Received(1).ShowMessageBox(
@@ -182,10 +210,13 @@ public class ApplicationUpdateTests
                 Arg.Any<MessageBoxResult>())
             .Returns(MessageBoxResult.No);
         var sut = new ApplicationUpdate(
-            dialogs, null!, Substitute.For<IFileSystem>(), null!, null!, Substitute.For<IClock>());
+            dialogs, null!, Substitute.For<IFileSystem>(), null!, null!, Substitute.For<IClock>())
+        {
+            CurrentVersion = "2.0"
+        };
         var releases = GithubReleaseExtensionTests.CreateRelease("2.1", "SimpleAccounting.zip");
 
-        var result = sut.AskForUpdate(userInvoked: false, releases, "2.0");
+        var result = sut.AskForUpdate(userInvoked: false, releases);
 
         result.Should().BeEmpty();
     }
@@ -201,11 +232,11 @@ public class ApplicationUpdateTests
         fileSystem.FileExists("C:\\App\\coreclr.dll").Returns(true);
         var sut = new ApplicationUpdate(dialogs, null!, fileSystem, null!, null!, Substitute.For<IClock>())
         {
-            ApplicationFolder = "C:\\App"
+            ApplicationFolder = "C:\\App", CurrentVersion = "2.0"
         };
         var releases = GithubReleaseExtensionTests.CreateRelease("2.1", "SimpleAccounting.zip");
 
-        var result = sut.AskForUpdate(userInvoked, releases, "2.0");
+        var result = sut.AskForUpdate(userInvoked, releases);
 
         result.Should().BeEmpty();
         dialogs.DidNotReceive().ShowMessageBox(
@@ -223,10 +254,13 @@ public class ApplicationUpdateTests
     {
         var dialogs = Substitute.For<IDialogs>();
         var sut = new ApplicationUpdate(
-            dialogs, null!, Substitute.For<IFileSystem>(), null!, null!, Substitute.For<IClock>());
+            dialogs, null!, Substitute.For<IFileSystem>(), null!, null!, Substitute.For<IClock>())
+        {
+            CurrentVersion = "2.0"
+        };
         var releases = GithubReleaseExtensionTests.CreateRelease("2.0", "SimpleAccounting.zip");
 
-        var result = sut.AskForUpdate(userInvoked, releases, "2.0");
+        var result = sut.AskForUpdate(userInvoked, releases);
 
         result.Should().BeEmpty();
         dialogs.Received(userInvoked ? 1 : 0).ShowMessageBox(
@@ -303,6 +337,26 @@ public class ApplicationUpdateTests
                 && s.Contains("C:\\update.log", StringComparison.InvariantCulture)),
             Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
         fileSystem.Received(1).FileDelete("C:\\status.json");
+    }
+
+    [CulturedFact(["en"])]
+    public void ReportLastUpdateResult_UpdateFailedWithoutVersion_FailureWithoutVersionReported()
+    {
+        // e.g. the download of the latest version failed
+        var dialogs = Substitute.For<IDialogs>();
+        var fileSystem = Substitute.For<IFileSystem>();
+        var sut = CreateSutForReport(
+            dialogs, fileSystem,
+            """{ "Success": false, "Version": "", "Message": "download failed", "LogFile": "C:\\update.log" }""");
+
+        sut.ReportLastUpdateResult();
+
+        dialogs.Received(1).ShowMessageBox(
+            Arg.Is<string>(s =>
+                s.StartsWith("The update failed:", StringComparison.InvariantCulture)
+                && s.Contains("download failed", StringComparison.InvariantCulture)
+                && s.Contains("C:\\update.log", StringComparison.InvariantCulture)),
+            Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
     }
 
     [Theory]

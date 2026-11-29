@@ -1363,7 +1363,18 @@ namespace lg2de.SimpleAccounting.Properties {
                 return ResourceManager.GetString("Tooltip_SplitBookingValue", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Looks up a localized string similar to The update failed:
+        ///{0}
+        ///For details see log file: {1}.
+        /// </summary>
+        public static string Update_FailedX2 {
+            get {
+                return ResourceManager.GetString("Update_FailedX2", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Looks up a localized string similar to The update to version {0} failed:
         ///{1}
@@ -1372,6 +1383,16 @@ namespace lg2de.SimpleAccounting.Properties {
         public static string Update_FailedX3 {
             get {
                 return ResourceManager.GetString("Update_FailedX3", resourceCulture);
+            }
+        }
+
+        /// <summary>
+        ///   Looks up a localized string similar to The update process failed with exit code {0}.
+        ///For details see log file: {1}.
+        /// </summary>
+        public static string Update_ProcessFailedX2 {
+            get {
+                return ResourceManager.GetString("Update_ProcessFailedX2", resourceCulture);
             }
         }
 
