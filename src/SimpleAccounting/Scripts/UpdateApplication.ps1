@@ -3,8 +3,12 @@
   The script is started by the application (see ApplicationUpdate.cs).
   It is tested by tests/Scripts/UpdateApplication.Tests.ps1.
 
+  It can also be used stand-alone to update an existing installation, e.g. by a one-liner from the web page.
+  Without target folder, the installation is detected by the running application or in the current folder.
+  Without asset URL, the latest release package matching the installation is downloaded.
+
   Steps:
-  1. wait for the application to exit
+  1. wait for the application to exit (detected applications are asked to close)
   2. download the package (or package the current installation for a dry run)
   3. extract the package into a staging folder and verify the contained version
   4. copy the files into the installation folder (in a separate elevated process if required)
@@ -15,7 +19,9 @@
   Everything is logged into the log file.
 #>
 param (
-  [Parameter(Mandatory=$true)][string]$targetFolder,
+  # the installation folder, detected if not specified
+  [string]$targetFolder,
+  # the package to be installed, latest release if not specified
   [string]$assetUrl,
   [int]$processId,
   [string]$expectedVersion,
@@ -58,6 +64,42 @@ function Write-Log([string]$message) {
     $line = "$(Get-Date -Format 'yyyy-MM-dd HH:mm:ss') $message"
     Add-Content -LiteralPath $logFile -Value $line -Encoding UTF8 -ErrorAction SilentlyContinue
   }
+}
+
+function Find-Installation {
+  $processes = @(Get-Process -Name "SimpleAccounting" -ErrorAction SilentlyContinue | Where-Object { $_.Path })
+  $folders = @($processes | ForEach-Object { Split-Path -Parent $_.Path } | Sort-Object -Unique)
+  if ($folders.Count -gt 1) {
+    throw "Several installations of SimpleAccounting are running: $($folders -join ', '). " +
+      "Please close all applications except the one to be updated."
+  }
+
+  if ($folders.Count -eq 1) {
+    $processIds = @($processes | ForEach-Object { $_.Id })
+    Write-Log "Found running application (process $($processIds -join ', ')) in '$($folders[0])', asking it to close..."
+    # The application asks the user to save modified data.
+    $processes | ForEach-Object { $null = $_.CloseMainWindow() }
+    return [PSCustomObject]@{ Folder = $folders[0]; ProcessIds = $processIds }
+  }
+
+  $currentFolder = (Get-Location).ProviderPath
+  if (Test-Path -LiteralPath (Join-Path $currentFolder $applicationFileName)) {
+    Write-Log "Found application in current folder '$currentFolder'."
+    return [PSCustomObject]@{ Folder = $currentFolder; ProcessIds = @() }
+  }
+
+  throw "No installation of SimpleAccounting found. " +
+    "Please start SimpleAccounting or run the script in the installation folder."
+}
+
+function Get-LatestPackageUrl([string]$folder) {
+  # The self-contained package contains the .NET runtime.
+  $packageName = "SimpleAccounting.zip"
+  if (Test-Path -LiteralPath (Join-Path $folder "coreclr.dll")) {
+    $packageName = "SimpleAccounting-self-contained.zip"
+  }
+
+  return "https://github.com/lg2de/SimpleAccounting/releases/latest/download/$packageName"
 }
 
 function Get-ApplicationVersion([string]$folder) {
@@ -151,9 +193,15 @@ function Install-Files([string]$source) {
 }
 
 function Write-Status([bool]$success, [string]$message) {
+  # The version of the package is known after extraction, the expected one may be not specified.
+  $version = $expectedVersion
+  if ($packageVersion) {
+    $version = $packageVersion
+  }
+
   $status = [ordered]@{
     Success = $success
-    Version = $expectedVersion
+    Version = $version
     Message = $message
     LogFile = $logFile
   }
@@ -188,20 +236,40 @@ $exitCode = 0
 # Otherwise, the still running application reports the failure itself.
 $applicationExited = $false
 $workFolder = Join-Path $env:TEMP ("SimpleAccounting-Update-" + [System.IO.Path]::GetRandomFileName())
+$packageVersion = ""
 try {
-  Write-Log "Updating SimpleAccounting in '$targetFolder' to version '$expectedVersion'..."
-  Add-Type -AssemblyName System.IO.Compression.FileSystem
-
   Remove-Item -LiteralPath $statusFile -ErrorAction SilentlyContinue
+
+  $processIds = @()
+  if ($processId -gt 0) {
+    $processIds = @($processId)
+  }
+  if (-not $targetFolder) {
+    $installation = Find-Installation
+    $targetFolder = $installation.Folder
+    $processIds = $installation.ProcessIds
+  }
+
+  $versionText = "the latest version"
+  if ($expectedVersion) {
+    $versionText = "version '$expectedVersion'"
+  }
+  Write-Log "Updating SimpleAccounting in '$targetFolder' to $versionText..."
+  Add-Type -AssemblyName System.IO.Compression.FileSystem
+  # older systems do not enable TLS 1.2 by default, which is required by GitHub
+  [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor
+    [Net.SecurityProtocolType]::Tls12
+
   $packageFile = Join-Path $workFolder "package.zip"
   $packageFolder = Join-Path $workFolder "package"
   $null = New-Item -ItemType Directory -Path $packageFolder -Force
 
-  if ($processId -gt 0) {
-    Write-Log "Waiting for application (process $processId) to finish..."
-    Wait-Process -Id $processId -Timeout 120 -ErrorAction SilentlyContinue
-    if (Get-Process -Id $processId -ErrorAction SilentlyContinue) {
-      throw "The application (process $processId) is still running."
+  if ($processIds.Count -gt 0) {
+    Write-Log "Waiting for application (process $($processIds -join ', ')) to finish..."
+    # The user may need to answer whether to save modified data.
+    Wait-Process -Id $processIds -Timeout 300 -ErrorAction SilentlyContinue
+    if (Get-Process -Id $processIds -ErrorAction SilentlyContinue) {
+      throw "The application (process $($processIds -join ', ')) is still running."
     }
   }
   $applicationExited = $true
@@ -210,6 +278,10 @@ try {
     Write-Log "Simulating download by packaging the current installation..."
     [System.IO.Compression.ZipFile]::CreateFromDirectory($targetFolder, $packageFile)
   } else {
+    if (-not $assetUrl) {
+      $assetUrl = Get-LatestPackageUrl $targetFolder
+    }
+
     Write-Log "Download new release from '$assetUrl'..."
     Invoke-WebRequest -Uri $assetUrl -OutFile $packageFile -UseBasicParsing
   }

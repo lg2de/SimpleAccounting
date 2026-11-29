@@ -83,6 +83,26 @@ BeforeAll {
     }
     return $shell
   }
+
+  function New-ApplicationProcess([string]$folder, [int]$id = $exitedProcessId) {
+    $process = [PSCustomObject]@{ Id = $id; Path = Join-Path $folder "SimpleAccounting.exe" }
+    $process | Add-Member -MemberType ScriptMethod -Name CloseMainWindow -Value {
+      $global:UpdateTestClosedProcesses += @($this.Id)
+      return $true
+    }
+    return $process
+  }
+
+  # runs the script without target folder and process ID, like the one-liner on the web page
+  function Invoke-AutomaticUpdate([hashtable]$parameters = @{}) {
+    $arguments = @{ statusFile = $statusFile; logFile = $logFile; noRestart = $true }
+    foreach ($key in $parameters.Keys) {
+      $arguments[$key] = $parameters[$key]
+    }
+
+    $null = & $scriptPath @arguments
+    return $LASTEXITCODE
+  }
 }
 
 Describe "UpdateApplication.ps1" {
@@ -102,10 +122,12 @@ Describe "UpdateApplication.ps1" {
     $script:exitedProcessId = $process.Id
 
     $global:UpdateTestPopupText = $null
+    $global:UpdateTestClosedProcesses = @()
   }
 
   AfterAll {
     Remove-Variable -Name UpdateTestPopupText -Scope Global -ErrorAction SilentlyContinue
+    Remove-Variable -Name UpdateTestClosedProcesses -Scope Global -ErrorAction SilentlyContinue
   }
 
   Context "update" {
@@ -359,6 +381,122 @@ Describe "UpdateApplication.ps1" {
 
       $exitCode | Should -Be 1
       $global:UpdateTestPopupText | Should -Match "99\.9\.9"
+    }
+  }
+
+  Context "automatic detection" {
+    It "updates the installation of the running application after closing it" {
+      $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+      $package = New-Package
+      Mock Get-Process { New-ApplicationProcess $installationFolder } -ParameterFilter { $Name -eq "SimpleAccounting" }
+
+      $exitCode = Invoke-AutomaticUpdate @{ assetUrl = $package }
+
+      (Get-Status).Success | Should -BeTrue -Because (Get-Status).Message
+      $exitCode | Should -Be 0
+      Get-TargetContent "new.txt" | Should -Be "new"
+      $global:UpdateTestClosedProcesses | Should -Be @($exitedProcessId)
+      Get-Log | Should -Match "Found running application"
+    }
+
+    It "closes all running applications of the same installation" {
+      $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+      $package = New-Package
+      $otherProcess = Start-Process -FilePath "cmd.exe" -ArgumentList "/c exit 0" -WindowStyle Hidden -PassThru
+      $otherProcess.WaitForExit()
+      Mock Get-Process {
+        New-ApplicationProcess $installationFolder
+        New-ApplicationProcess $installationFolder $otherProcess.Id
+      } -ParameterFilter { $Name -eq "SimpleAccounting" }
+
+      $exitCode = Invoke-AutomaticUpdate @{ assetUrl = $package }
+
+      $exitCode | Should -Be 0
+      $global:UpdateTestClosedProcesses | Should -Be @($exitedProcessId, $otherProcess.Id)
+    }
+
+    It "fails without changes if applications of different installations are running" {
+      $installationFolder = $targetFolder # the parameter of the script hides $targetFolder in mocks
+      $package = New-Package
+      $otherFolder = Join-Path $workFolder "other"
+      Mock Get-Process {
+        New-ApplicationProcess $installationFolder
+        New-ApplicationProcess $otherFolder
+      } -ParameterFilter { $Name -eq "SimpleAccounting" }
+
+      $exitCode = Invoke-AutomaticUpdate @{ assetUrl = $package }
+
+      (Get-Status).Message | Should -Match "Several installations"
+      $exitCode | Should -Be 1
+      $global:UpdateTestClosedProcesses | Should -BeNullOrEmpty
+      Join-Path $targetFolder "new.txt" | Should -Not -Exist
+    }
+
+    It "updates the installation in the current folder if the application is not running" {
+      $package = New-Package
+      Mock Get-Process { } -ParameterFilter { $Name -eq "SimpleAccounting" }
+
+      Push-Location -LiteralPath $targetFolder
+      try {
+        $exitCode = Invoke-AutomaticUpdate @{ assetUrl = $package }
+      } finally {
+        Pop-Location
+      }
+
+      (Get-Status).Success | Should -BeTrue
+      $exitCode | Should -Be 0
+      Get-TargetContent "new.txt" | Should -Be "new"
+      Get-Log | Should -Match "Found application in current folder"
+    }
+
+    It "fails if no installation is found" {
+      Mock Get-Process { } -ParameterFilter { $Name -eq "SimpleAccounting" }
+      Mock Start-Process { }
+
+      Push-Location -LiteralPath $workFolder
+      try {
+        $exitCode = Invoke-AutomaticUpdate @{ noRestart = $false }
+      } finally {
+        Pop-Location
+      }
+
+      (Get-Status).Message | Should -Match "No installation of SimpleAccounting found"
+      $exitCode | Should -Be 1
+      Should -Invoke Start-Process -Times 0 -Exactly
+    }
+
+    It "downloads latest self-contained package for self-contained installation" {
+      $packagePath = ([Uri](New-Package)).LocalPath
+      Set-Content -LiteralPath (Join-Path $targetFolder "coreclr.dll") -Value "runtime"
+      Mock Invoke-WebRequest { Copy-Item -LiteralPath $packagePath -Destination $OutFile }
+
+      $exitCode = Invoke-Update
+
+      $exitCode | Should -Be 0
+      Should -Invoke Invoke-WebRequest -Times 1 -Exactly -ParameterFilter {
+        $Uri -eq "https://github.com/lg2de/SimpleAccounting/releases/latest/download/SimpleAccounting-self-contained.zip"
+      }
+    }
+
+    It "downloads latest small package for framework-dependent installation" {
+      $packagePath = ([Uri](New-Package)).LocalPath
+      Mock Invoke-WebRequest { Copy-Item -LiteralPath $packagePath -Destination $OutFile }
+
+      $exitCode = Invoke-Update
+
+      $exitCode | Should -Be 0
+      Should -Invoke Invoke-WebRequest -Times 1 -Exactly -ParameterFilter {
+        $Uri -eq "https://github.com/lg2de/SimpleAccounting/releases/latest/download/SimpleAccounting.zip"
+      }
+    }
+
+    It "reports the version of the package if no version is expected" {
+      $package = New-Package
+
+      $exitCode = Invoke-Update @{ assetUrl = $package }
+
+      $exitCode | Should -Be 0
+      (Get-Status).Version | Should -Be $referenceVersion
     }
   }
 
