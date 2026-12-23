@@ -33,7 +33,8 @@ internal static class GithubReleaseExtensions
 
         bool isPreRelease = current.PreRelease.Length > 0;
         return releases
-            .Where(x => !x.Draft && (isPreRelease || !x.Prerelease) && x.Assets != null && x.Assets.Any())
+            .Where(x => !x.Draft && (isPreRelease || !x.Prerelease))
+            .Where(x => x.Assets?.Any() == true)
             .Select(x => (Release: x, Version: ReleaseVersion.TryParse(x.TagName)))
             .Where(x => x.Version != null && x.Version.CompareTo(current) > 0)
             .OrderByDescending(x => x.Version)
@@ -59,9 +60,13 @@ internal static class GithubReleaseExtensions
         public static ReleaseVersion? TryParse(string text)
         {
             var elements = text.Split('-', 2);
-            return Version.TryParse(elements[0], out var main)
-                ? new ReleaseVersion(main, elements.Length > 1 ? elements[1] : string.Empty)
-                : null;
+            if (!Version.TryParse(elements[0], out var main))
+            {
+                return null;
+            }
+
+            string preRelease = elements.Length > 1 ? elements[1] : string.Empty;
+            return new ReleaseVersion(main, preRelease);
         }
 
         public int CompareTo(ReleaseVersion? other)
