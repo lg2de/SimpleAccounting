@@ -341,6 +341,25 @@ public class ImportBookingsViewModelTests
     }
 
     [Fact]
+    public void SetRemoteAccountsCommand_ValueOfOpenItem_AccountSelectedByOpenItem()
+    {
+        var projectData = Samples.SampleProjectData;
+        projectData.Storage.Journal[^1].Booking.AddRange(Samples.SampleBookings);
+        var accounts = projectData.Storage.AllAccounts.ToList();
+        var sut = new ImportBookingsViewModel(null!, null!, projectData);
+        var entry = new ImportEntryViewModel(accounts)
+        {
+            Date = (Samples.BaseDate + 210).ToDateTime(), Name = "Somebody", Value = 99
+        };
+        sut.LoadedData.Add(entry);
+
+        sut.SetRemoteAccountsCommand.Execute(null);
+
+        entry.RemoteAccount.Should().BeEquivalentTo(new { Name = "Friends debit" });
+        entry.OpenItemText.Should().EndWith("Rent to friend");
+    }
+
+    [Fact]
     public void BookMappedCommand_FirstEntryMapped_CanExecute()
     {
         var clock = Substitute.For<IClock>();

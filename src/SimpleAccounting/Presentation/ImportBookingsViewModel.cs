@@ -323,32 +323,9 @@ internal class ImportBookingsViewModel : Screen
         var filteredAccounts = this.accounts
             .Where(x => x.ID != this.selectedAccountNumber && x.Type != AccountDefinitionType.Carryforward).ToList();
 
-        foreach (var entry in this.ImportDataFiltered)
-        {
-            if (entry.RemoteAccount != null || entry.IsSkip || entry.IsExisting)
-            {
-                continue;
-            }
-
-            if (string.IsNullOrWhiteSpace(entry.Name))
-            {
-                continue;
-            }
-
-            entry.RemoteAccount = filteredAccounts.Find(x => x.Name.Contains(
-                entry.Name, StringComparison.CurrentCultureIgnoreCase));
-            if (entry.RemoteAccount != null)
-            {
-                continue;
-            }
-
-            var accountDistances = filteredAccounts
-                .Select(x => (Distance: x.Name.LevenshteinDistance(entry.Name), Account: x))
-                .OrderBy(x => x.Distance)
-                .ToList();
-
-            entry.RemoteAccount = accountDistances.FirstOrDefault().Account;
-        }
+        var openItems = OpenItemsCalculator.Calculate(this.ProjectData.Storage, this.ProjectData.CurrentYear);
+        var matcher = new RemoteAccountMatcher(filteredAccounts, openItems);
+        matcher.Assign(this.ImportDataFiltered.Where(x => x is { IsSkip: false, IsExisting: false }));
 
         this.NotifyOfPropertyChange(nameof(this.ImportDataFiltered));
     }

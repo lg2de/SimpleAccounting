@@ -142,6 +142,10 @@
                 </DataTemplate>
               </DataGridTemplateColumn.CellTemplate>
             </DataGridTemplateColumn>
+            <DataGridTextColumn
+              Header="{x:Static properties:Resources.Word_OpenItem}"
+              Binding="{Binding OpenItemText, Mode=OneWay}" IsReadOnly="True"
+              Width="200" />
             <DataGridCheckBoxColumn
               Header="{x:Static properties:Resources.Word_IsFollowup}"
               Binding="{Binding IsFollowup}" />

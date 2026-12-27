@@ -307,6 +307,9 @@ The imported recipient names and transaction texts can be modified.</value>
   <data name="Word_RemoteAccount" xml:space="preserve">
     <value>Remote account</value>
   </data>
+  <data name="Word_OpenItem" xml:space="preserve">
+    <value>Open item</value>
+  </data>
   <data name="Word_IsFollowup" xml:space="preserve">
     <value>is followup</value>
   </data>
@@ -677,7 +680,7 @@ Error message:</value>
     <value>Assign Remote Accounts</value>
   </data>
   <data name="Tooltip_SetRemoteAccounts" xml:space="preserve">
-    <value>All entries without set remote account will be updated with an account which is as close as possible to the name of the booking.</value>
+    <value>Sets the remote account for all entries without one. Open items with the same value are used first, then the similarity of the names. Ambiguous entries remain empty.</value>
   </data>
   <data name="ProjectOptions_TabGeneral" xml:space="preserve">
     <value>General</value>

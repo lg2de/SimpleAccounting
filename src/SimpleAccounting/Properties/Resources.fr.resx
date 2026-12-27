@@ -303,6 +303,9 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <data name="Word_RemoteAccount" xml:space="preserve">
     <value>Compte distant</value>
   </data>
+    <data name="Word_OpenItem" xml:space="preserve">
+      <value>Poste ouvert</value>
+    </data>
     <data name="Word_IsFollowup" xml:space="preserve">
     <value>est un suivi</value>
   </data>
@@ -674,7 +677,7 @@ Texte d'erreur:</value>
       <value>Attribuer des comptes distants</value>
     </data>
     <data name="Tooltip_SetRemoteAccounts" xml:space="preserve">
-      <value>Toutes les entrées sans compte distant défini seront mises à jour avec un compte dont le nom est aussi proche que possible de celui de la réservation.</value>
+      <value>Définit le compte distant pour toutes les entrées qui n’en ont pas. Les postes ouverts de même montant sont utilisés en premier, puis la similarité des noms. Les entrées ambiguës restent vides.</value>
     </data>
     <data name="ProjectOptions_TabGeneral" xml:space="preserve">
       <value>Général</value>

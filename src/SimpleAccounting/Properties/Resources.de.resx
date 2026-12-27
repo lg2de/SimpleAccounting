@@ -301,6 +301,9 @@ Die importierten Empfängernamen und Buchungstexte können korrigiert werden.</v
   <data name="Word_RemoteAccount" xml:space="preserve">
     <value>Gegenkonto</value>
   </data>
+  <data name="Word_OpenItem" xml:space="preserve">
+    <value>Offener Posten</value>
+  </data>
   <data name="Word_IsFollowup" xml:space="preserve">
     <value>Nachverfolgung</value>
   </data>
@@ -662,7 +665,7 @@ Fehlertext:</value>
     <value>Setze Gegenkonten</value>
   </data>
   <data name="Tooltip_SetRemoteAccounts" xml:space="preserve">
-    <value>Alle Einträge ohne ausgewähltes Gegenkonto werden aktualisiert und ein Konto ausgewählt, welches so gut wie möglich mit dem Buchungsnamen übereinstimmt.</value>
+    <value>Setzt das Gegenkonto für alle Einträge ohne Gegenkonto. Zuerst werden offene Posten mit gleichem Betrag verwendet, danach die Ähnlichkeit der Namen. Nicht eindeutige Einträge bleiben leer.</value>
   </data>
   <data name="ProjectOptions_TabGeneral" xml:space="preserve">
     <value>Allgemein</value>

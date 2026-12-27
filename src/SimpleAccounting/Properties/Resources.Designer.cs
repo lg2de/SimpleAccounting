@@ -1347,7 +1347,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to All entries without set remote account will be updated with an account which is as close as possible to the name of the booking..
+        ///   Looks up a localized string similar to Sets the remote account for all entries without one. Open items with the same value are used first, then the similarity of the names. Ambiguous entries remain empty..
         /// </summary>
         public static string Tooltip_SetRemoteAccounts {
             get {
@@ -1868,6 +1868,15 @@ namespace lg2de.SimpleAccounting.Properties {
         public static string Word_Recipient {
             get {
                 return ResourceManager.GetString("Word_Recipient", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open item.
+        /// </summary>
+        public static string Word_OpenItem {
+            get {
+                return ResourceManager.GetString("Word_OpenItem", resourceCulture);
             }
         }
         
