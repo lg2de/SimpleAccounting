@@ -41,8 +41,7 @@ public partial class ShellViewModelTests
 
         await ((IActivate)sut).ActivateAsync();
 
-        await applicationUpdate.Received(1).GetUpdatePackageAsync(
-            Arg.Any<bool>(), Arg.Any<string>(), Arg.Any<CultureInfo>());
+        await applicationUpdate.Received(1).GetUpdatePackageAsync(Arg.Any<bool>());
     }
 
     [WpfFact]
@@ -53,8 +52,22 @@ public partial class ShellViewModelTests
 
         await ((IActivate)sut).ActivateAsync();
 
-        await applicationUpdate.DidNotReceive().GetUpdatePackageAsync(
-            Arg.Any<bool>(), Arg.Any<string>(), Arg.Any<CultureInfo>());
+        await applicationUpdate.DidNotReceive().GetUpdatePackageAsync(Arg.Any<bool>());
+    }
+
+    [WpfFact]
+    public async Task OnActivate_Startup_LastUpdateResultReportedBeforeUpdateCheck()
+    {
+        var sut = CreateSut(out IApplicationUpdate applicationUpdate, out _);
+        sut.ProjectData.Settings.LastUpdateCheck = DateTime.Parse("2001-01-01", CultureInfo.InvariantCulture);
+
+        await ((IActivate)sut).ActivateAsync();
+
+        Received.InOrder(() =>
+        {
+            applicationUpdate.ReportLastUpdateResult();
+            applicationUpdate.GetUpdatePackageAsync(Arg.Any<bool>());
+        });
     }
 
     [WpfFact]

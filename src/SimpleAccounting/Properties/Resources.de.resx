@@ -520,7 +520,25 @@ Mit 'Nein' wird diese Sicherung gelöscht.</value>
   </data>
   <data name="Update_ProcessFailedX2" xml:space="preserve">
     <value>Der Aktualisierungsprozess ist mit dem Fehlercode {0} fehlgeschlagen.
-Ausgabe: {1}</value>
+Details siehe Protokolldatei: {1}</value>
+  </data>
+  <data name="Update_ProcessFailedX3" xml:space="preserve">
+    <value>Der Aktualisierungsprozess ist mit dem Fehlercode {0} fehlgeschlagen.
+{1}
+Details siehe Protokolldatei: {2}</value>
+  </data>
+  <data name="Update_SucceededX1" xml:space="preserve">
+    <value>SimpleAccounting wurde auf Version {0} aktualisiert.</value>
+  </data>
+  <data name="Update_FailedX3" xml:space="preserve">
+    <value>Die Aktualisierung auf Version {0} ist fehlgeschlagen:
+{1}
+Details siehe Protokolldatei: {2}</value>
+  </data>
+  <data name="Update_FailedX2" xml:space="preserve">
+    <value>Die Aktualisierung ist fehlgeschlagen:
+{0}
+Details siehe Protokolldatei: {1}</value>
   </data>
   <data name="CloseYear_TextOptionDescription" xml:space="preserve">
     <value>Text für die Eröffnungsbuchungen</value>
@@ -591,9 +609,6 @@ Ohne eine solche Konfiguration für mindestens ein Konto ist diese Funktion deak
   </data>
   <data name="JournalContextMenu_Edit" xml:space="preserve">
     <value>Eintrag bearbeiten</value>
-  </data>
-  <data name="Update_SkipVersion" xml:space="preserve">
-    <value>Nein, diese Version überspringen!</value>
   </data>
     <data name="Question_ExistingFileReservationX4" xml:space="preserve">
     <value>Das Projekt

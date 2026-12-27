@@ -341,3 +341,4 @@ healthchecksdb
 
 # code coverage files
 coverage.xml
+script-coverage.xml

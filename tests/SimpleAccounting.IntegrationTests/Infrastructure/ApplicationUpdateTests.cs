@@ -21,9 +21,9 @@ public class ApplicationUpdateTests
         var dialogs = Substitute.For<IDialogs>();
         var windowsManager = Substitute.For<IWindowManager>();
         var fileSystem = Substitute.For<IFileSystem>();
-        var httpClient = Substitute.For<IHttpClient>();
         var processApi = Substitute.For<IProcess>();
-        var sut = new ApplicationUpdate(dialogs, windowsManager, fileSystem, httpClient, processApi, null!);
+        var sut = new ApplicationUpdate(
+            dialogs, windowsManager, fileSystem, processApi, null!, Substitute.For<IClock>());
 
         var task = sut.GetAllReleasesAsync();
         (await this.Awaiting(_ => task).Should().CompleteWithinAsync(10.Seconds()))

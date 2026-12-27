@@ -11,13 +11,11 @@ using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.IO;
 using System.Linq;
-using System.Net.Http;
 using System.Threading.Tasks;
 using System.Windows;
 using Caliburn.Micro;
 using lg2de.SimpleAccounting.Abstractions;
 using lg2de.SimpleAccounting.Extensions;
-using lg2de.SimpleAccounting.Model;
 using lg2de.SimpleAccounting.Presentation;
 using lg2de.SimpleAccounting.Properties;
 using Octokit;
@@ -30,42 +28,99 @@ using Octokit;
     Justification = "Only interfaces and github API DTOs are referenced.")]
 internal class ApplicationUpdate : IApplicationUpdate
 {
+    internal const string ScriptResourceName = "lg2de.SimpleAccounting.Scripts.UpdateApplication.ps1";
+
+    internal const string SmallPackageName = "SimpleAccounting.zip";
+
+    internal const string SelfContainedPackageName = "SimpleAccounting-self-contained.zip";
+
+    /// <summary>
+    ///     Gets the maximum age of the status file to be reported.
+    ///     The application is restarted immediately after the update.
+    /// </summary>
+    internal static readonly TimeSpan MaximumStatusAge = TimeSpan.FromDays(1);
+
     private readonly IDialogs dialogs;
     private readonly IWindowManager windowManager;
     private readonly IFileSystem fileSystem;
-    private readonly IHttpClient httpClient;
     private readonly IProcess process;
     private readonly IClipboard clipboard;
+    private readonly IClock clock;
 
     private Release? newRelease;
 
     public ApplicationUpdate(
-        IDialogs dialogs, IWindowManager windowManager, IFileSystem fileSystem, IHttpClient httpClient,
-        IProcess process, IClipboard clipboard)
+        IDialogs dialogs, IWindowManager windowManager, IFileSystem fileSystem, IProcess process,
+        IClipboard clipboard, IClock clock)
     {
         this.dialogs = dialogs;
         this.windowManager = windowManager;
         this.fileSystem = fileSystem;
-        this.httpClient = httpClient;
         this.process = process;
         this.clipboard = clipboard;
+        this.clock = clock;
     }
 
-    internal int WaitTimeMilliseconds { get; set; } = 5000;
+    internal static string PowerShellPath => Environment.ExpandEnvironmentVariables(
+        @"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe");
 
-    public async Task<string> GetUpdatePackageAsync(bool userInvoked, string currentVersion, CultureInfo cultureInfo)
+    internal int WaitTimeMilliseconds { get; init; } = 5000;
+
+    internal string ApplicationFolder { get; init; } =
+        Path.GetDirectoryName(typeof(ApplicationUpdate).Assembly.Location)!;
+
+    internal string CurrentVersion { get; init; } = typeof(ApplicationUpdate).GetInformationalVersion();
+
+    internal string StatusFilePath { get; init; } =
+        Path.Combine(Path.GetTempPath(), "SimpleAccounting-UpdateStatus.json");
+
+    internal string LogFilePath { get; init; } = Path.Combine(Path.GetTempPath(), "SimpleAccounting-Update.log");
+
+    internal static string BuildScriptArguments(UpdateScriptParameters parameters)
+    {
+        var arguments = new List<string>
+        {
+            "-NoProfile",
+            "-NonInteractive",
+            "-ExecutionPolicy Bypass",
+            $"-File \"{parameters.ScriptPath}\""
+        };
+
+        if (parameters.AssetUrl != null)
+        {
+            arguments.Add($"-assetUrl \"{parameters.AssetUrl.AbsoluteUri}\"");
+        }
+
+        arguments.AddRange(
+        [
+            $"-targetFolder \"{parameters.TargetFolder}\"",
+            $"-processId {parameters.ProcessId}",
+            $"-statusFile \"{parameters.StatusFile}\"",
+            $"-logFile \"{parameters.LogFile}\"",
+            $"-dryRun {(parameters.DryRun ? "1" : "0")}"
+        ]);
+
+        if (!string.IsNullOrEmpty(parameters.ExpectedVersion))
+        {
+            // Windows PowerShell drops empty arguments, so we must not pass it at all.
+            arguments.Add($"-expectedVersion \"{parameters.ExpectedVersion}\"");
+        }
+
+        return string.Join(" ", arguments);
+    }
+
+    public async Task<string> GetUpdatePackageAsync(bool userInvoked)
     {
         IReadOnlyList<Release> releases = await this.GetAllReleasesAsync();
         return releases.Any()
-            ? await this.AskForUpdateAsync(userInvoked, releases, currentVersion, cultureInfo)
+            ? this.AskForUpdate(userInvoked, releases)
             : string.Empty;
     }
 
     public bool StartUpdateProcess(string packageName, bool dryRun)
     {
         // load script from resources and write into a temporary file
-        const string resourceName = "lg2de.SimpleAccounting.Scripts.UpdateApplication.ps1";
-        var stream = this.GetType().Assembly.GetManifestResourceStream(resourceName);
+        var stream = this.GetType().Assembly.GetManifestResourceStream(ScriptResourceName);
         if (stream == null)
         {
             // script wasn't found :(
@@ -77,46 +132,79 @@ internal class ApplicationUpdate : IApplicationUpdate
         string scriptPath = Path.Combine(Path.GetTempPath(), "UpdateApplication.ps1");
         this.fileSystem.WriteAllTextIntoFile(scriptPath, script);
 
-        // select and download the new version
+        // a status file of a previous update must not be reported again
+        if (this.fileSystem.FileExists(this.StatusFilePath))
+        {
+            this.fileSystem.FileDelete(this.StatusFilePath);
+        }
+
+        // select the new version, for dry run the current version is re-installed
         var asset = this.newRelease?.Assets.FirstOrDefault(x => x.Name == packageName);
-
-        var assetUrl = asset?.BrowserDownloadUrl ?? "dummy-asset";
-        var targetFolder = Path.GetDirectoryName(this.GetType().Assembly.Location);
-        int processId = Environment.ProcessId;
-        string fileName = Environment.ExpandEnvironmentVariables(
-            @"%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe");
-        var arguments = new[]
+        string expectedVersion = dryRun
+            ? this.CurrentVersion
+            : this.newRelease?.TagName ?? string.Empty;
+        var parameters = new UpdateScriptParameters(
+            scriptPath,
+            asset == null ? null : new Uri(asset.BrowserDownloadUrl),
+            this.ApplicationFolder,
+            Environment.ProcessId,
+            expectedVersion,
+            this.StatusFilePath,
+            this.LogFilePath,
+            dryRun);
+        var info = new ProcessStartInfo(PowerShellPath, BuildScriptArguments(parameters));
+        using var updateProcess = this.process.Start(info);
+        if (updateProcess != null && !updateProcess.WaitForExit(this.WaitTimeMilliseconds))
         {
-            "-ExecutionPolicy Bypass", $"-File \"{scriptPath}\"", $"-assetUrl {assetUrl}",
-            $"-targetFolder \"{targetFolder}\"", $"-processId {processId}", $"-dryRun {(dryRun ? "1" : "0")}"
-        };
-        var info = new ProcessStartInfo(fileName, string.Join(" ", arguments));
-        var updateProcess = this.process.Start(info);
-
-        var exited = updateProcess?.WaitForExit(this.WaitTimeMilliseconds) == true;
-        if (!exited)
-        {
-            // succeed
+            // The script is running and waiting for this application to exit.
+            // The result of the update will be reported after restart, see ReportLastUpdateResult.
             return true;
         }
 
-        // failed - retry with capturing output
-        info.RedirectStandardError = true;
-        info.WindowStyle = ProcessWindowStyle.Hidden;
-        updateProcess = this.process.Start(info);
-        exited = updateProcess?.WaitForExit(this.WaitTimeMilliseconds) == true;
-        if (!exited)
-        {
-            // succeed
-            return true;
-        }
-
-        var exitCode = updateProcess!.ExitCode;
-        var errorOutput = updateProcess.StandardError.ReadToEnd();
-        var message = string.Format(
-            CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX2, exitCode, errorOutput);
+        // The script exited before this application - it failed.
+        var status = this.TryReadStatus();
+        int exitCode = updateProcess?.ExitCode ?? -1;
+        var message = string.IsNullOrEmpty(status?.Message)
+            ? string.Format(CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX2, exitCode, this.LogFilePath)
+            : string.Format(
+                CultureInfo.CurrentUICulture, Resources.Update_ProcessFailedX3, exitCode, status.Message,
+                this.LogFilePath);
         this.dialogs.ShowMessageBox(message, Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
         return false;
+    }
+
+    public void ReportLastUpdateResult()
+    {
+        // The age must be determined before the status file is read and deleted.
+        var statusAge = this.clock.Now() - this.fileSystem.GetLastWriteTime(this.StatusFilePath);
+        var status = this.TryReadStatus();
+        if (status == null || statusAge > MaximumStatusAge)
+        {
+            // The status file may be left by an update to a version which does not evaluate it.
+            return;
+        }
+
+        if (status.Success)
+        {
+            if (status.Version != this.CurrentVersion)
+            {
+                // The success is not related to this installation, e.g. another installation was updated.
+                return;
+            }
+
+            this.dialogs.ShowMessageBox(
+                string.Format(CultureInfo.CurrentUICulture, Resources.Update_SucceededX1, status.Version),
+                Resources.Header_CheckForUpdates, icon: MessageBoxImage.Information);
+            return;
+        }
+
+        // The version is unknown if the update failed before the package was extracted.
+        string logFile = status.LogFile ?? this.LogFilePath;
+        string message = string.IsNullOrEmpty(status.Version)
+            ? string.Format(CultureInfo.CurrentUICulture, Resources.Update_FailedX2, status.Message, logFile)
+            : string.Format(
+                CultureInfo.CurrentUICulture, Resources.Update_FailedX3, status.Version, status.Message, logFile);
+        this.dialogs.ShowMessageBox(message, Resources.Header_CheckForUpdates, icon: MessageBoxImage.Error);
     }
 
     [SuppressMessage(
@@ -155,14 +243,18 @@ internal class ApplicationUpdate : IApplicationUpdate
         }
     }
 
-    [SuppressMessage("Minor Code Smell", "S1075:URIs should not be hardcoded", Justification = "Checked.")]
-    internal async Task<string> AskForUpdateAsync(
-        bool userInvoked, IEnumerable<Release> releases, string currentVersion, CultureInfo cultureInfo)
+    internal string AskForUpdate(bool userInvoked, IEnumerable<Release> releases)
     {
-        this.newRelease = releases.GetNewRelease(currentVersion);
+        // The package matching the current installation is updated, see also UpdateApplication.ps1.
+        string packageName = this.fileSystem.FileExists(Path.Combine(this.ApplicationFolder, "coreclr.dll"))
+            ? SelfContainedPackageName
+            : SmallPackageName;
+        this.newRelease = releases.GetNewRelease(this.CurrentVersion);
         string caption = Resources.Header_CheckForUpdates;
-        if (this.newRelease == null)
+        if (this.newRelease?.Assets.Any(x => x.Name == packageName) != true)
         {
+            // no new version or its package is not (yet) available
+            this.newRelease = null;
             if (userInvoked)
             {
                 this.dialogs.ShowMessageBox(Resources.Update_UpToDate, caption);
@@ -171,40 +263,41 @@ internal class ApplicationUpdate : IApplicationUpdate
             return string.Empty;
         }
 
-        string releaseDataXml;
+        var question = string.Format(
+            CultureInfo.CurrentUICulture, Resources.Question_UpdateToVersionX, this.newRelease.TagName);
+        var result = this.dialogs.ShowMessageBox(
+            question, caption, MessageBoxButton.YesNo, MessageBoxImage.Question);
+        return result == MessageBoxResult.Yes ? packageName : string.Empty;
+    }
+
+    /// <summary>
+    ///     Reads and deletes the status file written by the update script.
+    /// </summary>
+    private UpdateStatus? TryReadStatus()
+    {
+        if (!this.fileSystem.FileExists(this.StatusFilePath))
+        {
+            return null;
+        }
+
         try
         {
-            releaseDataXml = await this.httpClient.GetStringAsync(
-                new Uri("https://lg2de.github.io/SimpleAccounting/ReleaseData.xml"));
+            return UpdateStatus.Parse(this.fileSystem.ReadAllTextFromFile(this.StatusFilePath));
         }
-        catch (HttpRequestException exception)
+        catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
         {
-            this.dialogs.ShowMessageBox(exception.Message, caption, icon: MessageBoxImage.Error);
-            return string.Empty;
+            return null;
         }
-
-        var releaseData = ReleaseData.Deserialize(releaseDataXml);
-        var releaseMap = releaseData.Releases?.ToDictionary(
-            x => x.FileName?.ToUpperInvariant() ?? "<unknown>",
-            x => cultureInfo.Parent.TwoLetterISOLanguageName == "de" ? x.GermanDescription : x.EnglishDescription);
-        var vm = new UpdateOptionsViewModel(
-            string.Format(cultureInfo, Resources.Question_UpdateToVersionX, this.newRelease.TagName))
+        finally
         {
-            DisplayName = caption
-        };
-        string selectedPackage = string.Empty;
-        foreach (string assetName in this.newRelease.Assets.Select(x => x.Name))
-        {
-            vm.AddOption(
-                releaseMap?.GetValueOrDefault(assetName.ToUpperInvariant(), assetName) ?? "<unknown>",
-                new AsyncCommand(() =>
-                {
-                    selectedPackage = assetName;
-                    return vm.TryCloseAsync(dialogResult: true);
-                }));
+            try
+            {
+                this.fileSystem.FileDelete(this.StatusFilePath);
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+            {
+                // ignore, the status may be reported again
+            }
         }
-
-        var result = await this.windowManager.ShowDialogAsync(vm);
-        return result == true ? selectedPackage : string.Empty;
     }
 }

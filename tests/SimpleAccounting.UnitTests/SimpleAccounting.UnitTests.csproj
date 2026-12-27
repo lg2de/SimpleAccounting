@@ -8,10 +8,6 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="..\..\docs\ReleaseData.xml" Link="Model\ReleaseData.xml" />
-  </ItemGroup>
-
-  <ItemGroup>
     <!-- license is apache 2.0 -->
     <PackageReference Include="AwesomeAssertions" Version="9.6.0" />
     <PackageReference Include="AwesomeAssertions.Analyzers" Version="9.0.8">
