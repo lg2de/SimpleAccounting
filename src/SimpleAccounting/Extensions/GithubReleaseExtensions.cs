@@ -1,4 +1,4 @@
-﻿// <copyright>
+// <copyright>
 //     Copyright (c) Lukas Grützmacher. All rights reserved.
 // </copyright>
 
@@ -77,21 +77,33 @@ internal static class GithubReleaseExtensions
             return result != 0 ? result : ComparePreRelease(this.PreRelease, other.PreRelease);
         }
 
+        /// <summary>
+        ///     Compares the pre-release parts of two versions with the same main part.
+        /// </summary>
+        /// <param name="first">The pre-release part of the first version, e.g. "beta1", empty for a release.</param>
+        /// <param name="second">The pre-release part of the second version, e.g. "beta2", empty for a release.</param>
+        /// <returns>
+        ///     A negative value if the first version is older, zero if both are equal,
+        ///     and a positive value if the first version is newer.
+        /// </returns>
         private static int ComparePreRelease(string first, string second)
         {
             if (first == second)
             {
+                // both are the same pre-release or both are the release
                 return 0;
             }
 
             // the release is greater than any of its pre-releases
             if (first.Length == 0)
             {
+                // the first is the release, the second is one of its pre-releases
                 return 1;
             }
 
             if (second.Length == 0)
             {
+                // the first is a pre-release, the second is the release
                 return -1;
             }
 
@@ -100,9 +112,11 @@ internal static class GithubReleaseExtensions
             var (secondPrefix, secondNumber) = SplitNumber(second);
             if (firstPrefix == secondPrefix && firstNumber.HasValue && secondNumber.HasValue)
             {
+                // same prefix, e.g. "beta", so the numbers decide
                 return firstNumber.Value.CompareTo(secondNumber.Value);
             }
 
+            // different prefixes, e.g. "alpha" is older than "beta", which is older than "rc"
             return string.CompareOrdinal(first, second);
         }
 

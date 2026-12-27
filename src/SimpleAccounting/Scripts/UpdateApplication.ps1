@@ -178,8 +178,9 @@ function ConvertTo-ApplicationVersion([string]$text) {
 }
 
 function Compare-ApplicationVersion([string]$first, [string]$second) {
-  # compares versions like "2.1.0" or "2.1.0-beta1" in the same way as GithubReleaseExtensions.cs
-  # returns nothing if one of the versions cannot be parsed
+  # Compares versions like "2.1.0" or "2.1.0-beta1" in the same way as GithubReleaseExtensions.cs.
+  # Returns -1 if the first version is older, 0 if both are equal, and 1 if the first version is newer.
+  # Returns nothing if one of the versions cannot be parsed.
   $firstVersion = ConvertTo-ApplicationVersion $first
   $secondVersion = ConvertTo-ApplicationVersion $second
   if ($null -eq $firstVersion -or $null -eq $secondVersion) {
@@ -188,21 +189,26 @@ function Compare-ApplicationVersion([string]$first, [string]$second) {
 
   $result = $firstVersion.Main.CompareTo($secondVersion.Main)
   if ($result -ne 0) {
+    # different main parts, e.g. "3.0.0" is newer than "2.5.0"
     return [Math]::Sign($result)
   }
 
+  # same main part, the pre-release parts decide (empty for the release)
   $firstPreRelease = $firstVersion.PreRelease
   $secondPreRelease = $secondVersion.PreRelease
   if ($firstPreRelease -ceq $secondPreRelease) {
+    # both are the same pre-release or both are the release
     return 0
   }
 
   # the release is greater than any of its pre-releases
   if (-not $firstPreRelease) {
+    # the first is the release, the second is one of its pre-releases
     return 1
   }
 
   if (-not $secondPreRelease) {
+    # the first is a pre-release, the second is the release
     return -1
   }
 
@@ -211,9 +217,11 @@ function Compare-ApplicationVersion([string]$first, [string]$second) {
   $secondMatch = [regex]::Match($secondPreRelease, '^(.*?)([0-9]+)$')
   if ($firstMatch.Success -and $secondMatch.Success -and
     $firstMatch.Groups[1].Value -ceq $secondMatch.Groups[1].Value) {
+    # same prefix, e.g. "beta", so the numbers decide
     return ([int]$firstMatch.Groups[2].Value).CompareTo([int]$secondMatch.Groups[2].Value)
   }
 
+  # different prefixes, e.g. "alpha" is older than "beta", which is older than "rc"
   return [Math]::Sign([string]::CompareOrdinal($firstPreRelease, $secondPreRelease))
 }
 

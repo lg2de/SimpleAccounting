@@ -25,6 +25,7 @@ public class GithubReleaseExtensionTests
     [InlineData("2.0.0", "2.0.0-beta1", null)] // release is greater than beta
     [InlineData("2.0.0-beta1", "2.0.0", "2.0.0")] // update to release
     [InlineData("2.0.0", "2.0.1-beta1", null)] // do not update to beta
+    [InlineData("2.0.0", "2.0.0-rc1", null)] // release is greater than pre-release not marked as such
     [InlineData("3.9.0", "3.10.0", "3.10.0")] // numeric comparison
     [InlineData("3.10.0", "3.9.0", null)]
     [InlineData("9.0.0", "10.0.0", "10.0.0")]
