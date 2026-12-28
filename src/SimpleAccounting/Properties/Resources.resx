@@ -781,4 +781,10 @@ Error message:</value>
   <data name="ReportPreview_Paper" xml:space="preserve">
     <value>Paper</value>
   </data>
+  <data name="AccountFilter_NoMatch" xml:space="preserve">
+    <value>No match</value>
+  </data>
+  <data name="AccountFilter_Placeholder" xml:space="preserve">
+    <value>Enter number or name</value>
+  </data>
 </root>

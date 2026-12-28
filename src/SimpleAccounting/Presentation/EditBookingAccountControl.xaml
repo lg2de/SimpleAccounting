@@ -36,6 +36,7 @@
         SelectedValue="{Binding AccountNumber, Mode=TwoWay, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
         SelectedIndex="{Binding AccountIndex, Mode=OneWayToSource, RelativeSource={RelativeSource FindAncestor, AncestorType={x:Type UserControl}}}"
         SelectedValuePath="ID" ItemTemplate="{StaticResource AccountSelectionTemplate}"
+        local:AccountComboBoxFilter.IsEnabled="True"
         TextSearch.TextPath="Name" />
       <Button
         Grid.Column="2" Grid.Row="0"
@@ -98,6 +99,7 @@
               SelectedValue="{Binding AccountNumber, Mode=TwoWay}"
               SelectedIndex="{Binding AccountIndex, Mode=OneWayToSource}"
               SelectedValuePath="ID" ItemTemplate="{StaticResource AccountSelectionTemplate}"
+              local:AccountComboBoxFilter.IsEnabled="True"
               TextSearch.TextPath="Name" />
             <!-- icon buttons with the same height as the other controls of the row -->
             <StackPanel Grid.Column="2" Grid.Row="1" Orientation="Horizontal">

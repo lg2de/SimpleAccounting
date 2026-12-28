@@ -1,0 +1,39 @@
+<!-- Copyright (c) Lukas Grützmacher. All rights reserved. -->
+<UserControl
+  x:Class="lg2de.SimpleAccounting.Presentation.AccountFilterControl"
+  xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+  xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+  xmlns:properties="clr-namespace:lg2de.SimpleAccounting.Properties"
+  mc:Ignorable="d"
+  d:DesignWidth="400" d:DesignHeight="32"
+  Focusable="False">
+  <Border
+    Padding="10 0" CornerRadius="{DynamicResource ControlCornerRadius}"
+    Background="{DynamicResource SolidBackgroundFillColorBaseBrush}"
+    BorderBrush="{DynamicResource AccentFillColorDefaultBrush}" BorderThickness="1">
+    <StackPanel Orientation="Horizontal">
+      <TextBlock
+        Margin="0 0 8 0" VerticalAlignment="Center"
+        FontFamily="{DynamicResource SymbolThemeFontFamily}"
+        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+        Text="&#xE721;" />
+      <TextBlock
+        x:Name="PlaceholderTextBlock"
+        VerticalAlignment="Center"
+        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+        Text="{x:Static properties:Resources.AccountFilter_Placeholder}" />
+      <TextBlock
+        x:Name="FilterTextBlock"
+        VerticalAlignment="Center"
+        Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+      <TextBlock
+        x:Name="NoMatchTextBlock"
+        Margin="10 0 0 0" VerticalAlignment="Center"
+        Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+        Text="{x:Static properties:Resources.AccountFilter_NoMatch}"
+        Visibility="Collapsed" />
+    </StackPanel>
+  </Border>
+</UserControl>
