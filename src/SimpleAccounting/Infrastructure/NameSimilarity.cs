@@ -18,11 +18,14 @@ internal static class NameSimilarity
 {
     private const int MinimalFuzzyLength = 4;
     private const int MinimalReferenceLength = 4;
+    private const int YearLength = 4;
+    private const int MinimalYear = 1900;
+    private const int MaximalYear = 2099;
     private const double MinimalWordSimilarity = 0.8;
     private const double WordWeight = 0.9;
 
     private static readonly HashSet<string> IgnoredWords =
-        ["gmbh", "mbh", "ggmbh", "ag", "kg", "ohg", "gbr", "ug", "se", "ev", "eg", "co", "und", "and", "et"];
+        ["GMBH", "MBH", "GGMBH", "AG", "KG", "OHG", "GBR", "UG", "SE", "EV", "EG", "CO", "UND", "AND", "ET"];
 
     /// <summary>
     ///     Compares two names word by word, ignoring the words available in the longer name only.
@@ -71,11 +74,11 @@ internal static class NameSimilarity
     }
 
     private static bool IsYear(string word) =>
-        word.Length == 4
+        word.Length == YearLength
         && int.TryParse(word, NumberStyles.None, CultureInfo.InvariantCulture, out var year)
-        && year is >= 1900 and < 2100;
+        && year is >= MinimalYear and <= MaximalYear;
 
-    private static int GetMatchingLength(List<string> words, List<string> candidates)
+    private static int GetMatchingLength(IEnumerable<string> words, IEnumerable<string> candidates)
     {
         var remaining = candidates.ToList();
         var length = 0;
@@ -114,15 +117,15 @@ internal static class NameSimilarity
     private static List<string> SplitWords(string text)
     {
         var builder = new StringBuilder();
-        foreach (var character in (text ?? string.Empty).ToLowerInvariant())
+        foreach (var character in (text ?? string.Empty).ToUpperInvariant())
         {
             // banks often do not support umlauts
             _ = character switch
             {
-                'ä' => builder.Append("ae"),
-                'ö' => builder.Append("oe"),
-                'ü' => builder.Append("ue"),
-                'ß' => builder.Append("ss"),
+                'Ä' => builder.Append("AE"),
+                'Ö' => builder.Append("OE"),
+                'Ü' => builder.Append("UE"),
+                'ß' or 'ẞ' => builder.Append("SS"),
                 _ => builder.Append(char.IsLetterOrDigit(character) ? character : ' ')
             };
         }

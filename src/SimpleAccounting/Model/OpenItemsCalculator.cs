@@ -31,7 +31,7 @@ internal static class OpenItemsCalculator
             .ToList();
     }
 
-    private static List<OpenItem> CalculateAccount(ulong account, List<AccountingDataJournal> journals)
+    private static List<OpenItem> CalculateAccount(ulong account, IEnumerable<AccountingDataJournal> journals)
     {
         var openItems = new List<OpenItem>();
         foreach (var bookings in journals.Select(x => x.Booking ?? []))

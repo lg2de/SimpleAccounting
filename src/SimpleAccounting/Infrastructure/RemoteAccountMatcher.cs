@@ -52,9 +52,8 @@ internal sealed class RemoteAccountMatcher
 
         foreach (var group in sorted.Where(x => x.RemoteAccount == null).GroupBy(x => x.Value.ToModelValue()))
         {
-            var pending = group.ToList();
-            this.AssignBySimilarity(pending);
-            this.AssignByValue(pending);
+            this.AssignBySimilarity(group);
+            this.AssignByValue(group.Where(x => x.RemoteAccount == null));
         }
 
         foreach (var entry in sorted.Where(x => x.RemoteAccount == null))
@@ -85,7 +84,8 @@ internal sealed class RemoteAccountMatcher
         };
     }
 
-    private static OpenItem? SelectItem(ImportEntryViewModel entry, IEnumerable<OpenItem> candidates, ulong account)
+    private static OpenItem? SelectItem(
+        JournalItemBaseViewModel entry, IEnumerable<OpenItem> candidates, ulong account)
     {
         return candidates
             .Where(x => x.Account == account)
@@ -95,8 +95,9 @@ internal sealed class RemoteAccountMatcher
             .FirstOrDefault();
     }
 
-    private void AssignBySimilarity(ICollection<ImportEntryViewModel> pending)
+    private void AssignBySimilarity(IEnumerable<ImportEntryViewModel> entries)
     {
+        var pending = entries.ToList();
         while (true)
         {
             var best = pending
@@ -115,8 +116,9 @@ internal sealed class RemoteAccountMatcher
         }
     }
 
-    private void AssignByValue(ICollection<ImportEntryViewModel> pending)
+    private void AssignByValue(IEnumerable<ImportEntryViewModel> entries)
     {
+        var pending = entries.ToList();
         bool assigned;
         do
         {
