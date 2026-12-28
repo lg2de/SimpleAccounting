@@ -114,6 +114,15 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to No match.
+        /// </summary>
+        public static string AccountFilter_NoMatch {
+            get {
+                return ResourceManager.GetString("AccountFilter_NoMatch", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit account.
         /// </summary>
         public static string AccountsContextMenu_EditAccount {

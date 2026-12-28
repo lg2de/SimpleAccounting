@@ -45,7 +45,8 @@
               ItemsSource="{Binding ImportAccounts}"
               SelectedValue="{Binding SelectedAccountNumber, Mode=TwoWay}"
               SelectedItem="{Binding SelectedAccount, Mode=TwoWay}"
-              SelectedValuePath="ID" ItemTemplate="{StaticResource AccountSelectionTemplate}" />
+              SelectedValuePath="ID" ItemTemplate="{StaticResource AccountSelectionTemplate}"
+              local:AccountComboBoxFilter.IsEnabled="True" />
           </StackPanel>
         </StackPanel>
         <StackPanel
@@ -133,6 +134,7 @@
                       ItemsSource="{Binding Accounts}"
                       SelectedItem="{Binding RemoteAccount, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
                       ItemTemplate="{StaticResource AccountSelectionTemplate}"
+                      local:AccountComboBoxFilter.IsEnabled="True"
                       TextSearch.TextPath="Name" />
                     <ContentControl
                       Visibility="{Binding IsExisting, Converter={StaticResource BooleanToVisibilityConverter}}"

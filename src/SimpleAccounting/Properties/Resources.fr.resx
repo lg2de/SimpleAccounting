@@ -778,4 +778,7 @@ Texte d'erreur:</value>
   <data name="ReportPreview_Paper" xml:space="preserve">
     <value>Papier</value>
   </data>
+  <data name="AccountFilter_NoMatch" xml:space="preserve">
+    <value>Aucun résultat</value>
+  </data>
 </root>

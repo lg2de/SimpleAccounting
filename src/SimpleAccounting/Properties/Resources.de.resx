@@ -766,4 +766,7 @@ Fehlertext:</value>
   <data name="ReportPreview_Paper" xml:space="preserve">
     <value>Papier</value>
   </data>
+  <data name="AccountFilter_NoMatch" xml:space="preserve">
+    <value>Kein Treffer</value>
+  </data>
 </root>
