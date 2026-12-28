@@ -781,4 +781,7 @@ Texte d'erreur:</value>
   <data name="AccountFilter_NoMatch" xml:space="preserve">
     <value>Aucun résultat</value>
   </data>
+  <data name="AccountFilter_Placeholder" xml:space="preserve">
+    <value>Saisir le numéro ou le nom</value>
+  </data>
 </root>

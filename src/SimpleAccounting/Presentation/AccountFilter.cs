@@ -6,7 +6,6 @@ namespace lg2de.SimpleAccounting.Presentation;
 
 using System;
 using System.Globalization;
-using System.Linq;
 using lg2de.SimpleAccounting.Model;
 
 /// <summary>
@@ -25,10 +24,10 @@ internal static class AccountFilter
     public static bool IsMatch(AccountDefinition account, string filterText)
     {
         var accountNumber = account.ID.ToString(CultureInfo.InvariantCulture);
-        return filterText
-            .Split(' ', StringSplitOptions.RemoveEmptyEntries)
-            .All(
-                term => accountNumber.StartsWith(term, StringComparison.Ordinal)
-                        || account.Name.Contains(term, StringComparison.CurrentCultureIgnoreCase));
+        var terms = filterText.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return Array.TrueForAll(
+            terms,
+            term => accountNumber.StartsWith(term, StringComparison.Ordinal)
+                    || account.Name.Contains(term, StringComparison.CurrentCultureIgnoreCase));
     }
 }

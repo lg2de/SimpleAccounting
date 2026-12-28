@@ -123,6 +123,15 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Enter number or name.
+        /// </summary>
+        public static string AccountFilter_Placeholder {
+            get {
+                return ResourceManager.GetString("AccountFilter_Placeholder", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Edit account.
         /// </summary>
         public static string AccountsContextMenu_EditAccount {

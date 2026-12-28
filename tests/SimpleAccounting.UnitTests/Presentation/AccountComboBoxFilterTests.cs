@@ -10,6 +10,7 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using lg2de.SimpleAccounting.Model;
 using lg2de.SimpleAccounting.Presentation;
 using Xunit;
@@ -32,6 +33,54 @@ public sealed class AccountComboBoxFilterTests : IDisposable
     }
 
     [WpfFact]
+    public void DropDownOpened_NoFilter_PlaceholderVisible()
+    {
+        var comboBox = this.CreateOpenComboBox();
+
+        var sut = AccountComboBoxFilter.GetInstance(comboBox);
+        using var _ = new AssertionScope();
+        sut.IsFilterVisible.Should().BeTrue();
+        sut.IsPlaceholderVisible.Should().BeTrue();
+        sut.IsNoMatchVisible.Should().BeFalse();
+        GetVisibleAccounts(comboBox).Should().Equal(100, 120, 130, 400);
+    }
+
+    [WpfTheory]
+    [InlineData(Key.Back)]
+    [InlineData(Key.Escape)]
+    public void FilterRemoved_LongList_SelectedAccountHighlightedAndInView(Key key)
+    {
+        this.accounts.AddRange(
+            Enumerable.Range(1000, 200).Select(x => new AccountDefinition { ID = (ulong)x, Name = $"Konto {x}" }));
+        var comboBox = this.CreateOpenComboBox();
+        comboBox.SelectedValue = 1100ul;
+        EnterText(comboBox, "b");
+
+        PressKey(comboBox, key);
+
+        var container = (ComboBoxItem)comboBox.ItemContainerGenerator.ContainerFromIndex(comboBox.SelectedIndex);
+        var scrollViewer = FindScrollViewer(container);
+        using var _ = new AssertionScope();
+        GetHighlightedAccounts(comboBox).Should().Equal(1100);
+        container.TranslatePoint(new Point(), scrollViewer).Y
+            .Should().BeInRange(0, scrollViewer.ActualHeight - container.ActualHeight);
+    }
+
+    [WpfFact]
+    public void FilterRemoved_NoAccountSelected_NothingSelected()
+    {
+        var comboBox = this.CreateOpenComboBox();
+        comboBox.SelectedIndex = -1;
+        EnterText(comboBox, "b");
+
+        PressKey(comboBox, Key.Back);
+
+        using var _ = new AssertionScope();
+        comboBox.SelectedIndex.Should().Be(-1);
+        GetVisibleAccounts(comboBox).Should().Equal(100, 120, 130, 400);
+    }
+
+    [WpfFact]
     public void TextInput_DropDownOpen_OnlyMatchingAccountsVisible()
     {
         var comboBox = this.CreateOpenComboBox();
@@ -44,6 +93,7 @@ public sealed class AccountComboBoxFilterTests : IDisposable
         sut.FilterText.Should().Be("bank");
         sut.IsFilterVisible.Should().BeTrue();
         sut.IsNoMatchVisible.Should().BeFalse();
+        sut.IsPlaceholderVisible.Should().BeFalse();
         GetVisibleAccounts(comboBox).Should().Equal(120, 130);
     }
 
@@ -105,16 +155,15 @@ public sealed class AccountComboBoxFilterTests : IDisposable
     }
 
     [WpfFact]
-    public void TextInput_SpaceOnly_HighlightedAccountUnchanged()
+    public void TextInput_SpaceOnly_AllAccountsVisibleAndSelectedHighlighted()
     {
         var comboBox = this.CreateOpenComboBox();
-        var highlighted = GetHighlightedAccounts(comboBox);
 
         EnterText(comboBox, " ");
 
         using var _ = new AssertionScope();
         GetVisibleAccounts(comboBox).Should().Equal(100, 120, 130, 400);
-        GetHighlightedAccounts(comboBox).Should().Equal(highlighted);
+        GetHighlightedAccounts(comboBox).Should().Equal(400);
     }
 
     [WpfFact]
@@ -183,7 +232,7 @@ public sealed class AccountComboBoxFilterTests : IDisposable
         using (new AssertionScope())
         {
             sut.FilterText.Should().BeEmpty();
-            sut.IsFilterVisible.Should().BeFalse();
+            sut.IsPlaceholderVisible.Should().BeTrue();
             GetVisibleAccounts(comboBox).Should().Equal(100, 120, 130, 400);
         }
     }
@@ -296,6 +345,16 @@ public sealed class AccountComboBoxFilterTests : IDisposable
             System.Windows.Threading.Dispatcher.CurrentDispatcher.Invoke(
                 () => { }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
         }
+    }
+
+    private static ScrollViewer FindScrollViewer(DependencyObject element)
+    {
+        while (element is not ScrollViewer)
+        {
+            element = VisualTreeHelper.GetParent(element);
+        }
+
+        return (ScrollViewer)element;
     }
 
     private static ulong[] GetVisibleAccounts(ComboBox comboBox)

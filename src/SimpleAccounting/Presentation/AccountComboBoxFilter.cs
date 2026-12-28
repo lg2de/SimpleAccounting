@@ -12,7 +12,6 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using lg2de.SimpleAccounting.Model;
-using lg2de.SimpleAccounting.Properties;
 
 /// <summary>
 ///     Implements filtering the accounts of a <see cref="ComboBox"/> by typing while the drop-down is open.
@@ -38,15 +37,7 @@ internal sealed class AccountComboBoxFilter
             typeof(AccountComboBoxFilter));
 
     private readonly ComboBox comboBox;
-    private readonly TextBlock filterTextBlock = new() { VerticalAlignment = VerticalAlignment.Center };
-
-    private readonly TextBlock noMatchTextBlock = new()
-    {
-        Margin = new Thickness(10, 0, 0, 0),
-        VerticalAlignment = VerticalAlignment.Center,
-        Text = Resources.AccountFilter_NoMatch
-    };
-
+    private readonly AccountFilterControl filterControl = new();
     private readonly Popup popup;
 
     private AccountComboBoxFilter(ComboBox comboBox)
@@ -61,14 +52,19 @@ internal sealed class AccountComboBoxFilter
     internal string FilterText { get; private set; } = string.Empty;
 
     /// <summary>
-    ///     Gets a value indicating whether the filter text is presented to the user.
+    ///     Gets a value indicating whether the filter control is presented to the user.
     /// </summary>
     internal bool IsFilterVisible => this.popup.IsOpen;
 
     /// <summary>
     ///     Gets a value indicating whether the user is informed about missing matches.
     /// </summary>
-    internal bool IsNoMatchVisible => this.noMatchTextBlock.Visibility == Visibility.Visible;
+    internal bool IsNoMatchVisible => this.filterControl.IsNoMatchVisible;
+
+    /// <summary>
+    ///     Gets a value indicating whether the user is informed about the possibility to filter.
+    /// </summary>
+    internal bool IsPlaceholderVisible => this.filterControl.IsPlaceholderVisible;
 
     private IEnumerable<ComboBoxItem> Containers =>
         Enumerable.Range(0, this.comboBox.Items.Count)
@@ -118,6 +114,7 @@ internal sealed class AccountComboBoxFilter
     {
         this.comboBox.PreviewTextInput += this.OnPreviewTextInput;
         this.comboBox.PreviewKeyDown += this.OnPreviewKeyDown;
+        this.comboBox.DropDownOpened += this.OnDropDownOpened;
         this.comboBox.DropDownClosed += this.OnDropDownClosed;
     }
 
@@ -125,7 +122,9 @@ internal sealed class AccountComboBoxFilter
     {
         this.comboBox.PreviewTextInput -= this.OnPreviewTextInput;
         this.comboBox.PreviewKeyDown -= this.OnPreviewKeyDown;
+        this.comboBox.DropDownOpened -= this.OnDropDownOpened;
         this.comboBox.DropDownClosed -= this.OnDropDownClosed;
+        this.popup.IsOpen = false;
         this.SetFilter(string.Empty);
     }
 
@@ -152,22 +151,32 @@ internal sealed class AccountComboBoxFilter
         {
             e.Handled = true;
             this.SetFilter(this.FilterText[..^1]);
+            return;
         }
-        else if (e.Key == Key.Escape)
+
+        if (e.Key == Key.Escape)
         {
             // The next escape will close the drop-down.
             e.Handled = true;
             this.SetFilter(string.Empty);
+            return;
         }
-        else if (IsClosingWithSelection(e))
+
+        if (IsClosingWithSelection(e))
         {
             // The control would select the highlighted account even if it is hidden.
             e.Handled = !this.Containers.Any(x => x.IsHighlighted && x.Visibility == Visibility.Visible);
         }
     }
 
+    private void OnDropDownOpened(object? sender, EventArgs e)
+    {
+        this.popup.IsOpen = true;
+    }
+
     private void OnDropDownClosed(object? sender, EventArgs e)
     {
+        this.popup.IsOpen = false;
         this.SetFilter(string.Empty);
     }
 
@@ -180,24 +189,60 @@ internal sealed class AccountComboBoxFilter
 
         this.FilterText = filterText;
 
-        var hasMatch = false;
+        var hasMatch = this.ShowAccounts(
+            x => x.DataContext is AccountDefinition account && AccountFilter.IsMatch(account, filterText));
+        this.filterControl.Update(filterText, hasMatch);
+
+        if (!hasMatch || !this.comboBox.IsDropDownOpen)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(filterText))
+        {
+            this.HighlightSelectedAccount();
+        }
+        else
+        {
+            this.HighlightFirstVisibleAccount();
+        }
+    }
+
+    /// <summary>
+    ///     Shows the accounts fulfilling the predicate and hides all others.
+    /// </summary>
+    /// <returns>Value indicating whether at least one account is visible.</returns>
+    private bool ShowAccounts(Predicate<ComboBoxItem> predicate)
+    {
+        var anyVisible = false;
         foreach (var container in this.Containers)
         {
-            var isMatch = container.DataContext is AccountDefinition account
-                          && AccountFilter.IsMatch(account, filterText);
-            container.Visibility = isMatch ? Visibility.Visible : Visibility.Collapsed;
-            hasMatch |= isMatch;
+            var isVisible = predicate(container);
+            container.Visibility = isVisible ? Visibility.Visible : Visibility.Collapsed;
+            anyVisible |= isVisible;
         }
 
-        this.filterTextBlock.Text = filterText;
-        this.noMatchTextBlock.Visibility = hasMatch ? Visibility.Collapsed : Visibility.Visible;
-        this.popup.IsOpen = filterText.Length > 0;
+        // The visibility must be applied before navigation and scrolling.
+        this.comboBox.UpdateLayout();
+        return anyVisible;
+    }
 
-        if (hasMatch && !string.IsNullOrWhiteSpace(filterText) && !Keyboard.Modifiers.HasFlag(ModifierKeys.Alt))
+    /// <summary>
+    ///     Highlights the selected account and scrolls it into view, as if the drop-down has just been opened.
+    /// </summary>
+    private void HighlightSelectedAccount()
+    {
+        var selected = this.Containers.FirstOrDefault(x => x.IsSelected);
+        if (selected == null)
         {
-            // The control ignores the navigation in combination with Alt (as part of AltGr).
-            this.HighlightFirstMatch();
+            return;
         }
+
+        // Only the first visible account can be highlighted, so the others are hidden temporarily.
+        this.ShowAccounts(x => ReferenceEquals(x, selected));
+        this.HighlightFirstVisibleAccount();
+        this.ShowAccounts(_ => true);
+        selected.BringIntoView();
     }
 
     /// <summary>
@@ -207,49 +252,37 @@ internal sealed class AccountComboBoxFilter
     ///     The highlighted item cannot be set from outside the control.
     ///     So, the navigation to the first item is triggered like the user would do.
     /// </remarks>
-    private void HighlightFirstMatch()
+    private void HighlightFirstVisibleAccount()
     {
-        // The visibility must be applied before navigation.
-        this.comboBox.UpdateLayout();
-        var source = PresentationSource.FromVisual(this.comboBox);
-        this.comboBox.RaiseEvent(
-            new KeyEventArgs(Keyboard.PrimaryDevice, source, timestamp: 0, Key.Home)
-            {
-                RoutedEvent = Keyboard.KeyDownEvent
-            });
+        // The control ignores the navigation in combination with Alt (as part of AltGr).
+        if (!Keyboard.Modifiers.HasFlag(ModifierKeys.Alt))
+        {
+            var source = PresentationSource.FromVisual(this.comboBox);
+            this.comboBox.RaiseEvent(
+                new KeyEventArgs(Keyboard.PrimaryDevice, source, timestamp: 0, Key.Home)
+                {
+                    RoutedEvent = Keyboard.KeyDownEvent
+                });
+        }
     }
 
     /// <summary>
-    ///     Creates the popup presenting the filter text on top of the selected account.
+    ///     Creates the popup presenting the filter control on top of the selected account.
     /// </summary>
     private Popup CreatePopup()
     {
-        var icon = new TextBlock
-        {
-            Margin = new Thickness(0, 0, 8, 0), VerticalAlignment = VerticalAlignment.Center, Text = "\uE721"
-        };
-        icon.SetResourceReference(TextBlock.FontFamilyProperty, "SymbolThemeFontFamily");
-        icon.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorSecondaryBrush");
-        this.filterTextBlock.SetResourceReference(TextBlock.ForegroundProperty, "TextFillColorPrimaryBrush");
-        this.noMatchTextBlock.SetResourceReference(TextBlock.ForegroundProperty, "SystemFillColorCriticalBrush");
-
-        var panel = new StackPanel { Orientation = Orientation.Horizontal };
-        panel.Children.Add(icon);
-        panel.Children.Add(this.filterTextBlock);
-        panel.Children.Add(this.noMatchTextBlock);
-
-        var border = new Border
-        {
-            Padding = new Thickness(10, 0, 10, 0), BorderThickness = new Thickness(1), Child = panel
-        };
-        border.SetResourceReference(Border.BackgroundProperty, "SolidBackgroundFillColorBaseBrush");
-        border.SetResourceReference(Border.BorderBrushProperty, "AccentFillColorDefaultBrush");
-        border.SetBinding(FrameworkElement.WidthProperty, this.CreateBinding(nameof(ComboBox.ActualWidth)));
-        border.SetBinding(FrameworkElement.HeightProperty, this.CreateBinding(nameof(ComboBox.ActualHeight)));
+        this.filterControl.SetBinding(
+            FrameworkElement.WidthProperty, this.CreateBinding(nameof(ComboBox.ActualWidth)));
+        this.filterControl.SetBinding(
+            FrameworkElement.HeightProperty, this.CreateBinding(nameof(ComboBox.ActualHeight)));
 
         return new Popup
         {
-            PlacementTarget = this.comboBox, Placement = PlacementMode.Relative, Focusable = false, Child = border
+            PlacementTarget = this.comboBox,
+            Placement = PlacementMode.Relative,
+            AllowsTransparency = true,
+            Focusable = false,
+            Child = this.filterControl
         };
     }
 
