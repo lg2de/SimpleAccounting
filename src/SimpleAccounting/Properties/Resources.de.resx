@@ -150,10 +150,10 @@ Wollen Sie Speichern?</value>
     <value>Neue Buchung erstellen</value>
   </data>
   <data name="Header_CreateAccount" xml:space="preserve">
-    <value>Account erstellen</value>
+    <value>Konto erstellen</value>
   </data>
   <data name="Header_EditAccount" xml:space="preserve">
-    <value>Account bearbeiten</value>
+    <value>Konto bearbeiten</value>
   </data>
   <data name="Word_Various" xml:space="preserve">
     <value>Diverse</value>
@@ -168,7 +168,7 @@ Wollen Sie Speichern?</value>
     <value>Bestandskontosalden</value>
   </data>
   <data name="Header_AnnualBalance" xml:space="preserve">
-    <value>Jahresbilanz</value>
+    <value>Jahresabschluss</value>
   </data>
   <data name="Word_AccountNumber" xml:space="preserve">
     <value>Kontonummer</value>
@@ -177,7 +177,7 @@ Wollen Sie Speichern?</value>
     <value>Kontoname</value>
   </data>
   <data name="Word_AccountGroup" xml:space="preserve">
-    <value>Kontogruppe</value>
+    <value>Kontengruppe</value>
   </data>
   <data name="Word_AccountType" xml:space="preserve">
     <value>Kontotyp</value>
@@ -192,7 +192,7 @@ Wollen Sie Speichern?</value>
     <value>Saldovortragskonto</value>
   </data>
   <data name="Header_CloseYear" xml:space="preserve">
-    <value>Jahresabschluss</value>
+    <value>Buchungsjahr abschließen</value>
   </data>
   <data name="Question_CloseYearX" xml:space="preserve">
     <value>Wollen Sie das Jahr {0} abschließen?</value>
@@ -228,7 +228,7 @@ Wollen Sie Speichern?</value>
     <value>Einnahmeart</value>
   </data>
   <data name="Label_SourceAndRemoteAccount" xml:space="preserve">
-    <value>Herkunft
+    <value>Erhalten auf
 (Gegenkonto)</value>
   </data>
   <data name="Word_Expense" xml:space="preserve">
@@ -238,7 +238,7 @@ Wollen Sie Speichern?</value>
     <value>Ausgabeart</value>
   </data>
   <data name="Label_DebitAccountRemoteAccount" xml:space="preserve">
-    <value>Belastungskonto
+    <value>Bezahlt über
 (Gegenkonto)</value>
   </data>
   <data name="Word_OpeningBooking" xml:space="preserve">
@@ -260,7 +260,7 @@ Wollen Sie Speichern?</value>
     <value>Hinweise:
 Wählen Sie das Konto aus, in welches Buchungen importiert werden sollen.
 (Es werden nur Konten angezeigt, welche eine Import-Konfiguration haben.)
-Die importierten Empfängernamen und Buchungstexte können korrigiert werden.</value>
+Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert werden.</value>
   </data>
   <data name="AccountConfiguration_FileFormat" xml:space="preserve">
     <value>Dateiformat</value>
@@ -287,10 +287,10 @@ Die importierten Empfängernamen und Buchungstexte können korrigiert werden.</v
     <value>Alles Buchen</value>
   </data>
   <data name="Word_BookingNumber_Short" xml:space="preserve">
-    <value>Belegnr.</value>
+    <value>Buchungsnr.</value>
   </data>
   <data name="Word_Recipient" xml:space="preserve">
-    <value>Empfänger</value>
+    <value>Zahlungspartner</value>
   </data>
   <data name="Word_Skip" xml:space="preserve">
     <value>Überspringen</value>
@@ -380,10 +380,10 @@ Die importierten Empfängernamen und Buchungstexte können korrigiert werden.</v
     <value>Berichte</value>
   </data>
   <data name="Menu_Reports_AccountJournal" xml:space="preserve">
-    <value>Kontenblätter</value>
+    <value>Kontoblätter</value>
   </data>
   <data name="Menu_Reports_AnnualBalance" xml:space="preserve">
-    <value>Jahresbilanz</value>
+    <value>Jahresabschluss</value>
   </data>
   <data name="Menu_Reports_AssetBalance" xml:space="preserve">
     <value>Bestandskontosalden</value>
@@ -392,7 +392,7 @@ Die importierten Empfängernamen und Buchungstexte können korrigiert werden.</v
     <value>Summen und Salden</value>
   </data>
   <data name="Header_AccountJournalX" xml:space="preserve">
-    <value>Kontenblatt '{0}'</value>
+    <value>Kontoblatt '{0}'</value>
   </data>
   <data name="AccountsContextMenu_EditAccount" xml:space="preserve">
     <value>Konto bearbeiten</value>
@@ -401,7 +401,7 @@ Die importierten Empfängernamen und Buchungstexte können korrigiert werden.</v
     <value>Konto erstellen</value>
   </data>
   <data name="AccountsContextMenu_RefreshAccountJournal" xml:space="preserve">
-    <value>Kontenblatt aktualisieren</value>
+    <value>Kontoblatt aktualisieren</value>
   </data>
   <data name="AccountsContextMenu_ShowInactiveAccounts" xml:space="preserve">
     <value>Inaktive Konten anzeigen</value>
@@ -453,16 +453,16 @@ konto</value>
     <value>Verbindlichkeiten</value>
   </data>
   <data name="Word_Incomes" xml:space="preserve">
-    <value>Einnahmen</value>
+    <value>Erträge</value>
   </data>
   <data name="Word_Expenses" xml:space="preserve">
-    <value>Ausgaben</value>
+    <value>Aufwendungen</value>
   </data>
   <data name="Report_AnnualNetProfitAndLoss" xml:space="preserve">
-    <value>Jahresüberschuß/-verlust</value>
+    <value>Jahresüberschuss/-fehlbetrag</value>
   </data>
   <data name="Word_Asset" xml:space="preserve">
-    <value>Vermögen</value>
+    <value>Reinvermögen</value>
   </data>
   <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
     <value>Soll-
@@ -593,10 +593,10 @@ Ohne eine solche Konfiguration für mindestens ein Konto ist diese Funktion deak
     <value>Bestand</value>
   </data>
   <data name="AccountType_Income" xml:space="preserve">
-    <value>Einnahme</value>
+    <value>Ertrag</value>
   </data>
   <data name="AccountType_Expense" xml:space="preserve">
-    <value>Ausgabe</value>
+    <value>Aufwand</value>
   </data>
   <data name="AccountType_Credit" xml:space="preserve">
     <value>Kreditor</value>

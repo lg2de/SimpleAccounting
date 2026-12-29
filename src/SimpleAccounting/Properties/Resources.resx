@@ -144,10 +144,10 @@ Do you want to save?</value>
     <value>Balance</value>
   </data>
   <data name="Header_EditBooking" xml:space="preserve">
-    <value>Edit booking entry</value>
+    <value>Edit journal entry</value>
   </data>
   <data name="Header_NewBooking" xml:space="preserve">
-    <value>Create new booking entry</value>
+    <value>Create new journal entry</value>
   </data>
   <data name="Header_CreateAccount" xml:space="preserve">
     <value>Create account</value>
@@ -162,16 +162,16 @@ Do you want to save?</value>
     <value>Journal</value>
   </data>
   <data name="Header_AccountSheets" xml:space="preserve">
-    <value>Account sheets</value>
+    <value>Account ledgers</value>
   </data>
   <data name="Header_TotalsAndBalances" xml:space="preserve">
-    <value>Totals and balances</value>
+    <value>Trial balance</value>
   </data>
   <data name="Header_AssetBalances" xml:space="preserve">
     <value>Asset balances</value>
   </data>
   <data name="Header_AnnualBalance" xml:space="preserve">
-    <value>Annual balance</value>
+    <value>Annual financial statements</value>
   </data>
   <data name="Word_AccountNumber" xml:space="preserve">
     <value>Account number</value>
@@ -195,28 +195,28 @@ Do you want to save?</value>
     <value>Cancel</value>
   </data>
   <data name="Word_CarriedForwardAccount" xml:space="preserve">
-    <value>Carried forward account</value>
+    <value>Balance carried forward account</value>
   </data>
   <data name="Header_CloseYear" xml:space="preserve">
-    <value>Close year</value>
+    <value>Close fiscal year</value>
   </data>
   <data name="Question_CloseYearX" xml:space="preserve">
-    <value>Do you want to close the year {0}?</value>
+    <value>Do you want to close the fiscal year {0}?</value>
   </data>
   <data name="Word_Split" xml:space="preserve">
-    <value>Splitt</value>
+    <value>Split</value>
   </data>
   <data name="Word_BookingText" xml:space="preserve">
-    <value>Booking text</value>
+    <value>Description</value>
   </data>
   <data name="Tooltip_SplitBookingValue" xml:space="preserve">
-    <value>Proportionate booking value of the entry</value>
+    <value>Partial amount of the journal entry</value>
   </data>
   <data name="Word_BookingNumber" xml:space="preserve">
-    <value>Booking number</value>
+    <value>Entry number</value>
   </data>
   <data name="Label_ValueWithCurrencyX" xml:space="preserve">
-    <value>Value ({0})</value>
+    <value>Amount ({0})</value>
   </data>
   <data name="Header_DebitCredit" xml:space="preserve">
     <value>Debit/Credit</value>
@@ -234,8 +234,8 @@ Do you want to save?</value>
     <value>Income type</value>
   </data>
   <data name="Label_SourceAndRemoteAccount" xml:space="preserve">
-    <value>Source
-(Remote account)</value>
+    <value>Received in
+(Offsetting account)</value>
   </data>
   <data name="Word_Expense" xml:space="preserve">
     <value>Expense</value>
@@ -244,17 +244,17 @@ Do you want to save?</value>
     <value>Expense type</value>
   </data>
   <data name="Label_DebitAccountRemoteAccount" xml:space="preserve">
-    <value>Debit account
-(Remote account)</value>
+    <value>Paid from
+(Offsetting account)</value>
   </data>
   <data name="Word_OpeningBooking" xml:space="preserve">
-    <value>Opening booking</value>
+    <value>Opening entry</value>
   </data>
   <data name="Word_FollowUp" xml:space="preserve">
     <value>Follow up</value>
   </data>
   <data name="Action_Book" xml:space="preserve">
-    <value>Book (CTRL-ENTER)</value>
+    <value>Post (CTRL-ENTER)</value>
   </data>
   <data name="Action_Save" xml:space="preserve">
     <value>Save (CTRL-ENTER)</value>
@@ -264,9 +264,9 @@ Do you want to save?</value>
   </data>
   <data name="ImportData_Notes" xml:space="preserve">
     <value>Notes:
-Select the account to which booking are to be imported.
+Select the account to which journal entries are to be imported.
 (Only accounts that have an import configuration are available for selection).
-The imported recipient names and transaction texts can be modified.</value>
+The imported payee/payer names and descriptions can be modified.</value>
   </data>
   <data name="AccountConfiguration_FileFormat" xml:space="preserve">
     <value>File format</value>
@@ -284,28 +284,28 @@ The imported recipient names and transaction texts can be modified.</value>
     <value>Start import:</value>
   </data>
   <data name="Action_BookPartially" xml:space="preserve">
-    <value>Book partially</value>
+    <value>Post partially</value>
   </data>
   <data name="Tooltip_BookPartially" xml:space="preserve">
-    <value>All entries with assigned remote account will be booked.</value>
+    <value>All entries with an assigned offsetting account will be posted.</value>
   </data>
   <data name="Action_BookAll" xml:space="preserve">
-    <value>Book all</value>
+    <value>Post all</value>
   </data>
   <data name="Word_BookingNumber_Short" xml:space="preserve">
-    <value>Booking no.</value>
+    <value>Entry no.</value>
   </data>
   <data name="Word_Recipient" xml:space="preserve">
-    <value>Recipient</value>
+    <value>Payee/payer</value>
   </data>
   <data name="Word_Skip" xml:space="preserve">
     <value>Skip</value>
   </data>
   <data name="Word_Value" xml:space="preserve">
-    <value>Value</value>
+    <value>Amount</value>
   </data>
   <data name="Word_RemoteAccount" xml:space="preserve">
-    <value>Remote account</value>
+    <value>Offsetting account</value>
   </data>
   <data name="Word_OpenItem" xml:space="preserve">
     <value>Open item</value>
@@ -320,10 +320,10 @@ The imported recipient names and transaction texts can be modified.</value>
     <value>Import of bank account data</value>
   </data>
   <data name="FileFilter_ImportData" xml:space="preserve">
-    <value>Booking data files (*.csv)|*.csv</value>
+    <value>Transaction data files (*.csv)|*.csv</value>
   </data>
   <data name="ImportData_AlreadyBooked" xml:space="preserve">
-    <value>&lt;already booked&gt;</value>
+    <value>&lt;already posted&gt;</value>
   </data>
   <data name="ImportData_NoRelevantDataFoundInX" xml:space="preserve">
     <value>No relevant data found in {0}.</value>
@@ -359,16 +359,16 @@ The imported recipient names and transaction texts can be modified.</value>
     <value>Actions</value>
   </data>
   <data name="Menu_Actions_AddBooking" xml:space="preserve">
-    <value>Add booking</value>
+    <value>Add journal entry</value>
   </data>
   <data name="Menu_Actions_ImportBookings" xml:space="preserve">
-    <value>Import bookings</value>
+    <value>Import journal entries</value>
   </data>
   <data name="Menu_Actions_CloseYear" xml:space="preserve">
-    <value>Close year</value>
+    <value>Close fiscal year</value>
   </data>
   <data name="Menu_Actions_SelectYear" xml:space="preserve">
-    <value>Select booking year</value>
+    <value>Select fiscal year</value>
   </data>
   <data name="Menu_Actions_NewAccount" xml:space="preserve">
     <value>New account</value>
@@ -380,16 +380,16 @@ The imported recipient names and transaction texts can be modified.</value>
     <value>Journal</value>
   </data>
   <data name="Menu_Reports_AccountJournal" xml:space="preserve">
-    <value>Account journal</value>
+    <value>Account ledgers</value>
   </data>
   <data name="Menu_Reports_TotalsAndBalances" xml:space="preserve">
-    <value>Totals and Balances</value>
+    <value>Trial balance</value>
   </data>
   <data name="Menu_Reports_AssetBalance" xml:space="preserve">
     <value>Asset balance</value>
   </data>
   <data name="Menu_Reports_AnnualBalance" xml:space="preserve">
-    <value>Annual balance</value>
+    <value>Annual financial statements</value>
   </data>
   <data name="Menu_Help" xml:space="preserve">
     <value>Help</value>
@@ -404,7 +404,7 @@ The imported recipient names and transaction texts can be modified.</value>
     <value>Check for updates</value>
   </data>
   <data name="Header_AnnualJournal" xml:space="preserve">
-    <value>Journal of booking year</value>
+    <value>Journal of fiscal year</value>
   </data>
   <data name="Word_DebitAccount" xml:space="preserve">
     <value>Debit account</value>
@@ -413,13 +413,13 @@ The imported recipient names and transaction texts can be modified.</value>
     <value>Credit account</value>
   </data>
   <data name="Header_AccountJournalX" xml:space="preserve">
-    <value>Account journal '{0}'</value>
+    <value>Account ledger '{0}'</value>
   </data>
   <data name="Word_DebitValue" xml:space="preserve">
-    <value>Debit value</value>
+    <value>Debit amount</value>
   </data>
   <data name="Word_CreditValue" xml:space="preserve">
-    <value>Credit value</value>
+    <value>Credit amount</value>
   </data>
   <data name="Word_Accounts" xml:space="preserve">
     <value>Accounts</value>
@@ -428,7 +428,7 @@ The imported recipient names and transaction texts can be modified.</value>
     <value>Number</value>
   </data>
   <data name="AccountsContextMenu_RefreshAccountJournal" xml:space="preserve">
-    <value>Refresh account journal</value>
+    <value>Refresh account ledger</value>
   </data>
   <data name="AccountsContextMenu_EditAccount" xml:space="preserve">
     <value>Edit account</value>
@@ -447,14 +447,14 @@ The imported recipient names and transaction texts can be modified.</value>
   </data>
   <data name="Word_DebitValue_Wrapped" xml:space="preserve">
     <value>Debit
-value</value>
+amount</value>
   </data>
   <data name="Word_CreditValue_Wrapped" xml:space="preserve">
     <value>Credit
-value</value>
+amount</value>
   </data>
   <data name="Word_RemoteAccount_Wrapped" xml:space="preserve">
-    <value>Remote
+    <value>Offset
 account</value>
   </data>
   <data name="Word_Receivables" xml:space="preserve">
@@ -464,7 +464,7 @@ account</value>
     <value>Liabilities</value>
   </data>
   <data name="Word_Incomes" xml:space="preserve">
-    <value>Incomes</value>
+    <value>Income</value>
   </data>
   <data name="Word_Expenses" xml:space="preserve">
     <value>Expenses</value>
@@ -473,7 +473,7 @@ account</value>
     <value>Annual net profit/loss</value>
   </data>
   <data name="Word_Asset" xml:space="preserve">
-    <value>Asset</value>
+    <value>Net assets</value>
   </data>
   <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
     <value>Debit
@@ -485,22 +485,22 @@ account</value>
   </data>
   <data name="Report_LastBooking_Wrapped" xml:space="preserve">
     <value>Last
-booking</value>
+entry</value>
   </data>
   <data name="Report_OpeningAssets" xml:space="preserve">
-    <value>Assets</value>
+    <value>Debit</value>
   </data>
   <data name="Report_OpeningLiabilities" xml:space="preserve">
-    <value>Liabilities</value>
+    <value>Credit</value>
   </data>
   <data name="Word_OpeningBalance" xml:space="preserve">
     <value>Opening balance</value>
   </data>
   <data name="Report_TotalsInTimeRange" xml:space="preserve">
-    <value>Totals in range</value>
+    <value>Period totals</value>
   </data>
   <data name="Report_BalanceAtTheEnd" xml:space="preserve">
-    <value>Balance at the end</value>
+    <value>Closing balance</value>
   </data>
   <data name="Word_AccountNumber_Wrapped" xml:space="preserve">
     <value>Account
@@ -556,7 +556,7 @@ For details see log file: {2}</value>
 For details see log file: {1}</value>
   </data>
   <data name="CloseYear_TextOptionDescription" xml:space="preserve">
-    <value>Text for opening bookings</value>
+    <value>Text for opening entries</value>
   </data>
   <data name="CloseYear_TextOptionNumbered" xml:space="preserve">
     <value>Numbered</value>
@@ -565,13 +565,13 @@ For details see log file: {1}</value>
     <value>With account name</value>
   </data>
   <data name="CloseYear_OpeningValueX" xml:space="preserve">
-    <value>Opening value {0}</value>
+    <value>Opening balance {0}</value>
   </data>
   <data name="ImportData_UseReverseOrder" xml:space="preserve">
     <value>Import in reverse order</value>
   </data>
   <data name="ImportData_MissingAccountWarning" xml:space="preserve">
-    <value>Attention, currently no booking accounts are configured for import.
+    <value>Attention, currently no accounts are configured for import.
 Without such configuration for at least one account, this function is disabled.</value>
   </data>
   <data name="EditAccount_ImportActive" xml:space="preserve">
@@ -614,13 +614,13 @@ Without such configuration for at least one account, this function is disabled.<
     <value>Expense</value>
   </data>
   <data name="AccountType_Credit" xml:space="preserve">
-    <value>Credit</value>
+    <value>Supplier</value>
   </data>
   <data name="AccountType_Debit" xml:space="preserve">
-    <value>Debit</value>
+    <value>Customer</value>
   </data>
   <data name="AccountType_Carryforward" xml:space="preserve">
-    <value>Carry forward</value>
+    <value>Balance carried forward</value>
   </data>
   <data name="JournalContextMenu_Duplicate" xml:space="preserve">
     <value>Create copy</value>
@@ -677,10 +677,10 @@ or contact other experts by forwarding the detailed information via email or oth
 Error message:</value>
   </data>
   <data name="Action_SetRemoteAccounts" xml:space="preserve">
-    <value>Assign Remote Accounts</value>
+    <value>Assign offsetting accounts</value>
   </data>
   <data name="Tooltip_SetRemoteAccounts" xml:space="preserve">
-    <value>Sets the remote account for all entries without one. Open items with the same value are used first, then the similarity of the names. Ambiguous entries remain empty.</value>
+    <value>Sets the offsetting account for all entries without one. Open items with the same amount are used first, then the similarity of the names. Ambiguous entries remain empty.</value>
   </data>
   <data name="ProjectOptions_TabGeneral" xml:space="preserve">
     <value>General</value>
@@ -701,7 +701,7 @@ Error message:</value>
     <value>Page break between accounts</value>
   </data>
   <data name="ProjectOptions_ShowCurrency" xml:space="preserve">
-    <value>Show currency with values</value>
+    <value>Show currency with amounts</value>
   </data>
   <data name="ProjectOptions_Signatures" xml:space="preserve">
     <value>Signatures</value>
@@ -713,13 +713,13 @@ Error message:</value>
     <value>Move down</value>
   </data>
   <data name="ProjectOptions_TabBookingTemplates" xml:space="preserve">
-    <value>Booking templates</value>
+    <value>Journal entry templates</value>
   </data>
   <data name="ProjectOptions_NoAccount" xml:space="preserve">
     <value>(none)</value>
   </data>
   <data name="ProjectOptions_TemplateTextRequired" xml:space="preserve">
-    <value>The booking text must not be empty.</value>
+    <value>The description must not be empty.</value>
   </data>
   <data name="ProjectOptions_TemplateSameAccounts" xml:space="preserve">
     <value>Debit and credit account must be different.</value>

@@ -152,7 +152,7 @@ public class ImportBookingsViewModelTests
                     RemoteAccount = new { ID = 6000 }
                 }
             ])
-            .And.AllBeEquivalentTo(new { Name = "<already booked>", IsExisting = true });
+            .And.AllBeEquivalentTo(new { Name = "<already posted>", IsExisting = true });
     }
 
     [Fact]

@@ -149,10 +149,10 @@ Voulez-vous enregistrer ?</value>
     <value>Solde</value>
   </data>
     <data name="Header_EditBooking" xml:space="preserve">
-    <value>Modifier l'entrée de journalisation</value>
+    <value>Modifier l'écriture</value>
   </data>
     <data name="Header_NewBooking" xml:space="preserve">
-    <value>Créer une nouvelle entrée de journalisation</value>
+    <value>Créer une nouvelle écriture</value>
   </data>
     <data name="Header_CreateAccount" xml:space="preserve">
     <value>Créer un compte</value>
@@ -164,16 +164,16 @@ Voulez-vous enregistrer ?</value>
     <value>Divers</value>
   </data>
   <data name="Header_AccountSheets" xml:space="preserve">
-    <value>Feuilles des comptes</value>
+    <value>Grand livre</value>
   </data>
     <data name="Header_TotalsAndBalances" xml:space="preserve">
-    <value>Totaux et soldes</value>
+    <value>Balance générale</value>
   </data>
     <data name="Header_AssetBalances" xml:space="preserve">
     <value>Soldes des actifs</value>
   </data>
     <data name="Header_AnnualBalance" xml:space="preserve">
-    <value>Bilan annuel</value>
+    <value>Comptes annuels</value>
   </data>
     <data name="Word_AccountNumber" xml:space="preserve">
     <value>Numéro de compte</value>
@@ -182,7 +182,7 @@ Voulez-vous enregistrer ?</value>
     <value>Nom du compte</value>
   </data>
     <data name="Word_AccountGroup" xml:space="preserve">
-    <value>Compte de groupe</value>
+    <value>Groupe de comptes</value>
   </data>
     <data name="Word_AccountType" xml:space="preserve">
     <value>Type de compte</value>
@@ -194,25 +194,25 @@ Voulez-vous enregistrer ?</value>
     <value>Annuler</value>
   </data>
     <data name="Word_CarriedForwardAccount" xml:space="preserve">
-    <value>Solde pour balance</value>
+    <value>Compte d'à-nouveaux</value>
   </data>
     <data name="Header_CloseYear" xml:space="preserve">
-    <value>Clôturer l'année</value>
+    <value>Clôturer l'exercice</value>
   </data>
     <data name="Question_CloseYearX" xml:space="preserve">
-    <value>Voulez-vous clôturer l'année {0} ?</value>
+    <value>Voulez-vous clôturer l'exercice {0} ?</value>
   </data>
     <data name="Word_Split" xml:space="preserve">
-    <value>Fractionner</value>
+    <value>Ventiler</value>
   </data>
     <data name="Word_BookingText" xml:space="preserve">
-    <value>Texte de journalisation</value>
+    <value>Libellé</value>
   </data>
     <data name="Tooltip_SplitBookingValue" xml:space="preserve">
-    <value>Diviser la valeur de la journalisation</value>
+    <value>Montant partiel de l'écriture</value>
   </data>
     <data name="Word_BookingNumber" xml:space="preserve">
-    <value>Numéro de journalisation</value>
+    <value>Numéro d'écriture</value>
   </data>
   <data name="Header_DebitCredit" xml:space="preserve">
     <value>Débit/Crédit</value>
@@ -224,45 +224,45 @@ Voulez-vous enregistrer ?</value>
     <value>Crédit</value>
   </data>
     <data name="Word_Income" xml:space="preserve">
-    <value>Revenu</value>
+    <value>Recette</value>
   </data>
     <data name="Word_IncomeType" xml:space="preserve">
-    <value>Type de revenu</value>
+    <value>Type de recette</value>
   </data>
     <data name="Label_SourceAndRemoteAccount" xml:space="preserve">
-    <value>Source
-(Compte distant)</value>
+    <value>Reçu sur
+(Contrepartie)</value>
   </data>
     <data name="Word_Expense" xml:space="preserve">
-    <value>Frais</value>
+    <value>Dépense</value>
   </data>
     <data name="Word_ExpenseType" xml:space="preserve">
     <value>Type de dépense</value>
   </data>
     <data name="Label_DebitAccountRemoteAccount" xml:space="preserve">
-    <value>Compte de débit
-(Compte distant)</value>
+    <value>Payé depuis
+(Contrepartie)</value>
   </data>
     <data name="Word_OpeningBooking" xml:space="preserve">
-    <value>Ouverture de la journalisation</value>
+    <value>Écriture d'ouverture</value>
   </data>
     <data name="Word_FollowUp" xml:space="preserve">
-    <value>Solde à nouveau</value>
+    <value>À suivre</value>
   </data>
     <data name="Action_Book" xml:space="preserve">
     <value>Comptabiliser (CTRL-ENTRÉE)</value>
   </data>
     <data name="Action_Save" xml:space="preserve">
-    <value>Enregister (CTRL-ENTRÉE)</value>
+    <value>Enregistrer (CTRL-ENTRÉE)</value>
   </data>
     <data name="Action_Close" xml:space="preserve">
     <value>Fermer (ESC)</value>
   </data>
     <data name="ImportData_Notes" xml:space="preserve">
     <value>Remarques:
-Sélectionnez le compte vers lequel les journalisations doivent être importées.
+Sélectionnez le compte vers lequel les écritures doivent être importées.
 (Seuls les comptes disposant d'une configuration d'importation peuvent être sélectionnés).
-Les noms de destinataires importés et les textes de transaction peuvent être modifiés.</value>
+Les noms des tiers et les libellés importés peuvent être modifiés.</value>
   </data>
     <data name="AccountConfiguration_FileFormat" xml:space="preserve">
     <value>Format du fichier</value>
@@ -280,19 +280,19 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Démarrer l'importation :</value>
   </data>
     <data name="Action_BookPartially" xml:space="preserve">
-    <value>Réserver partiellement</value>
+    <value>Comptabiliser partiellement</value>
   </data>
     <data name="Tooltip_BookPartially" xml:space="preserve">
-    <value>Toutes les entrées avec un compte distant attribué seront réservées.</value>
+    <value>Toutes les écritures avec un compte de contrepartie attribué seront comptabilisées.</value>
   </data>
     <data name="Action_BookAll" xml:space="preserve">
-    <value>Tout réserver</value>
+    <value>Tout comptabiliser</value>
   </data>
     <data name="Word_BookingNumber_Short" xml:space="preserve">
-    <value>No de journalisation</value>
+    <value>N° d'écriture</value>
   </data>
     <data name="Word_Recipient" xml:space="preserve">
-    <value>Destinataire</value>
+    <value>Tiers</value>
   </data>
     <data name="Word_Skip" xml:space="preserve">
     <value>Sauter</value>
@@ -301,13 +301,13 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Montant</value>
   </data>
     <data name="Word_RemoteAccount" xml:space="preserve">
-    <value>Compte distant</value>
+    <value>Compte de contrepartie</value>
   </data>
     <data name="Word_OpenItem" xml:space="preserve">
       <value>Poste ouvert</value>
     </data>
     <data name="Word_IsFollowup" xml:space="preserve">
-    <value>est un suivi</value>
+    <value>à suivre</value>
   </data>
     <data name="Word_ResetAssignment" xml:space="preserve">
     <value>Réinitialiser l'affectation</value>
@@ -316,10 +316,10 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Importation des données de compte bancaire</value>
   </data>
     <data name="FileFilter_ImportData" xml:space="preserve">
-    <value>Fichiers de données de journalisation (*.csv)|*.csv</value>
+    <value>Fichiers d'écritures (*.csv)|*.csv</value>
   </data>
     <data name="ImportData_AlreadyBooked" xml:space="preserve">
-    <value>&lt;déjà journalisé&gt;</value>
+    <value>&lt;déjà comptabilisé&gt;</value>
   </data>
     <data name="ImportData_NoRelevantDataFoundInX" xml:space="preserve">
     <value>Aucune donnée pertinente trouvée dans {0}.</value>
@@ -337,7 +337,7 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Nouveau</value>
   </data>
     <data name="Menu_Project_Open" xml:space="preserve">
-    <value>Ouvert</value>
+    <value>Ouvrir</value>
   </data>
     <data name="Menu_Project_Save" xml:space="preserve">
     <value>Sauvegarder</value>
@@ -355,16 +355,16 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Actions</value>
   </data>
     <data name="Menu_Actions_AddBooking" xml:space="preserve">
-    <value>Ajouter une journalisation</value>
+    <value>Ajouter une écriture</value>
   </data>
     <data name="Menu_Actions_ImportBookings" xml:space="preserve">
-    <value>Importation des journalisations</value>
+    <value>Importer des écritures</value>
   </data>
     <data name="Menu_Actions_CloseYear" xml:space="preserve">
-    <value>Clôturer l'année</value>
+    <value>Clôturer l'exercice</value>
   </data>
     <data name="Menu_Actions_SelectYear" xml:space="preserve">
-    <value>Sélectionnez l'année de journalisation</value>
+    <value>Sélectionner l'exercice</value>
   </data>
     <data name="Menu_Actions_NewAccount" xml:space="preserve">
     <value>Nouveau compte</value>
@@ -373,16 +373,16 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Rapports</value>
   </data>
   <data name="Menu_Reports_AccountJournal" xml:space="preserve">
-    <value>Feuilles des comptes</value>
+    <value>Grand livre</value>
   </data>
     <data name="Menu_Reports_TotalsAndBalances" xml:space="preserve">
-    <value>Totaux et soldes</value>
+    <value>Balance générale</value>
   </data>
     <data name="Menu_Reports_AssetBalance" xml:space="preserve">
     <value>Solde de l'actif</value>
   </data>
     <data name="Menu_Reports_AnnualBalance" xml:space="preserve">
-    <value>Bilan annuel</value>
+    <value>Comptes annuels</value>
   </data>
     <data name="Menu_Help" xml:space="preserve">
     <value>Aide</value>
@@ -397,7 +397,7 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Vérifier les mises à jour</value>
   </data>
     <data name="Header_AnnualJournal" xml:space="preserve">
-    <value>Journal de l'année</value>
+    <value>Journal de l'exercice</value>
   </data>
     <data name="Word_DebitAccount" xml:space="preserve">
     <value>Compte à débiter</value>
@@ -406,13 +406,13 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Compte à créditer</value>
   </data>
     <data name="Header_AccountJournalX" xml:space="preserve">
-    <value>Journal de compte '{0}'</value>
+    <value>Grand livre du compte '{0}'</value>
   </data>
     <data name="Word_DebitValue" xml:space="preserve">
-    <value>Valeur du débit</value>
+    <value>Montant débit</value>
   </data>
     <data name="Word_CreditValue" xml:space="preserve">
-    <value>Valeur du crédit</value>
+    <value>Montant crédit</value>
   </data>
     <data name="Word_Accounts" xml:space="preserve">
     <value>Comptes</value>
@@ -421,7 +421,7 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Numéro</value>
   </data>
     <data name="AccountsContextMenu_RefreshAccountJournal" xml:space="preserve">
-    <value>Actualiser le journal</value>
+    <value>Actualiser le grand livre</value>
   </data>
     <data name="AccountsContextMenu_EditAccount" xml:space="preserve">
     <value>Modifier le compte</value>
@@ -436,37 +436,37 @@ Les noms de destinataires importés et les textes de transaction peuvent être m
     <value>Page</value>
   </data>
     <data name="Word_Number_Short" xml:space="preserve">
-    <value>Non.</value>
+    <value>N°</value>
   </data>
     <data name="Word_DebitValue_Wrapped" xml:space="preserve">
-    <value>Valeur
-du débit</value>
+    <value>Montant
+débit</value>
   </data>
     <data name="Word_CreditValue_Wrapped" xml:space="preserve">
-    <value>Valeur 
-du crédit</value>
+    <value>Montant
+crédit</value>
   </data>
     <data name="Word_RemoteAccount_Wrapped" xml:space="preserve">
-    <value>Compte
-distant</value>
+    <value>Contre-
+partie</value>
   </data>
     <data name="Word_Receivables" xml:space="preserve">
-    <value>Passifs débiteurs</value>
+    <value>Créances</value>
   </data>
     <data name="Word_Liabilities" xml:space="preserve">
-    <value>Passifs créditeurs</value>
+    <value>Dettes</value>
   </data>
     <data name="Word_Incomes" xml:space="preserve">
-    <value>Revenus/Produit</value>
+    <value>Produits</value>
   </data>
     <data name="Word_Expenses" xml:space="preserve">
     <value>Charges</value>
   </data>
     <data name="Report_AnnualNetProfitAndLoss" xml:space="preserve">
-    <value>Résultat net annuel</value>
+    <value>Résultat net de l'exercice</value>
   </data>
     <data name="Word_Asset" xml:space="preserve">
-    <value>Actif</value>
+    <value>Actif net</value>
   </data>
     <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
     <value>Compte
@@ -478,22 +478,22 @@ de crédit</value>
   </data>
     <data name="Report_LastBooking_Wrapped" xml:space="preserve">
     <value>Dernière
-journalisation</value>
+écriture</value>
   </data>
     <data name="Report_OpeningAssets" xml:space="preserve">
-    <value>Actifs</value>
+    <value>Débit</value>
   </data>
     <data name="Report_OpeningLiabilities" xml:space="preserve">
-    <value>Passifs</value>
+    <value>Crédit</value>
   </data>
     <data name="Word_OpeningBalance" xml:space="preserve">
     <value>Solde d'ouverture</value>
   </data>
     <data name="Report_TotalsInTimeRange" xml:space="preserve">
-    <value>Totaux dans la plage</value>
+    <value>Mouvements de la période</value>
   </data>
     <data name="Report_BalanceAtTheEnd" xml:space="preserve">
-    <value>Bilan à la fin</value>
+    <value>Solde final</value>
   </data>
     <data name="Word_AccountNumber_Wrapped" xml:space="preserve">
     <value>Numéro 
@@ -511,8 +511,8 @@ Voulez-vous démarrer 'Cryptomator'?</value>
     <data name="Question_LoadAutoSaveProjectFileX" xml:space="preserve">
     <value>Il existe un fichier de sauvegarde créé automatiquement pour le projet
 {0}.
-Voulez-vous charger ce fichier de sauvegarde ?
-Si vous répondez Non", le fichier de sauvegarde sera supprimé."</value>
+Voulez-vous charger ce fichier de sauvegarde ?
+Si vous répondez "Non", le fichier de sauvegarde sera supprimé.</value>
   </data>
     <data name="Header_CheckForUpdates" xml:space="preserve">
     <value>Vérifier les mises à jour</value>
@@ -549,7 +549,7 @@ Pour plus de détails, consultez le fichier de log: {2}</value>
 Pour plus de détails, consultez le fichier de log: {1}</value>
   </data>
     <data name="CloseYear_TextOptionDescription" xml:space="preserve">
-    <value>Texte pour l'ouverture des journalisations</value>
+    <value>Texte des écritures d'ouverture</value>
   </data>
     <data name="CloseYear_TextOptionNumbered" xml:space="preserve">
     <value>Numéroté</value>
@@ -558,13 +558,13 @@ Pour plus de détails, consultez le fichier de log: {1}</value>
     <value>Avec nom de compte</value>
   </data>
     <data name="CloseYear_OpeningValueX" xml:space="preserve">
-    <value>Valeur d'ouverture {0}</value>
+    <value>Solde d'ouverture {0}</value>
   </data>
     <data name="ImportData_UseReverseOrder" xml:space="preserve">
     <value>Importer dans l'ordre inverse</value>
   </data>
     <data name="ImportData_MissingAccountWarning" xml:space="preserve">
-    <value>Attention, actuellement aucun compte de journalisation n'est configuré pour l'import.
+    <value>Attention, actuellement aucun compte n'est configuré pour l'import.
 Sans une telle configuration pour au moins un compte, cette fonction est désactivée.</value>
   </data>
     <data name="EditAccount_ImportActive" xml:space="preserve">
@@ -592,37 +592,37 @@ Sans une telle configuration pour au moins un compte, cette fonction est désact
     <value>Modifier les options du projet</value>
   </data>
   <data name="Label_ValueWithCurrencyX" xml:space="preserve">
-    <value>Valeur ({0})</value>
+    <value>Montant ({0})</value>
   </data>
   <data name="Menu_Project_Settings_ProjectOptions" xml:space="preserve">
     <value>Options du projet</value>
   </data>
   <data name="Word_Currency" xml:space="preserve">
-    <value>Monnaie</value>
+    <value>Devise</value>
   </data>
   <data name="AccountType_Asset" xml:space="preserve">
     <value>Actif</value>
   </data>
   <data name="AccountType_Carryforward" xml:space="preserve">
-    <value>Report à nouveau</value>
+    <value>À-nouveaux</value>
   </data>
   <data name="AccountType_Credit" xml:space="preserve">
-    <value>Crédit</value>
+    <value>Fournisseur</value>
   </data>
   <data name="AccountType_Debit" xml:space="preserve">
-    <value>Débit</value>
+    <value>Client</value>
   </data>
   <data name="AccountType_Income" xml:space="preserve">
-    <value>Revenu</value>
+    <value>Produit</value>
   </data>
   <data name="AccountType_Expense" xml:space="preserve">
-    <value>Dépenses</value>
+    <value>Charge</value>
   </data>
   <data name="JournalContextMenu_Duplicate" xml:space="preserve">
     <value>Créer une copie</value>
   </data>
   <data name="JournalContextMenu_Edit" xml:space="preserve">
-    <value>Modifier l'entrée</value>
+    <value>Modifier l'écriture</value>
   </data>
   <data name="Question_ExistingFileReservationX4" xml:space="preserve">
   <value>Le projet
@@ -674,10 +674,10 @@ ou
 Texte d'erreur:</value>
   </data>
     <data name="Action_SetRemoteAccounts" xml:space="preserve">
-      <value>Attribuer des comptes distants</value>
+      <value>Attribuer les comptes de contrepartie</value>
     </data>
     <data name="Tooltip_SetRemoteAccounts" xml:space="preserve">
-      <value>Définit le compte distant pour toutes les entrées qui n’en ont pas. Les postes ouverts de même montant sont utilisés en premier, puis la similarité des noms. Les entrées ambiguës restent vides.</value>
+      <value>Définit le compte de contrepartie pour toutes les écritures qui n’en ont pas. Les postes ouverts de même montant sont utilisés en premier, puis la similarité des noms. Les écritures ambiguës restent vides.</value>
     </data>
     <data name="ProjectOptions_TabGeneral" xml:space="preserve">
       <value>Général</value>
@@ -716,7 +716,7 @@ Texte d'erreur:</value>
       <value>(aucun)</value>
     </data>
     <data name="ProjectOptions_TemplateTextRequired" xml:space="preserve">
-      <value>Le texte de l'écriture ne doit pas être vide.</value>
+      <value>Le libellé ne doit pas être vide.</value>
     </data>
     <data name="ProjectOptions_TemplateSameAccounts" xml:space="preserve">
       <value>Les comptes de débit et de crédit doivent être différents.</value>

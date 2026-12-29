@@ -159,7 +159,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Refresh account journal.
+        ///   Looks up a localized string similar to Refresh account ledger.
         /// </summary>
         public static string AccountsContextMenu_RefreshAccountJournal {
             get {
@@ -186,7 +186,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Carry forward.
+        ///   Looks up a localized string similar to Balance carried forward.
         /// </summary>
         public static string AccountType_Carryforward {
             get {
@@ -195,7 +195,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Credit.
+        ///   Looks up a localized string similar to Supplier.
         /// </summary>
         public static string AccountType_Credit {
             get {
@@ -204,7 +204,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Debit.
+        ///   Looks up a localized string similar to Customer.
         /// </summary>
         public static string AccountType_Debit {
             get {
@@ -231,7 +231,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Book (CTRL-ENTER).
+        ///   Looks up a localized string similar to Post (CTRL-ENTER).
         /// </summary>
         public static string Action_Book {
             get {
@@ -240,7 +240,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Book all.
+        ///   Looks up a localized string similar to Post all.
         /// </summary>
         public static string Action_BookAll {
             get {
@@ -249,7 +249,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Book partially.
+        ///   Looks up a localized string similar to Post partially.
         /// </summary>
         public static string Action_BookPartially {
             get {
@@ -294,7 +294,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Assign Remote Accounts.
+        ///   Looks up a localized string similar to Assign offsetting accounts.
         /// </summary>
         public static string Action_SetRemoteAccounts {
             get {
@@ -303,7 +303,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Opening value {0}.
+        ///   Looks up a localized string similar to Opening balance {0}.
         /// </summary>
         public static string CloseYear_OpeningValueX {
             get {
@@ -321,7 +321,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Text for opening bookings.
+        ///   Looks up a localized string similar to Text for opening entries.
         /// </summary>
         public static string CloseYear_TextOptionDescription {
             get {
@@ -412,7 +412,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Booking data files (*.csv)|*.csv.
+        ///   Looks up a localized string similar to Transaction data files (*.csv)|*.csv.
         /// </summary>
         public static string FileFilter_ImportData {
             get {
@@ -430,7 +430,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Account journal &apos;{0}&apos;.
+        ///   Looks up a localized string similar to Account ledger '{0}'.
         /// </summary>
         public static string Header_AccountJournalX {
             get {
@@ -439,7 +439,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Account sheets.
+        ///   Looks up a localized string similar to Account ledgers.
         /// </summary>
         public static string Header_AccountSheets {
             get {
@@ -448,7 +448,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Annual balance.
+        ///   Looks up a localized string similar to Annual financial statements.
         /// </summary>
         public static string Header_AnnualBalance {
             get {
@@ -457,7 +457,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Journal of booking year.
+        ///   Looks up a localized string similar to Journal of fiscal year.
         /// </summary>
         public static string Header_AnnualJournal {
             get {
@@ -484,7 +484,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Close year.
+        ///   Looks up a localized string similar to Close fiscal year.
         /// </summary>
         public static string Header_CloseYear {
             get {
@@ -520,7 +520,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Edit booking entry.
+        ///   Looks up a localized string similar to Edit journal entry.
         /// </summary>
         public static string Header_EditBooking {
             get {
@@ -547,7 +547,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Create new booking entry.
+        ///   Looks up a localized string similar to Create new journal entry.
         /// </summary>
         public static string Header_NewBooking {
             get {
@@ -601,7 +601,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Totals and balances.
+        ///   Looks up a localized string similar to Trial balance.
         /// </summary>
         public static string Header_TotalsAndBalances {
             get {
@@ -610,7 +610,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to &lt;already booked&gt;.
+        ///   Looks up a localized string similar to &lt;already posted&gt;.
         /// </summary>
         public static string ImportData_AlreadyBooked {
             get {
@@ -628,7 +628,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Attention, currently no booking accounts are configured for import.
+        ///   Looks up a localized string similar to Attention, currently no accounts are configured for import.
         ///Without such configuration for at least one account, this function is disabled..
         /// </summary>
         public static string ImportData_MissingAccountWarning {
@@ -648,9 +648,9 @@ namespace lg2de.SimpleAccounting.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to Notes:
-        ///Select the account to which booking are to be imported.
+        ///Select the account to which journal entries are to be imported.
         ///(Only accounts that have an import configuration are available for selection).
-        ///The imported recipient names and transaction texts can be modified..
+        ///The imported payee/payer names and descriptions can be modified..
         /// </summary>
         public static string ImportData_Notes {
             get {
@@ -723,8 +723,8 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Debit account
-        ///(Remote account).
+        ///   Looks up a localized string similar to Paid from
+        ///(Offsetting account).
         /// </summary>
         public static string Label_DebitAccountRemoteAccount {
             get {
@@ -733,8 +733,8 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Source
-        ///(Remote account).
+        ///   Looks up a localized string similar to Received in
+        ///(Offsetting account).
         /// </summary>
         public static string Label_SourceAndRemoteAccount {
             get {
@@ -743,7 +743,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value ({0}).
+        ///   Looks up a localized string similar to Amount ({0}).
         /// </summary>
         public static string Label_ValueWithCurrencyX {
             get {
@@ -761,7 +761,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Add booking.
+        ///   Looks up a localized string similar to Add journal entry.
         /// </summary>
         public static string Menu_Actions_AddBooking {
             get {
@@ -770,7 +770,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Close year.
+        ///   Looks up a localized string similar to Close fiscal year.
         /// </summary>
         public static string Menu_Actions_CloseYear {
             get {
@@ -779,7 +779,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Import bookings.
+        ///   Looks up a localized string similar to Import journal entries.
         /// </summary>
         public static string Menu_Actions_ImportBookings {
             get {
@@ -797,7 +797,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Select booking year.
+        ///   Looks up a localized string similar to Select fiscal year.
         /// </summary>
         public static string Menu_Actions_SelectYear {
             get {
@@ -968,7 +968,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Account journal.
+        ///   Looks up a localized string similar to Account ledgers.
         /// </summary>
         public static string Menu_Reports_AccountJournal {
             get {
@@ -977,7 +977,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Annual balance.
+        ///   Looks up a localized string similar to Annual financial statements.
         /// </summary>
         public static string Menu_Reports_AnnualBalance {
             get {
@@ -1004,7 +1004,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Totals and Balances.
+        ///   Looks up a localized string similar to Trial balance.
         /// </summary>
         public static string Menu_Reports_TotalsAndBalances {
             get {
@@ -1103,7 +1103,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Show currency with values.
+        ///   Looks up a localized string similar to Show currency with amounts.
         /// </summary>
         public static string ProjectOptions_ShowCurrency {
             get {
@@ -1130,7 +1130,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Booking templates.
+        ///   Looks up a localized string similar to Journal entry templates.
         /// </summary>
         public static string ProjectOptions_TabBookingTemplates {
             get {
@@ -1166,7 +1166,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to The booking text must not be empty..
+        ///   Looks up a localized string similar to The description must not be empty..
         /// </summary>
         public static string ProjectOptions_TemplateTextRequired {
             get {
@@ -1175,7 +1175,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Do you want to close the year {0}?.
+        ///   Looks up a localized string similar to Do you want to close the fiscal year {0}?.
         /// </summary>
         public static string Question_CloseYearX {
             get {
@@ -1262,7 +1262,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Balance at the end.
+        ///   Looks up a localized string similar to Closing balance.
         /// </summary>
         public static string Report_BalanceAtTheEnd {
             get {
@@ -1272,7 +1272,7 @@ namespace lg2de.SimpleAccounting.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to Last
-        ///booking.
+        ///entry.
         /// </summary>
         public static string Report_LastBooking_Wrapped {
             get {
@@ -1281,7 +1281,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Assets.
+        ///   Looks up a localized string similar to Debit.
         /// </summary>
         public static string Report_OpeningAssets {
             get {
@@ -1290,7 +1290,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Liabilities.
+        ///   Looks up a localized string similar to Credit.
         /// </summary>
         public static string Report_OpeningLiabilities {
             get {
@@ -1299,7 +1299,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Totals in range.
+        ///   Looks up a localized string similar to Period totals.
         /// </summary>
         public static string Report_TotalsInTimeRange {
             get {
@@ -1356,7 +1356,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to All entries with assigned remote account will be booked..
+        ///   Looks up a localized string similar to All entries with an assigned offsetting account will be posted..
         /// </summary>
         public static string Tooltip_BookPartially {
             get {
@@ -1365,7 +1365,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Sets the remote account for all entries without one. Open items with the same value are used first, then the similarity of the names. Ambiguous entries remain empty..
+        ///   Looks up a localized string similar to Sets the offsetting account for all entries without one. Open items with the same amount are used first, then the similarity of the names. Ambiguous entries remain empty..
         /// </summary>
         public static string Tooltip_SetRemoteAccounts {
             get {
@@ -1374,7 +1374,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Proportionate booking value of the entry.
+        ///   Looks up a localized string similar to Partial amount of the journal entry.
         /// </summary>
         public static string Tooltip_SplitBookingValue {
             get {
@@ -1508,7 +1508,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Asset.
+        ///   Looks up a localized string similar to Net assets.
         /// </summary>
         public static string Word_Asset {
             get {
@@ -1526,7 +1526,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Booking number.
+        ///   Looks up a localized string similar to Entry number.
         /// </summary>
         public static string Word_BookingNumber {
             get {
@@ -1535,7 +1535,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Booking no..
+        ///   Looks up a localized string similar to Entry no..
         /// </summary>
         public static string Word_BookingNumber_Short {
             get {
@@ -1544,7 +1544,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Booking text.
+        ///   Looks up a localized string similar to Description.
         /// </summary>
         public static string Word_BookingText {
             get {
@@ -1562,7 +1562,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Carried forward account.
+        ///   Looks up a localized string similar to Balance carried forward account.
         /// </summary>
         public static string Word_CarriedForwardAccount {
             get {
@@ -1608,7 +1608,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Credit value.
+        ///   Looks up a localized string similar to Credit amount.
         /// </summary>
         public static string Word_CreditValue {
             get {
@@ -1618,7 +1618,7 @@ namespace lg2de.SimpleAccounting.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to Credit
-        ///value.
+        ///amount.
         /// </summary>
         public static string Word_CreditValue_Wrapped {
             get {
@@ -1673,7 +1673,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Debit value.
+        ///   Looks up a localized string similar to Debit amount.
         /// </summary>
         public static string Word_DebitValue {
             get {
@@ -1683,7 +1683,7 @@ namespace lg2de.SimpleAccounting.Properties {
         
         /// <summary>
         ///   Looks up a localized string similar to Debit
-        ///value.
+        ///amount.
         /// </summary>
         public static string Word_DebitValue_Wrapped {
             get {
@@ -1746,7 +1746,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Incomes.
+        ///   Looks up a localized string similar to Income.
         /// </summary>
         public static string Word_Incomes {
             get {
@@ -1845,7 +1845,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Opening booking.
+        ///   Looks up a localized string similar to Opening entry.
         /// </summary>
         public static string Word_OpeningBooking {
             get {
@@ -1881,7 +1881,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Recipient.
+        ///   Looks up a localized string similar to Payee/payer.
         /// </summary>
         public static string Word_Recipient {
             get {
@@ -1899,7 +1899,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remote account.
+        ///   Looks up a localized string similar to Offsetting account.
         /// </summary>
         public static string Word_RemoteAccount {
             get {
@@ -1908,7 +1908,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Remote
+        ///   Looks up a localized string similar to Offset
         ///account.
         /// </summary>
         public static string Word_RemoteAccount_Wrapped {
@@ -1945,7 +1945,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Splitt.
+        ///   Looks up a localized string similar to Split.
         /// </summary>
         public static string Word_Split {
             get {
@@ -1963,7 +1963,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Value.
+        ///   Looks up a localized string similar to Amount.
         /// </summary>
         public static string Word_Value {
             get {

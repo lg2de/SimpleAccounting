@@ -690,7 +690,7 @@ public partial class ShellViewModelTests
             {
                 Identifier = 1,
                 Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                Text = "Opening value 1",
+                Text = "Opening balance 1",
                 Value = 651,
                 CreditAccount = "990 (Carryforward)",
                 DebitAccount = "100 (Bank account)"
@@ -699,7 +699,7 @@ public partial class ShellViewModelTests
             {
                 Identifier = 2,
                 Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                Text = "Opening value 2",
+                Text = "Opening balance 2",
                 Value = 2600,
                 CreditAccount = "5000 (Bank credit)",
                 DebitAccount = "990 (Carryforward)"
@@ -708,7 +708,7 @@ public partial class ShellViewModelTests
             {
                 Identifier = 3,
                 Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                Text = "Opening value 3",
+                Text = "Opening balance 3",
                 Value = 99,
                 CreditAccount = "990 (Carryforward)",
                 DebitAccount = "6000 (Friends debit)"
@@ -721,7 +721,7 @@ public partial class ShellViewModelTests
                 {
                     Identifier = 1,
                     Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                    Text = "Opening value 1",
+                    Text = "Opening balance 1",
                     DebitValue = 651,
                     CreditValue = 0,
                     RemoteAccount = "990 (Carryforward)"
@@ -772,7 +772,7 @@ public partial class ShellViewModelTests
             {
                 Identifier = 1,
                 Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                Text = "Opening value 1",
+                Text = "Opening balance 1",
                 Value = 651,
                 CreditAccount = "999 (MyCarryForward)",
                 DebitAccount = "100 (Bank account)"
@@ -781,7 +781,7 @@ public partial class ShellViewModelTests
             {
                 Identifier = 2,
                 Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                Text = "Opening value 2",
+                Text = "Opening balance 2",
                 Value = 2600,
                 CreditAccount = "5000 (Bank credit)",
                 DebitAccount = "999 (MyCarryForward)"
@@ -790,7 +790,7 @@ public partial class ShellViewModelTests
             {
                 Identifier = 3,
                 Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                Text = "Opening value 3",
+                Text = "Opening balance 3",
                 Value = 99,
                 CreditAccount = "999 (MyCarryForward)",
                 DebitAccount = "6000 (Friends debit)"
@@ -803,7 +803,7 @@ public partial class ShellViewModelTests
                 {
                     Identifier = 1,
                     Date = new DateTime(thisYear + 1, 1, 1, 0, 0, 0, DateTimeKind.Local),
-                    Text = "Opening value 1",
+                    Text = "Opening balance 1",
                     DebitValue = 651,
                     CreditValue = 0,
                     RemoteAccount = "999 (MyCarryForward)"
