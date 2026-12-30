@@ -27,8 +27,8 @@
   </Accounts>
   <Journal Year="2026" DateStart="20260101" DateEnd="20261231">
     <Booking Date="20260101" ID="1" Followup="true" Opening="true">
-      <Debit Value="10000" Account="100" Text="Opening value 1" />
-      <Credit Value="10000" Account="990" Text="Opening value 1" />
+      <Debit Value="10000" Account="100" Text="Opening balance 1" />
+      <Credit Value="10000" Account="990" Text="Opening balance 1" />
     </Booking>
     <Booking Date="20260115" ID="2">
       <Debit Value="1000" Account="600" Text="Apples" />

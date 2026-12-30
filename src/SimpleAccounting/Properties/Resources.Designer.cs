@@ -186,7 +186,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Balance carried forward.
+        ///   Looks up a localized string similar to Carried forward.
         /// </summary>
         public static string AccountType_Carryforward {
             get {
@@ -195,7 +195,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Supplier.
+        ///   Looks up a localized string similar to Creditor.
         /// </summary>
         public static string AccountType_Credit {
             get {
@@ -204,7 +204,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Customer.
+        ///   Looks up a localized string similar to Debtor.
         /// </summary>
         public static string AccountType_Debit {
             get {
@@ -1608,7 +1608,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Credit amount.
+        ///   Looks up a localized string similar to Credit.
         /// </summary>
         public static string Word_CreditValue {
             get {
@@ -1673,7 +1673,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Debit amount.
+        ///   Looks up a localized string similar to Debit.
         /// </summary>
         public static string Word_DebitValue {
             get {

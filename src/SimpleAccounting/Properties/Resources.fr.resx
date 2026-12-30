@@ -194,7 +194,7 @@ Voulez-vous enregistrer ?</value>
     <value>Annuler</value>
   </data>
     <data name="Word_CarriedForwardAccount" xml:space="preserve">
-    <value>Compte d'à-nouveaux</value>
+    <value>Solde à nouveau</value>
   </data>
     <data name="Header_CloseYear" xml:space="preserve">
     <value>Clôturer l'exercice</value>
@@ -203,10 +203,10 @@ Voulez-vous enregistrer ?</value>
     <value>Voulez-vous clôturer l'exercice {0} ?</value>
   </data>
     <data name="Word_Split" xml:space="preserve">
-    <value>Ventiler</value>
+    <value>Fractionner</value>
   </data>
     <data name="Word_BookingText" xml:space="preserve">
-    <value>Libellé</value>
+    <value>Libellé de l'écriture</value>
   </data>
     <data name="Tooltip_SplitBookingValue" xml:space="preserve">
     <value>Montant partiel de l'écriture</value>
@@ -224,20 +224,20 @@ Voulez-vous enregistrer ?</value>
     <value>Crédit</value>
   </data>
     <data name="Word_Income" xml:space="preserve">
-    <value>Recette</value>
+    <value>Produit</value>
   </data>
     <data name="Word_IncomeType" xml:space="preserve">
-    <value>Type de recette</value>
+    <value>Type de produit</value>
   </data>
     <data name="Label_SourceAndRemoteAccount" xml:space="preserve">
     <value>Reçu sur
 (Contrepartie)</value>
   </data>
     <data name="Word_Expense" xml:space="preserve">
-    <value>Dépense</value>
+    <value>Charge</value>
   </data>
     <data name="Word_ExpenseType" xml:space="preserve">
-    <value>Type de dépense</value>
+    <value>Type de charge</value>
   </data>
     <data name="Label_DebitAccountRemoteAccount" xml:space="preserve">
     <value>Payé depuis
@@ -289,7 +289,7 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>Tout comptabiliser</value>
   </data>
     <data name="Word_BookingNumber_Short" xml:space="preserve">
-    <value>N° d'écriture</value>
+    <value>N° écriture</value>
   </data>
     <data name="Word_Recipient" xml:space="preserve">
     <value>Tiers</value>
@@ -301,7 +301,7 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>Montant</value>
   </data>
     <data name="Word_RemoteAccount" xml:space="preserve">
-    <value>Compte de contrepartie</value>
+    <value>Contrepartie</value>
   </data>
     <data name="Word_OpenItem" xml:space="preserve">
       <value>Poste ouvert</value>
@@ -409,10 +409,10 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>Grand livre du compte '{0}'</value>
   </data>
     <data name="Word_DebitValue" xml:space="preserve">
-    <value>Montant débit</value>
+    <value>Débit</value>
   </data>
     <data name="Word_CreditValue" xml:space="preserve">
-    <value>Montant crédit</value>
+    <value>Crédit</value>
   </data>
     <data name="Word_Accounts" xml:space="preserve">
     <value>Comptes</value>
@@ -439,12 +439,10 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>N°</value>
   </data>
     <data name="Word_DebitValue_Wrapped" xml:space="preserve">
-    <value>Montant
-débit</value>
+    <value>Débit</value>
   </data>
     <data name="Word_CreditValue_Wrapped" xml:space="preserve">
-    <value>Montant
-crédit</value>
+    <value>Crédit</value>
   </data>
     <data name="Word_RemoteAccount_Wrapped" xml:space="preserve">
     <value>Contre-
@@ -481,10 +479,10 @@ de crédit</value>
 écriture</value>
   </data>
     <data name="Report_OpeningAssets" xml:space="preserve">
-    <value>Débit</value>
+    <value>Actifs</value>
   </data>
     <data name="Report_OpeningLiabilities" xml:space="preserve">
-    <value>Crédit</value>
+    <value>Passifs</value>
   </data>
     <data name="Word_OpeningBalance" xml:space="preserve">
     <value>Solde d'ouverture</value>
@@ -574,7 +572,7 @@ Sans une telle configuration pour au moins un compte, cette fonction est désact
     <value>Source</value>
   </data>
     <data name="AccountConfiguration_IgnorePattern" xml:space="preserve">
-    <value>Ignorer le modèle</value>
+    <value>Motif à ignorer</value>
   </data>
     <data name="Word_Name" xml:space="preserve">
     <value>Nom</value>
@@ -604,13 +602,13 @@ Sans une telle configuration pour au moins un compte, cette fonction est désact
     <value>Actif</value>
   </data>
   <data name="AccountType_Carryforward" xml:space="preserve">
-    <value>À-nouveaux</value>
+    <value>Solde à nouveau</value>
   </data>
   <data name="AccountType_Credit" xml:space="preserve">
-    <value>Fournisseur</value>
+    <value>Créancier</value>
   </data>
   <data name="AccountType_Debit" xml:space="preserve">
-    <value>Client</value>
+    <value>Débiteur</value>
   </data>
   <data name="AccountType_Income" xml:space="preserve">
     <value>Produit</value>
@@ -716,7 +714,7 @@ Texte d'erreur:</value>
       <value>(aucun)</value>
     </data>
     <data name="ProjectOptions_TemplateTextRequired" xml:space="preserve">
-      <value>Le libellé ne doit pas être vide.</value>
+      <value>Le libellé de l'écriture ne doit pas être vide.</value>
     </data>
     <data name="ProjectOptions_TemplateSameAccounts" xml:space="preserve">
       <value>Les comptes de débit et de crédit doivent être différents.</value>

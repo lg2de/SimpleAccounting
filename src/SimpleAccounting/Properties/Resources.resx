@@ -416,10 +416,10 @@ The imported payee/payer names and descriptions can be modified.</value>
     <value>Account ledger '{0}'</value>
   </data>
   <data name="Word_DebitValue" xml:space="preserve">
-    <value>Debit amount</value>
+    <value>Debit</value>
   </data>
   <data name="Word_CreditValue" xml:space="preserve">
-    <value>Credit amount</value>
+    <value>Credit</value>
   </data>
   <data name="Word_Accounts" xml:space="preserve">
     <value>Accounts</value>
@@ -614,13 +614,13 @@ Without such configuration for at least one account, this function is disabled.<
     <value>Expense</value>
   </data>
   <data name="AccountType_Credit" xml:space="preserve">
-    <value>Supplier</value>
+    <value>Creditor</value>
   </data>
   <data name="AccountType_Debit" xml:space="preserve">
-    <value>Customer</value>
+    <value>Debtor</value>
   </data>
   <data name="AccountType_Carryforward" xml:space="preserve">
-    <value>Balance carried forward</value>
+    <value>Carried forward</value>
   </data>
   <data name="JournalContextMenu_Duplicate" xml:space="preserve">
     <value>Create copy</value>
