@@ -409,10 +409,10 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>Grand livre du compte '{0}'</value>
   </data>
     <data name="Word_DebitValue" xml:space="preserve">
-    <value>Débit</value>
+    <value>Montant débit</value>
   </data>
     <data name="Word_CreditValue" xml:space="preserve">
-    <value>Crédit</value>
+    <value>Montant crédit</value>
   </data>
     <data name="Word_Accounts" xml:space="preserve">
     <value>Comptes</value>
@@ -439,10 +439,12 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>N°</value>
   </data>
     <data name="Word_DebitValue_Wrapped" xml:space="preserve">
-    <value>Débit</value>
+    <value>Montant
+débit</value>
   </data>
     <data name="Word_CreditValue_Wrapped" xml:space="preserve">
-    <value>Crédit</value>
+    <value>Montant
+crédit</value>
   </data>
     <data name="Word_RemoteAccount_Wrapped" xml:space="preserve">
     <value>Contre-
@@ -468,11 +470,11 @@ partie</value>
   </data>
     <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
     <value>Compte
-de débit</value>
+débit</value>
   </data>
     <data name="Word_CreditAccount_Wrapped" xml:space="preserve">
     <value>Compte
-de crédit</value>
+crédit</value>
   </data>
     <data name="Report_LastBooking_Wrapped" xml:space="preserve">
     <value>Dernière

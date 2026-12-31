@@ -416,10 +416,10 @@ The imported payee/payer names and descriptions can be modified.</value>
     <value>Account ledger '{0}'</value>
   </data>
   <data name="Word_DebitValue" xml:space="preserve">
-    <value>Debit</value>
+    <value>Debit amount</value>
   </data>
   <data name="Word_CreditValue" xml:space="preserve">
-    <value>Credit</value>
+    <value>Credit amount</value>
   </data>
   <data name="Word_Accounts" xml:space="preserve">
     <value>Accounts</value>

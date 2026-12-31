@@ -286,7 +286,7 @@
                                   CellStyle="{StaticResource SummaryGridStyle}" />
               <DataGridTextColumn Header="{x:Static properties:Resources.Word_BookingText}" Width="300"
                                   Binding="{Binding Text}" />
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_DebitValue}" Width="100"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_DebitValue}" Width="120"
                                   SortMemberPath="DebitValue"
                                   ElementStyle="{StaticResource ValueGridStyle}">
                 <DataGridTextColumn.Binding>
@@ -298,7 +298,7 @@
                   </MultiBinding>
                 </DataGridTextColumn.Binding>
               </DataGridTextColumn>
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_CreditValue}" Width="100"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_CreditValue}" Width="120"
                                   SortMemberPath="CreditValue"
                                   ElementStyle="{StaticResource ValueGridStyle}">
                 <DataGridTextColumn.Binding>

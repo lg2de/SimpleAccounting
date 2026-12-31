@@ -417,13 +417,13 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
 konto</value>
   </data>
   <data name="Word_DebitValue" xml:space="preserve">
-    <value>Soll</value>
+    <value>Sollbetrag</value>
   </data>
   <data name="Word_DebitAccount" xml:space="preserve">
     <value>Sollkonto</value>
   </data>
   <data name="Word_CreditValue" xml:space="preserve">
-    <value>Haben</value>
+    <value>Habenbetrag</value>
   </data>
   <data name="Word_Number" xml:space="preserve">
     <value>Nummer</value>

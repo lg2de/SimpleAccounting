@@ -1608,7 +1608,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Credit.
+        ///   Looks up a localized string similar to Credit amount.
         /// </summary>
         public static string Word_CreditValue {
             get {
@@ -1673,7 +1673,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Debit.
+        ///   Looks up a localized string similar to Debit amount.
         /// </summary>
         public static string Word_DebitValue {
             get {
