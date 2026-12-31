@@ -157,7 +157,7 @@
           </DockPanel>
         </TabItem>
 
-        <TabItem Header="{x:Static properties:Resources.ProjectOptions_TabBookingTemplates}">
+        <TabItem Header="{x:Static properties:Resources.ProjectOptions_TabJournalEntryTemplates}">
           <DockPanel>
             <StackPanel
               DockPanel.Dock="Right"

@@ -170,7 +170,7 @@ Do you want to save?</value>
   <data name="Header_AssetBalances" xml:space="preserve">
     <value>Asset balances</value>
   </data>
-  <data name="Header_AnnualFinancialStatement" xml:space="preserve">
+  <data name="Header_AnnualFinancialStatements" xml:space="preserve">
     <value>Annual financial statements</value>
   </data>
   <data name="Word_AccountNumber" xml:space="preserve">
@@ -386,7 +386,7 @@ The imported payee/payer names and descriptions can be modified.</value>
     <value>Trial balance</value>
   </data>
   <data name="Menu_Reports_AssetBalance" xml:space="preserve">
-    <value>Asset balance</value>
+    <value>Asset balances</value>
   </data>
   <data name="Menu_Reports_AnnualFinancialStatements" xml:space="preserve">
     <value>Annual financial statements</value>
@@ -427,7 +427,7 @@ The imported payee/payer names and descriptions can be modified.</value>
   <data name="Word_Number" xml:space="preserve">
     <value>Number</value>
   </data>
-  <data name="AccountsContextMenu_RefreshAccountJournal" xml:space="preserve">
+  <data name="AccountsContextMenu_RefreshAccountLedger" xml:space="preserve">
     <value>Refresh account ledger</value>
   </data>
   <data name="AccountsContextMenu_EditAccount" xml:space="preserve">
@@ -472,7 +472,7 @@ account</value>
   <data name="Report_AnnualNetProfitAndLoss" xml:space="preserve">
     <value>Annual net profit/loss</value>
   </data>
-  <data name="Word_NetAsset" xml:space="preserve">
+  <data name="Word_NetAssets" xml:space="preserve">
     <value>Net assets</value>
   </data>
   <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
@@ -487,10 +487,10 @@ account</value>
     <value>Last
 entry</value>
   </data>
-  <data name="Report_OpeningAssets" xml:space="preserve">
+  <data name="Report_OpeningDebit" xml:space="preserve">
     <value>Debit</value>
   </data>
-  <data name="Report_OpeningLiabilities" xml:space="preserve">
+  <data name="Report_OpeningCredit" xml:space="preserve">
     <value>Credit</value>
   </data>
   <data name="Word_OpeningBalance" xml:space="preserve">
@@ -712,7 +712,7 @@ Error message:</value>
   <data name="ProjectOptions_MoveDown" xml:space="preserve">
     <value>Move down</value>
   </data>
-  <data name="ProjectOptions_TabBookingTemplates" xml:space="preserve">
+  <data name="ProjectOptions_TabJournalEntryTemplates" xml:space="preserve">
     <value>Journal entry templates</value>
   </data>
   <data name="ProjectOptions_NoAccount" xml:space="preserve">

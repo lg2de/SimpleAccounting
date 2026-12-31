@@ -161,9 +161,9 @@ namespace lg2de.SimpleAccounting.Properties {
         /// <summary>
         ///     Looks up a localized string similar to Refresh account ledger.
         /// </summary>
-        public static string AccountsContextMenu_RefreshAccountJournal {
+        public static string AccountsContextMenu_RefreshAccountLedger {
             get {
-                return ResourceManager.GetString("AccountsContextMenu_RefreshAccountJournal", resourceCulture);
+                return ResourceManager.GetString("AccountsContextMenu_RefreshAccountLedger", resourceCulture);
             }
         }
         
@@ -450,9 +450,9 @@ namespace lg2de.SimpleAccounting.Properties {
         /// <summary>
         ///     Looks up a localized string similar to Annual financial statements.
         /// </summary>
-        public static string Header_AnnualFinancialStatement {
+        public static string Header_AnnualFinancialStatements {
             get {
-                return ResourceManager.GetString("Header_AnnualFinancialStatement", resourceCulture);
+                return ResourceManager.GetString("Header_AnnualFinancialStatements", resourceCulture);
             }
         }
         
@@ -986,7 +986,7 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Asset balance.
+        ///     Looks up a localized string similar to Asset balances.
         /// </summary>
         public static string Menu_Reports_AssetBalance {
             get {
@@ -1130,20 +1130,20 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Journal entry templates.
-        /// </summary>
-        public static string ProjectOptions_TabBookingTemplates {
-            get {
-                return ResourceManager.GetString("ProjectOptions_TabBookingTemplates", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///     Looks up a localized string similar to General.
         /// </summary>
         public static string ProjectOptions_TabGeneral {
             get {
                 return ResourceManager.GetString("ProjectOptions_TabGeneral", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to Journal entry templates.
+        /// </summary>
+        public static string ProjectOptions_TabJournalEntryTemplates {
+            get {
+                return ResourceManager.GetString("ProjectOptions_TabJournalEntryTemplates", resourceCulture);
             }
         }
         
@@ -1281,20 +1281,20 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Debit.
+        ///     Looks up a localized string similar to Credit.
         /// </summary>
-        public static string Report_OpeningAssets {
+        public static string Report_OpeningCredit {
             get {
-                return ResourceManager.GetString("Report_OpeningAssets", resourceCulture);
+                return ResourceManager.GetString("Report_OpeningCredit", resourceCulture);
             }
         }
         
         /// <summary>
-        ///     Looks up a localized string similar to Credit.
+        ///     Looks up a localized string similar to Debit.
         /// </summary>
-        public static string Report_OpeningLiabilities {
+        public static string Report_OpeningDebit {
             get {
-                return ResourceManager.GetString("Report_OpeningLiabilities", resourceCulture);
+                return ResourceManager.GetString("Report_OpeningDebit", resourceCulture);
             }
         }
         
@@ -1802,9 +1802,9 @@ namespace lg2de.SimpleAccounting.Properties {
         /// <summary>
         ///     Looks up a localized string similar to Net assets.
         /// </summary>
-        public static string Word_NetAsset {
+        public static string Word_NetAssets {
             get {
-                return ResourceManager.GetString("Word_NetAsset", resourceCulture);
+                return ResourceManager.GetString("Word_NetAssets", resourceCulture);
             }
         }
         

@@ -167,7 +167,7 @@ Wollen Sie Speichern?</value>
   <data name="Header_AssetBalances" xml:space="preserve">
     <value>Bestandskontosalden</value>
   </data>
-  <data name="Header_AnnualFinancialStatement" xml:space="preserve">
+  <data name="Header_AnnualFinancialStatements" xml:space="preserve">
     <value>Jahresabschluss</value>
   </data>
   <data name="Word_AccountNumber" xml:space="preserve">
@@ -278,13 +278,13 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
     <value>Beginn Import:</value>
   </data>
   <data name="Action_PostPartially" xml:space="preserve">
-    <value>Teilweise Buchen</value>
+    <value>Teilweise buchen</value>
   </data>
   <data name="Tooltip_PostPartially" xml:space="preserve">
     <value>Alle Einträge buchen, die schon einem Gegenkonto zugeordnet sind.</value>
   </data>
   <data name="Action_PostAll" xml:space="preserve">
-    <value>Alles Buchen</value>
+    <value>Alles buchen</value>
   </data>
   <data name="Word_JournalEntryNumber_Short" xml:space="preserve">
     <value>Buchungsnr.</value>
@@ -400,7 +400,7 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
   <data name="AccountsContextMenu_NewAccount" xml:space="preserve">
     <value>Konto erstellen</value>
   </data>
-  <data name="AccountsContextMenu_RefreshAccountJournal" xml:space="preserve">
+  <data name="AccountsContextMenu_RefreshAccountLedger" xml:space="preserve">
     <value>Kontoblatt aktualisieren</value>
   </data>
   <data name="AccountsContextMenu_ShowInactiveAccounts" xml:space="preserve">
@@ -461,7 +461,7 @@ konto</value>
   <data name="Report_AnnualNetProfitAndLoss" xml:space="preserve">
     <value>Jahresüberschuss/-fehlbetrag</value>
   </data>
-  <data name="Word_NetAsset" xml:space="preserve">
+  <data name="Word_NetAssets" xml:space="preserve">
     <value>Reinvermögen</value>
   </data>
   <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
@@ -475,14 +475,14 @@ konto</value>
     <value>Letzte
 Buchung</value>
   </data>
-  <data name="Report_OpeningAssets" xml:space="preserve">
+  <data name="Report_OpeningDebit" xml:space="preserve">
     <value>Aktiva</value>
   </data>
-  <data name="Report_OpeningLiabilities" xml:space="preserve">
+  <data name="Report_OpeningCredit" xml:space="preserve">
     <value>Passiva</value>
   </data>
   <data name="Word_OpeningBalance" xml:space="preserve">
-    <value>Eröffnungsbilanz</value>
+    <value>Eröffnungssaldo</value>
   </data>
   <data name="Report_TotalsInTimeRange" xml:space="preserve">
     <value>Summen im Zeitraum</value>
@@ -553,7 +553,7 @@ Details siehe Protokolldatei: {1}</value>
     <value>Mit Kontoname</value>
   </data>
   <data name="CloseYear_OpeningBalanceX" xml:space="preserve">
-    <value>Eröffnungsbetrag {0}</value>
+    <value>Eröffnungssaldo {0}</value>
   </data>
   <data name="ImportData_UseReverseOrder" xml:space="preserve">
     <value>In umgekehrter Reihenfolge importieren</value>
@@ -697,7 +697,7 @@ Fehlertext:</value>
   <data name="ProjectOptions_MoveDown" xml:space="preserve">
     <value>Nach unten</value>
   </data>
-  <data name="ProjectOptions_TabBookingTemplates" xml:space="preserve">
+  <data name="ProjectOptions_TabJournalEntryTemplates" xml:space="preserve">
     <value>Buchungsvorlagen</value>
   </data>
   <data name="ProjectOptions_NoAccount" xml:space="preserve">

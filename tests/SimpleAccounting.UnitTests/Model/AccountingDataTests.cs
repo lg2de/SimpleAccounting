@@ -269,20 +269,20 @@ public class AccountingDataTests
             new
             {
                 ID = 1,
-                Credit = new[] { new { Account = 990, Text = "Eröffnungsbetrag 1" } },
-                Debit = new[] { new { Account = 100, Text = "Eröffnungsbetrag 1" } }
+                Credit = new[] { new { Account = 990, Text = "Eröffnungssaldo 1" } },
+                Debit = new[] { new { Account = 100, Text = "Eröffnungssaldo 1" } }
             },
             new
             {
                 ID = 2,
-                Credit = new[] { new { Account = 5000, Text = "Eröffnungsbetrag 2" } },
-                Debit = new[] { new { Account = 990, Text = "Eröffnungsbetrag 2" } }
+                Credit = new[] { new { Account = 5000, Text = "Eröffnungssaldo 2" } },
+                Debit = new[] { new { Account = 990, Text = "Eröffnungssaldo 2" } }
             },
             new
             {
                 ID = 3,
-                Credit = new[] { new { Account = 990, Text = "Eröffnungsbetrag 3" } },
-                Debit = new[] { new { Account = 6000, Text = "Eröffnungsbetrag 3" } }
+                Credit = new[] { new { Account = 990, Text = "Eröffnungssaldo 3" } },
+                Debit = new[] { new { Account = 6000, Text = "Eröffnungssaldo 3" } }
             }
         ]);
     }

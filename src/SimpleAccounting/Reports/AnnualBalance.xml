@@ -2,7 +2,7 @@
 <!-- Copyright (c) Lukas Grützmacher. All rights reserved. -->
 <xEport paperSize="A4" left="20" top="15" bottom="15" right="20">
   <font size="20" />
-  <text absX="85" align="center">- @Header_AnnualFinancialStatement@ #YearName# -</text>
+  <text absX="85" align="center">- @Header_AnnualFinancialStatements@ #YearName# -</text>
   <move relY="10" />
   <font size="10" />
   <text absX="85" align="center">#Organization#</text>
@@ -55,7 +55,7 @@
   <move relY="20" />
   <table lineHeight="4">
     <columns>
-      <column width="40">@Word_NetAsset@</column>
+      <column width="40">@Word_NetAssets@</column>
       <column width="80" />
       <column width="20" align="right" />
       <column width="20" align="right">@Word_Balance@</column>

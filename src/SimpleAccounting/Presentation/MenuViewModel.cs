@@ -318,7 +318,7 @@ internal class MenuViewModel : Screen, IMenuViewModel
     private void OnAnnualBalanceReport()
     {
         var report = this.reportFactory.CreateAnnualBalance(this.projectData);
-        string title = Resources.Header_AnnualFinancialStatement;
+        string title = Resources.Header_AnnualFinancialStatements;
         report.CreateReport();
         report.ShowPreview(title);
     }

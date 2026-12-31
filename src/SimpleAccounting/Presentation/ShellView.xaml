@@ -375,7 +375,7 @@
             <DataGrid.ContextMenu>
               <ContextMenu>
                 <MenuItem
-                  Header="{x:Static properties:Resources.AccountsContextMenu_RefreshAccountJournal}"
+                  Header="{x:Static properties:Resources.AccountsContextMenu_RefreshAccountLedger}"
                   Command="{Binding Accounts.AccountSelectionCommand}"
                   CommandParameter="{Binding Accounts.AccountList/}" />
                 <MenuItem

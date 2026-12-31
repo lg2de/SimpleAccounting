@@ -172,7 +172,7 @@ Voulez-vous enregistrer ?</value>
     <data name="Header_AssetBalances" xml:space="preserve">
     <value>Soldes des actifs</value>
   </data>
-    <data name="Header_AnnualFinancialStatement" xml:space="preserve">
+    <data name="Header_AnnualFinancialStatements" xml:space="preserve">
     <value>Comptes annuels</value>
   </data>
     <data name="Word_AccountNumber" xml:space="preserve">
@@ -340,7 +340,7 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>Ouvrir</value>
   </data>
     <data name="Menu_Project_Save" xml:space="preserve">
-    <value>Sauvegarder</value>
+    <value>Enregistrer</value>
   </data>
     <data name="Menu_Project_RecentProjects" xml:space="preserve">
     <value>Derniers projets</value>
@@ -379,7 +379,7 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <value>Balance générale</value>
   </data>
     <data name="Menu_Reports_AssetBalance" xml:space="preserve">
-    <value>Solde de l'actif</value>
+    <value>Soldes des actifs</value>
   </data>
     <data name="Menu_Reports_AnnualFinancialStatements" xml:space="preserve">
     <value>Comptes annuels</value>
@@ -420,7 +420,7 @@ Les noms des tiers et les libellés importés peuvent être modifiés.</value>
     <data name="Word_Number" xml:space="preserve">
     <value>Numéro</value>
   </data>
-    <data name="AccountsContextMenu_RefreshAccountJournal" xml:space="preserve">
+    <data name="AccountsContextMenu_RefreshAccountLedger" xml:space="preserve">
     <value>Actualiser le grand livre</value>
   </data>
     <data name="AccountsContextMenu_EditAccount" xml:space="preserve">
@@ -465,7 +465,7 @@ partie</value>
     <data name="Report_AnnualNetProfitAndLoss" xml:space="preserve">
     <value>Résultat net de l'exercice</value>
   </data>
-    <data name="Word_NetAsset" xml:space="preserve">
+    <data name="Word_NetAssets" xml:space="preserve">
     <value>Actif net</value>
   </data>
     <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
@@ -480,10 +480,10 @@ crédit</value>
     <value>Dernière
 écriture</value>
   </data>
-    <data name="Report_OpeningAssets" xml:space="preserve">
+    <data name="Report_OpeningDebit" xml:space="preserve">
     <value>Actifs</value>
   </data>
-    <data name="Report_OpeningLiabilities" xml:space="preserve">
+    <data name="Report_OpeningCredit" xml:space="preserve">
     <value>Passifs</value>
   </data>
     <data name="Word_OpeningBalance" xml:space="preserve">
@@ -709,7 +709,7 @@ Texte d'erreur:</value>
     <data name="ProjectOptions_MoveDown" xml:space="preserve">
       <value>Descendre</value>
     </data>
-    <data name="ProjectOptions_TabBookingTemplates" xml:space="preserve">
+    <data name="ProjectOptions_TabJournalEntryTemplates" xml:space="preserve">
       <value>Modèles d'écriture</value>
     </data>
     <data name="ProjectOptions_NoAccount" xml:space="preserve">

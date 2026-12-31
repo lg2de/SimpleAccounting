@@ -22,9 +22,9 @@
       <column width="80" rightLine="true">@Word_AccountName@</column>
       <column width="20" rightLine="true">@Report_LastJournalEntry_Wrapped@</column>
       <column width="25" align="right">
-@Report_OpeningAssets@</column>
+@Report_OpeningDebit@</column>
       <column width="25" rightLine="true" align="right">@Word_OpeningBalance@
-@Report_OpeningLiabilities@</column>
+@Report_OpeningCredit@</column>
       <column width="25" align="right">
 @Word_Debit@</column>
       <column width="25" rightLine="true" align="right">@Report_TotalsInTimeRange@
