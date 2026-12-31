@@ -787,4 +787,16 @@ Error message:</value>
   <data name="AccountFilter_Placeholder" xml:space="preserve">
     <value>Enter number or name</value>
   </data>
+  <data name="Shortcut_AddJournalEntry" xml:space="preserve">
+    <value>CTRL-B</value>
+  </data>
+  <data name="Shortcut_ImportJournalEntries" xml:space="preserve">
+    <value>CTRL-I</value>
+  </data>
+  <data name="Shortcut_OpenProject" xml:space="preserve">
+    <value>CTRL-O</value>
+  </data>
+  <data name="Shortcut_SaveProject" xml:space="preserve">
+    <value>CTRL-S</value>
+  </data>
 </root>

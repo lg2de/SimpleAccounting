@@ -1356,6 +1356,42 @@ namespace lg2de.SimpleAccounting.Properties {
         }
         
         /// <summary>
+        ///     Looks up a localized string similar to CTRL-B.
+        /// </summary>
+        public static string Shortcut_AddJournalEntry {
+            get {
+                return ResourceManager.GetString("Shortcut_AddJournalEntry", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to CTRL-I.
+        /// </summary>
+        public static string Shortcut_ImportJournalEntries {
+            get {
+                return ResourceManager.GetString("Shortcut_ImportJournalEntries", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to CTRL-O.
+        /// </summary>
+        public static string Shortcut_OpenProject {
+            get {
+                return ResourceManager.GetString("Shortcut_OpenProject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///     Looks up a localized string similar to CTRL-S.
+        /// </summary>
+        public static string Shortcut_SaveProject {
+            get {
+                return ResourceManager.GetString("Shortcut_SaveProject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///     Looks up a localized string similar to All entries with an assigned offsetting account will be posted..
         /// </summary>
         public static string Tooltip_PostPartially {

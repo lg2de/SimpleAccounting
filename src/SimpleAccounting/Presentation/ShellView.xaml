@@ -41,10 +41,10 @@
                     Command="{Binding Menu.NewProjectCommand}" />
           <MenuItem Header="{x:Static properties:Resources.Menu_Project_Open}"
                     Command="{Binding Menu.OpenProjectCommand}"
-                    InputGestureText="STRG-O" />
+                    InputGestureText="{x:Static properties:Resources.Shortcut_OpenProject}" />
           <MenuItem Header="{x:Static properties:Resources.Menu_Project_Save}"
                     Command="{Binding Menu.SaveProjectCommand}"
-                    InputGestureText="STRG-S" />
+                    InputGestureText="{x:Static properties:Resources.Shortcut_SaveProject}" />
           <Separator />
           <MenuItem
             Header="{x:Static properties:Resources.Menu_Project_RecentProjects}"
@@ -83,10 +83,11 @@
         </MenuItem>
         <MenuItem Header="{x:Static properties:Resources.Menu_Actions}">
           <MenuItem Header="{x:Static properties:Resources.Menu_Actions_AddJournalEntry}"
-                    Command="{Binding Menu.AddBookingsCommand}" InputGestureText="STRG+B" />
+                    Command="{Binding Menu.AddBookingsCommand}"
+                    InputGestureText="{x:Static properties:Resources.Shortcut_AddJournalEntry}" />
           <MenuItem Header="{x:Static properties:Resources.Menu_Actions_ImportJournalEntries}"
                     Command="{Binding Menu.ImportBookingsCommand}"
-                    InputGestureText="STRG-I" />
+                    InputGestureText="{x:Static properties:Resources.Shortcut_ImportJournalEntries}" />
           <MenuItem Header="{x:Static properties:Resources.Menu_Actions_CloseYear}"
                     Command="{Binding Menu.CloseYearCommand}" />
           <MenuItem

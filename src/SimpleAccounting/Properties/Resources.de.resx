@@ -772,4 +772,16 @@ Fehlertext:</value>
   <data name="AccountFilter_Placeholder" xml:space="preserve">
     <value>Nummer oder Name eingeben</value>
   </data>
+  <data name="Shortcut_AddJournalEntry" xml:space="preserve">
+    <value>STRG-B</value>
+  </data>
+  <data name="Shortcut_ImportJournalEntries" xml:space="preserve">
+    <value>STRG-I</value>
+  </data>
+  <data name="Shortcut_OpenProject" xml:space="preserve">
+    <value>STRG-O</value>
+  </data>
+  <data name="Shortcut_SaveProject" xml:space="preserve">
+    <value>STRG-S</value>
+  </data>
 </root>
