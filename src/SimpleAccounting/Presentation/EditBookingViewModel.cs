@@ -37,7 +37,7 @@ internal class EditBookingViewModel : Screen
         this.BookingIdentifier = this.projectData.MaxBookIdent + 1;
         this.ValueLabel = string.Format(
             CultureInfo.CurrentUICulture,
-            Resources.Label_ValueWithCurrencyX, this.projectData.Storage.Setup.Currency.Value);
+            Resources.Label_AmountWithCurrencyX, this.projectData.Storage.Setup.Currency.Value);
 
         if (this.Date > this.DateEnd)
         {
@@ -279,7 +279,7 @@ internal class EditBookingViewModel : Screen
     {
         await base.OnInitializedAsync(cancellationToken);
 
-        this.DisplayName = this.EditMode ? Resources.Header_EditBooking : Resources.Header_NewBooking;
+        this.DisplayName = this.EditMode ? Resources.Header_EditJournalEntry : Resources.Header_NewJournalEntry;
 
         this.IncomeAccounts = this.Accounts.Where(x => x.Type == AccountDefinitionType.Income).ToList();
 

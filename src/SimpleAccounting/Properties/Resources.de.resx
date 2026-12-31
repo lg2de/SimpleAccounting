@@ -143,10 +143,10 @@ Wollen Sie Speichern?</value>
   <data name="Word_Balance" xml:space="preserve">
     <value>Saldo</value>
   </data>
-  <data name="Header_EditBooking" xml:space="preserve">
+  <data name="Header_EditJournalEntry" xml:space="preserve">
     <value>Buchungseintrag bearbeiten</value>
   </data>
-  <data name="Header_NewBooking" xml:space="preserve">
+  <data name="Header_NewJournalEntry" xml:space="preserve">
     <value>Neue Buchung erstellen</value>
   </data>
   <data name="Header_CreateAccount" xml:space="preserve">
@@ -158,16 +158,16 @@ Wollen Sie Speichern?</value>
   <data name="Word_Various" xml:space="preserve">
     <value>Diverse</value>
   </data>
-  <data name="Header_AccountSheets" xml:space="preserve">
+  <data name="Header_AccountLedgers" xml:space="preserve">
     <value>Kontoblätter</value>
   </data>
-  <data name="Header_TotalsAndBalances" xml:space="preserve">
+  <data name="Header_TrialBalance" xml:space="preserve">
     <value>Summen und Salden</value>
   </data>
   <data name="Header_AssetBalances" xml:space="preserve">
     <value>Bestandskontosalden</value>
   </data>
-  <data name="Header_AnnualBalance" xml:space="preserve">
+  <data name="Header_AnnualFinancialStatement" xml:space="preserve">
     <value>Jahresabschluss</value>
   </data>
   <data name="Word_AccountNumber" xml:space="preserve">
@@ -200,16 +200,16 @@ Wollen Sie Speichern?</value>
   <data name="Word_Split" xml:space="preserve">
     <value>Splitten</value>
   </data>
-  <data name="Word_BookingText" xml:space="preserve">
+  <data name="Word_JournalEntryText" xml:space="preserve">
     <value>Buchungstext</value>
   </data>
-  <data name="Tooltip_SplitBookingValue" xml:space="preserve">
+  <data name="Tooltip_SplitEntryAmount" xml:space="preserve">
     <value>Anteiliger Buchungsbetrag des Eintrags</value>
   </data>
-  <data name="Word_BookingNumber" xml:space="preserve">
+  <data name="Word_JournalEntryNumber" xml:space="preserve">
     <value>Buchungsnummer</value>
   </data>
-  <data name="Label_ValueWithCurrencyX" xml:space="preserve">
+  <data name="Label_AmountWithCurrencyX" xml:space="preserve">
     <value>Betrag ({0})</value>
   </data>
   <data name="Header_DebitCredit" xml:space="preserve">
@@ -227,7 +227,7 @@ Wollen Sie Speichern?</value>
   <data name="Word_IncomeType" xml:space="preserve">
     <value>Einnahmeart</value>
   </data>
-  <data name="Label_SourceAndRemoteAccount" xml:space="preserve">
+  <data name="Label_SourceAndOffsettingAccount" xml:space="preserve">
     <value>Erhalten auf
 (Gegenkonto)</value>
   </data>
@@ -237,17 +237,17 @@ Wollen Sie Speichern?</value>
   <data name="Word_ExpenseType" xml:space="preserve">
     <value>Ausgabeart</value>
   </data>
-  <data name="Label_DebitAccountRemoteAccount" xml:space="preserve">
+  <data name="Label_DebitAccountOffsettingAccount" xml:space="preserve">
     <value>Bezahlt über
 (Gegenkonto)</value>
   </data>
-  <data name="Word_OpeningBooking" xml:space="preserve">
+  <data name="Word_OpeningEntry" xml:space="preserve">
     <value>Eröffnungsbuchung</value>
   </data>
   <data name="Word_FollowUp" xml:space="preserve">
     <value>Nachverfolgung</value>
   </data>
-  <data name="Action_Book" xml:space="preserve">
+  <data name="Action_Post" xml:space="preserve">
     <value>Buchen (STRG-ENTER)</value>
   </data>
   <data name="Action_Save" xml:space="preserve">
@@ -277,16 +277,16 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
   <data name="ImportData_StartImport" xml:space="preserve">
     <value>Beginn Import:</value>
   </data>
-  <data name="Action_BookPartially" xml:space="preserve">
+  <data name="Action_PostPartially" xml:space="preserve">
     <value>Teilweise Buchen</value>
   </data>
-  <data name="Tooltip_BookPartially" xml:space="preserve">
+  <data name="Tooltip_PostPartially" xml:space="preserve">
     <value>Alle Einträge buchen, die schon einem Gegenkonto zugeordnet sind.</value>
   </data>
-  <data name="Action_BookAll" xml:space="preserve">
+  <data name="Action_PostAll" xml:space="preserve">
     <value>Alles Buchen</value>
   </data>
-  <data name="Word_BookingNumber_Short" xml:space="preserve">
+  <data name="Word_JournalEntryNumber_Short" xml:space="preserve">
     <value>Buchungsnr.</value>
   </data>
   <data name="Word_Recipient" xml:space="preserve">
@@ -295,10 +295,10 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
   <data name="Word_Skip" xml:space="preserve">
     <value>Überspringen</value>
   </data>
-  <data name="Word_Value" xml:space="preserve">
+  <data name="Word_Amount" xml:space="preserve">
     <value>Betrag</value>
   </data>
-  <data name="Word_RemoteAccount" xml:space="preserve">
+  <data name="Word_OffsettingAccount" xml:space="preserve">
     <value>Gegenkonto</value>
   </data>
   <data name="Word_OpenItem" xml:space="preserve">
@@ -316,7 +316,7 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
   <data name="FileFilter_ImportData" xml:space="preserve">
     <value>Konto-Buchungsdaten (*.csv)|*.csv</value>
   </data>
-  <data name="ImportData_AlreadyBooked" xml:space="preserve">
+  <data name="ImportData_AlreadyPosted" xml:space="preserve">
     <value>&lt;bereits gebucht&gt;</value>
   </data>
   <data name="ImportData_NoRelevantDataFoundInX" xml:space="preserve">
@@ -328,13 +328,13 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
   <data name="Menu_Actions" xml:space="preserve">
     <value>Aktionen</value>
   </data>
-  <data name="Menu_Actions_AddBooking" xml:space="preserve">
+  <data name="Menu_Actions_AddJournalEntry" xml:space="preserve">
     <value>Buchen</value>
   </data>
   <data name="Menu_Actions_CloseYear" xml:space="preserve">
     <value>Buchungsjahr abschließen</value>
   </data>
-  <data name="Menu_Actions_ImportBookings" xml:space="preserve">
+  <data name="Menu_Actions_ImportJournalEntries" xml:space="preserve">
     <value>Buchungen importieren</value>
   </data>
   <data name="Menu_Actions_NewAccount" xml:space="preserve">
@@ -379,19 +379,19 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
   <data name="Menu_Reports" xml:space="preserve">
     <value>Berichte</value>
   </data>
-  <data name="Menu_Reports_AccountJournal" xml:space="preserve">
+  <data name="Menu_Reports_AccountLedgers" xml:space="preserve">
     <value>Kontoblätter</value>
   </data>
-  <data name="Menu_Reports_AnnualBalance" xml:space="preserve">
+  <data name="Menu_Reports_AnnualFinancialStatements" xml:space="preserve">
     <value>Jahresabschluss</value>
   </data>
   <data name="Menu_Reports_AssetBalance" xml:space="preserve">
     <value>Bestandskontosalden</value>
   </data>
-  <data name="Menu_Reports_TotalsAndBalances" xml:space="preserve">
+  <data name="Menu_Reports_TrialBalance" xml:space="preserve">
     <value>Summen und Salden</value>
   </data>
-  <data name="Header_AccountJournalX" xml:space="preserve">
+  <data name="Header_AccountLedgerX" xml:space="preserve">
     <value>Kontoblatt '{0}'</value>
   </data>
   <data name="AccountsContextMenu_EditAccount" xml:space="preserve">
@@ -416,13 +416,13 @@ Die importierten Namen der Zahlungspartner und Buchungstexte können korrigiert 
     <value>Haben-
 konto</value>
   </data>
-  <data name="Word_DebitValue" xml:space="preserve">
+  <data name="Word_DebitAmount" xml:space="preserve">
     <value>Sollbetrag</value>
   </data>
   <data name="Word_DebitAccount" xml:space="preserve">
     <value>Sollkonto</value>
   </data>
-  <data name="Word_CreditValue" xml:space="preserve">
+  <data name="Word_CreditAmount" xml:space="preserve">
     <value>Habenbetrag</value>
   </data>
   <data name="Word_Number" xml:space="preserve">
@@ -434,15 +434,15 @@ konto</value>
   <data name="Word_Number_Short" xml:space="preserve">
     <value>Nr.</value>
   </data>
-  <data name="Word_DebitValue_Wrapped" xml:space="preserve">
+  <data name="Word_DebitAmount_Wrapped" xml:space="preserve">
     <value>Soll-
 betrag</value>
   </data>
-  <data name="Word_CreditValue_Wrapped" xml:space="preserve">
+  <data name="Word_CreditAmount_Wrapped" xml:space="preserve">
     <value>Haben-
 betrag</value>
   </data>
-  <data name="Word_RemoteAccount_Wrapped" xml:space="preserve">
+  <data name="Word_OffsettingAccount_Wrapped" xml:space="preserve">
     <value>Gegen-
 konto</value>
   </data>
@@ -461,7 +461,7 @@ konto</value>
   <data name="Report_AnnualNetProfitAndLoss" xml:space="preserve">
     <value>Jahresüberschuss/-fehlbetrag</value>
   </data>
-  <data name="Word_Asset" xml:space="preserve">
+  <data name="Word_NetAsset" xml:space="preserve">
     <value>Reinvermögen</value>
   </data>
   <data name="Word_DebitAccount_Wrapped" xml:space="preserve">
@@ -471,7 +471,7 @@ konto</value>
   <data name="Word_CreditAccount" xml:space="preserve">
     <value>Habenkonto</value>
   </data>
-  <data name="Report_LastBooking_Wrapped" xml:space="preserve">
+  <data name="Report_LastJournalEntry_Wrapped" xml:space="preserve">
     <value>Letzte
 Buchung</value>
   </data>
@@ -487,7 +487,7 @@ Buchung</value>
   <data name="Report_TotalsInTimeRange" xml:space="preserve">
     <value>Summen im Zeitraum</value>
   </data>
-  <data name="Report_BalanceAtTheEnd" xml:space="preserve">
+  <data name="Report_ClosingBalance" xml:space="preserve">
     <value>Saldo am Ende</value>
   </data>
   <data name="Word_AccountNumber_Wrapped" xml:space="preserve">
@@ -552,7 +552,7 @@ Details siehe Protokolldatei: {1}</value>
   <data name="CloseYear_TextOptionAccountName" xml:space="preserve">
     <value>Mit Kontoname</value>
   </data>
-  <data name="CloseYear_OpeningValueX" xml:space="preserve">
+  <data name="CloseYear_OpeningBalanceX" xml:space="preserve">
     <value>Eröffnungsbetrag {0}</value>
   </data>
   <data name="ImportData_UseReverseOrder" xml:space="preserve">
@@ -661,10 +661,10 @@ Sie können Fehlerdetails mit dem Entwicklerteam bei GitHub melden
 oder sich an andere Fachleute werden, indem Sie die Detailinformationen per Mail oder anderen Kanälen (Zwischenablage) weiterleiten.
 Fehlertext:</value>
   </data>
-  <data name="Action_SetRemoteAccounts" xml:space="preserve">
+  <data name="Action_SetOffsettingAccounts" xml:space="preserve">
     <value>Setze Gegenkonten</value>
   </data>
-  <data name="Tooltip_SetRemoteAccounts" xml:space="preserve">
+  <data name="Tooltip_SetOffsettingAccounts" xml:space="preserve">
     <value>Setzt das Gegenkonto für alle Einträge ohne Gegenkonto. Zuerst werden offene Posten mit gleichem Betrag verwendet, danach die Ähnlichkeit der Namen. Nicht eindeutige Einträge bleiben leer.</value>
   </data>
   <data name="ProjectOptions_TabGeneral" xml:space="preserve">

@@ -82,9 +82,9 @@
                     Command="{Binding CloseApplicationCommand}" />
         </MenuItem>
         <MenuItem Header="{x:Static properties:Resources.Menu_Actions}">
-          <MenuItem Header="{x:Static properties:Resources.Menu_Actions_AddBooking}"
+          <MenuItem Header="{x:Static properties:Resources.Menu_Actions_AddJournalEntry}"
                     Command="{Binding Menu.AddBookingsCommand}" InputGestureText="STRG+B" />
-          <MenuItem Header="{x:Static properties:Resources.Menu_Actions_ImportBookings}"
+          <MenuItem Header="{x:Static properties:Resources.Menu_Actions_ImportJournalEntries}"
                     Command="{Binding Menu.ImportBookingsCommand}"
                     InputGestureText="STRG-I" />
           <MenuItem Header="{x:Static properties:Resources.Menu_Actions_CloseYear}"
@@ -100,13 +100,13 @@
         <MenuItem Header="{x:Static properties:Resources.Menu_Reports}">
           <MenuItem Header="{x:Static properties:Resources.Menu_Reports_Journal}"
                     Command="{Binding Menu.TotalJournalReportCommand}" />
-          <MenuItem Header="{x:Static properties:Resources.Menu_Reports_AccountJournal}"
+          <MenuItem Header="{x:Static properties:Resources.Menu_Reports_AccountLedgers}"
                     Command="{Binding Menu.AccountJournalReportCommand}" />
-          <MenuItem Header="{x:Static properties:Resources.Menu_Reports_TotalsAndBalances}"
+          <MenuItem Header="{x:Static properties:Resources.Menu_Reports_TrialBalance}"
                     Command="{Binding Menu.TotalsAndBalancesReportCommand}" />
           <MenuItem Header="{x:Static properties:Resources.Menu_Reports_AssetBalance}"
                     Command="{Binding Menu.AssetBalancesReportCommand}" />
-          <MenuItem Header="{x:Static properties:Resources.Menu_Reports_AnnualBalance}"
+          <MenuItem Header="{x:Static properties:Resources.Menu_Reports_AnnualFinancialStatements}"
                     Command="{Binding Menu.AnnualBalanceReportCommand}" />
         </MenuItem>
         <MenuItem Header="{x:Static properties:Resources.Menu_Help}">
@@ -223,11 +223,11 @@
             <DataGrid.Columns>
               <DataGridTextColumn Header="{x:Static properties:Resources.Word_Date}" Width="90"
                                   Binding="{Binding Date, StringFormat=\{0:d\}}" />
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_BookingNumber_Short}" Width="100"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_JournalEntryNumber_Short}" Width="100"
                                   Binding="{Binding Identifier}" />
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_BookingText}" Width="300"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_JournalEntryText}" Width="300"
                                   Binding="{Binding Text}" />
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_Value}" Width="100"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_Amount}" Width="100"
                                   SortMemberPath="Value"
                                   ElementStyle="{StaticResource ValueGridStyle}">
                 <DataGridTextColumn.Binding>
@@ -265,7 +265,7 @@
         <DockPanel Grid.Row="0" Grid.Column="2">
           <TextBlock DockPanel.Dock="Top"
                      Style="{StaticResource SectionHeaderStyle}"
-                     Text="{Binding Accounts.SelectedAccount.Name, StringFormat={x:Static properties:Resources.Header_AccountJournalX}}" />
+                     Text="{Binding Accounts.SelectedAccount.Name, StringFormat={x:Static properties:Resources.Header_AccountLedgerX}}" />
           <DataGrid
             DockPanel.Dock="Bottom"
             ItemsSource="{Binding AccountJournal.Items}"
@@ -281,12 +281,12 @@
                 Header="{x:Static properties:Resources.Word_Date}" Width="90"
                 Binding="{Binding Date, Converter={StaticResource DateConverter}}"
                 CellStyle="{StaticResource SummaryGridStyle}" />
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_BookingNumber_Short}" Width="100"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_JournalEntryNumber_Short}" Width="100"
                                   Binding="{Binding IdentifierText}"
                                   CellStyle="{StaticResource SummaryGridStyle}" />
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_BookingText}" Width="300"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_JournalEntryText}" Width="300"
                                   Binding="{Binding Text}" />
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_DebitValue}" Width="120"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_DebitAmount}" Width="120"
                                   SortMemberPath="DebitValue"
                                   ElementStyle="{StaticResource ValueGridStyle}">
                 <DataGridTextColumn.Binding>
@@ -298,7 +298,7 @@
                   </MultiBinding>
                 </DataGridTextColumn.Binding>
               </DataGridTextColumn>
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_CreditValue}" Width="120"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_CreditAmount}" Width="120"
                                   SortMemberPath="CreditValue"
                                   ElementStyle="{StaticResource ValueGridStyle}">
                 <DataGridTextColumn.Binding>
@@ -310,7 +310,7 @@
                   </MultiBinding>
                 </DataGridTextColumn.Binding>
               </DataGridTextColumn>
-              <DataGridTextColumn Header="{x:Static properties:Resources.Word_RemoteAccount}" Width="170"
+              <DataGridTextColumn Header="{x:Static properties:Resources.Word_OffsettingAccount}" Width="170"
                                   Binding="{Binding RemoteAccount}" />
             </DataGrid.Columns>
             <DataGrid.RowStyle>

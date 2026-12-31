@@ -282,15 +282,15 @@ internal class MenuViewModel : Screen, IMenuViewModel
         report.PageBreakBetweenAccounts =
             this.projectData.Storage.Setup?.Reports?.AccountJournalReport?.PageBreakBetweenAccounts ?? false;
         report.CreateReport();
-        report.ShowPreview(Resources.Header_AccountSheets);
+        report.ShowPreview(Resources.Header_AccountLedgers);
     }
 
     private void OnTotalsAndBalancesReport()
     {
         var report = this.reportFactory.CreateTotalsAndBalances(
             this.projectData, this.projectData.Storage.Accounts);
-        report.CreateReport(Resources.Header_TotalsAndBalances);
-        report.ShowPreview(Resources.Header_TotalsAndBalances);
+        report.CreateReport(Resources.Header_TrialBalance);
+        report.ShowPreview(Resources.Header_TrialBalance);
     }
 
     private void OnAssetBalancesReport()
@@ -318,7 +318,7 @@ internal class MenuViewModel : Screen, IMenuViewModel
     private void OnAnnualBalanceReport()
     {
         var report = this.reportFactory.CreateAnnualBalance(this.projectData);
-        string title = Resources.Header_AnnualBalance;
+        string title = Resources.Header_AnnualFinancialStatement;
         report.CreateReport();
         report.ShowPreview(title);
     }

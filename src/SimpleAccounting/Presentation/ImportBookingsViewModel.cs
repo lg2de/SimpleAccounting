@@ -224,7 +224,7 @@ internal class ImportBookingsViewModel : Screen
                 Identifier = entry.ID,
                 Date = entry.Date.ToDateTime(),
                 Text = me.Text,
-                Name = Resources.ImportData_AlreadyBooked,
+                Name = Resources.ImportData_AlreadyPosted,
                 Value = value,
                 RemoteAccount = remoteAccount
             };
