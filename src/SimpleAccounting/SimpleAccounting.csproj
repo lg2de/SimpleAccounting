@@ -71,7 +71,7 @@
 
   <!--
     The model classes are generated from the schema by XmlSchemaClassGenerator (local dotnet tool, see dotnet-tools.json).
-    The generation runs for local builds if the schema (or this project file) has been changed.
+    The generation runs for local builds if the schema, the tool version (or this project file) has been changed.
     It is skipped in CI to build exactly the committed code.
     Relative paths are used because the command line is written into the generated file.
     The generator version is not written (option gc-) to avoid changes of the generated file on tool updates.
@@ -80,7 +80,7 @@
     Name="GenerateModel"
     BeforeTargets="BeforeBuild"
     Condition="'$(CI)' != 'true'"
-    Inputs="Model\AccountingData.xsd;$(MSBuildProjectFullPath)"
+    Inputs="Model\AccountingData.xsd;$(MSBuildProjectFullPath);$(MSBuildProjectDirectory)\..\..\dotnet-tools.json"
     Outputs="Model\AccountingData.designer.cs">
     <Exec Command="dotnet tool restore" WorkingDirectory="$(MSBuildProjectDirectory)" StandardOutputImportance="low" />
     <Exec
