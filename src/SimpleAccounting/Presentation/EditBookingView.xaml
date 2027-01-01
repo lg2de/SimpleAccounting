@@ -25,7 +25,7 @@
     <Border Style="{StaticResource DialogFooterStyle}">
       <StackPanel Style="{StaticResource DialogButtonPanelStyle}">
         <Button
-          Content="{x:Static properties:Resources.Action_Book}" Command="{Binding AddCommand}"
+          Content="{x:Static properties:Resources.Action_Post}" Command="{Binding AddCommand}"
           Style="{StaticResource PrimaryButtonStyle}"
           Visibility="{Binding NewMode, Converter={StaticResource BooleanToVisibilityConverter}}" />
         <Button
@@ -57,7 +57,7 @@
         <TextBlock
           Grid.Column="2" Grid.Row="0"
           HorizontalAlignment="Right" VerticalAlignment="Center"
-          Text="{x:Static properties:Resources.Word_BookingNumber}" />
+          Text="{x:Static properties:Resources.Word_JournalEntryNumber}" />
         <local:NumberTextBox
           Grid.Column="3" Grid.Row="0"
           Width="100" HorizontalContentAlignment="Right"
@@ -153,7 +153,7 @@
               <TextBlock
                 Grid.Column="0" Grid.Row="1"
                 VerticalAlignment="Center"
-                Text="{x:Static properties:Resources.Label_SourceAndRemoteAccount}" />
+                Text="{x:Static properties:Resources.Label_SourceAndOffsettingAccount}" />
               <local:EditBookingAccountControl
                 Grid.Column="1" Grid.Row="1"
                 AccountIndex="{Binding IncomeRemoteIndex, Mode=OneWayToSource}"
@@ -188,7 +188,7 @@
               <TextBlock
                 Grid.Column="0" Grid.Row="1"
                 VerticalAlignment="Center"
-                Text="{x:Static properties:Resources.Label_DebitAccountRemoteAccount}" />
+                Text="{x:Static properties:Resources.Label_DebitAccountOffsettingAccount}" />
               <local:EditBookingAccountControl
                 Grid.Column="1" Grid.Row="1"
                 AccountIndex="{Binding ExpenseRemoteIndex, Mode=OneWayToSource}"
@@ -202,7 +202,7 @@
           Grid.Column="0" Grid.ColumnSpan="4" Grid.Row="3"
           Orientation="Horizontal">
           <CheckBox
-            Content="{x:Static properties:Resources.Word_OpeningBooking}"
+            Content="{x:Static properties:Resources.Word_OpeningEntry}"
             IsChecked="{Binding IsOpening}" />
           <CheckBox
             Content="{x:Static properties:Resources.Word_FollowUp}"

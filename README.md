@@ -10,8 +10,8 @@
 [![Security Rating](https://sonarcloud.io/api/project_badges/measure?project=lg2de_SimpleAccounting&metric=security_rating)](https://sonarcloud.io/dashboard?id=lg2de_SimpleAccounting)
 
 **SimpleAccounting** is a simple program for accounting.
-It supports double-entry accounting, including split bookings and several reports.
-Bookings can be imported from text files (CSV), e.g., provided by your bank account web access.
+It supports double-entry accounting, including split entries and several reports.
+Transactions can be imported from text files (CSV), e.g., provided by your bank account web access.
 
 I started `SimpleAccounting` around 2005, only for my personal use to manage accounts and balances of a small club.
 In 2019, I met a colleague from a different small club who was looking for an easy way to see the balances of several accounts, both real and logical.
@@ -28,24 +28,24 @@ Instead, it is explicitly possible to change existing entries.
 The data is stored in readable XML format and can be changed manually.
 An XSD document is available online and linked from the XML document which supports editing with code completion support.
 
-The software focuses on journal and balance sheet reporting.
+The software focuses on journal and annual reporting.
 
 ## Features
 
 * Data management for double-entry accounting, stored as XML (see [example](./samples/sample.acml)) and defined using [XSD](./docs/AccountingData.xsd)
-* User interface (English, German, and French) for the management of accounts, the creation and modification of entries,
-  the listing of account journals, with Light and Dark theme
-* Support for split booking entries, either on the credit or debit side
-* Import of booking entries from your bank account using CSV files incl. semi-automatic assignment of offsetting accounts
-* Printable reports for full journal, account journal, accounts and balances, and annual financial statements
+* User interface (English, German, and French) for the management of accounts, the creation and modification of journal entries,
+  the listing of account ledgers, with Light and Dark theme
+* Support for split journal entries, either on the credit or debit side
+* Import of journal entries from your bank account using CSV files incl. semi-automatic assignment of offsetting accounts
+* Printable reports for journal, account ledgers, trial balance, asset balances, and annual financial statements
 * Semi-automatic update of the application
 
 Some screenshots for the first impression:
 
-| Main view                                                                         | Split booking                                                                             | Reports                                                                                                        |
+| Main view                                                                         | Split entry                                                                               | Reports                                                                                                        |
 |-----------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
-| <img src="./samples/MainView.png" alt="Main view - light theme" width="250" />    | <img src="./samples/SplitBooking.png" alt="Split booking - light theme" width="250" />    | <img src="./samples/TotalsAndBalancesReport.png" alt="Totals and balances report - light theme" width="250" /> |
-| <img src="./samples/MainViewDark.png" alt="Main view - dark theme" width="250" /> | <img src="./samples/SplitBookingDark.png" alt="Split booking - dark theme" width="250" /> | <img src="./samples/AnnualBalanceReportDark.png" alt="Annual balance report - dark theme" width="250" />       |
+| <img src="./samples/MainView.png" alt="Main view - light theme" width="250" />    | <img src="./samples/SplitBooking.png" alt="Split entry - light theme" width="250" />      | <img src="./samples/TotalsAndBalancesReport.png" alt="Trial balance report - light theme" width="250" />       |
+| <img src="./samples/MainViewDark.png" alt="Main view - dark theme" width="250" /> | <img src="./samples/SplitBookingDark.png" alt="Split entry - dark theme" width="250" />   | <img src="./samples/AnnualBalanceReportDark.png" alt="Annual financial statements - dark theme" width="250" /> |
 
 ## Getting started
 
@@ -105,7 +105,7 @@ Please open a new issue or participate in existing discussions.
 ## TODOs
 
 I am German and have no experience with English or French terms in the financial world.
-Therefore, I am pretty sure that some of the words I used are confusing for native speakers.
+The French terms have been reviewed by a French speaker, but some of the words may still be confusing for native speakers.
 Perhaps you would like to help with better naming?
 
 ## Roadmap

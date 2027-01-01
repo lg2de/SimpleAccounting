@@ -177,7 +177,7 @@ public partial class AccountingData
             };
             newYearJournal.Booking.Add(newBooking);
             string text = string.Format(
-                CultureInfo.CurrentUICulture, Resources.CloseYear_OpeningValueX,
+                CultureInfo.CurrentUICulture, Resources.CloseYear_OpeningBalanceX,
                 textOption == OpeningTextOption.Numbered
                     ? bookingId.ToString(CultureInfo.InvariantCulture)
                     : account.Name);

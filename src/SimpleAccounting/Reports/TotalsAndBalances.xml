@@ -20,18 +20,18 @@
     <columns lineHeight="8">
       <column width="20" rightLine="true">@Word_AccountNumber_Wrapped@</column>
       <column width="80" rightLine="true">@Word_AccountName@</column>
-      <column width="20" rightLine="true">@Report_LastBooking_Wrapped@</column>
+      <column width="20" rightLine="true">@Report_LastJournalEntry_Wrapped@</column>
       <column width="25" align="right">
-@Report_OpeningAssets@</column>
+@Report_OpeningDebit@</column>
       <column width="25" rightLine="true" align="right">@Word_OpeningBalance@
-@Report_OpeningLiabilities@</column>
+@Report_OpeningCredit@</column>
       <column width="25" align="right">
 @Word_Debit@</column>
       <column width="25" rightLine="true" align="right">@Report_TotalsInTimeRange@
 @Word_Credit@</column>
       <column width="25" align="right">
 @Word_Debit@</column>
-      <column width="25" align="right">@Report_BalanceAtTheEnd@
+      <column width="25" align="right">@Report_ClosingBalance@
 @Word_Credit@</column>
     </columns>
     <data />

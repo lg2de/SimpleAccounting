@@ -76,19 +76,19 @@
           Orientation="Horizontal">
           <Button
             MinWidth="180"
-            Content="{x:Static properties:Resources.Action_SetRemoteAccounts}"
-            ToolTip="{x:Static properties:Resources.Tooltip_SetRemoteAccounts}"
+            Content="{x:Static properties:Resources.Action_SetOffsettingAccounts}"
+            ToolTip="{x:Static properties:Resources.Tooltip_SetOffsettingAccounts}"
             Command="{Binding SetRemoteAccountsCommand}" />
           <Rectangle Width="20" />
           <Button
             MinWidth="100"
-            Content="{x:Static properties:Resources.Action_BookPartially}"
-            ToolTip="{x:Static properties:Resources.Tooltip_BookPartially}"
+            Content="{x:Static properties:Resources.Action_PostPartially}"
+            ToolTip="{x:Static properties:Resources.Tooltip_PostPartially}"
             IsEnabled="{Binding IsImportPossible}"
             Command="{Binding BookMappedCommand}" />
           <Button
             MinWidth="100"
-            Content="{x:Static properties:Resources.Action_BookAll}"
+            Content="{x:Static properties:Resources.Action_PostAll}"
             IsEnabled="{Binding IsImportPossible}"
             Command="{Binding BookAllCommand}" />
 
@@ -106,24 +106,24 @@
               Header="{x:Static properties:Resources.Word_Date}"
               Binding="{Binding Date, StringFormat=\{0:d\}}" IsReadOnly="True" />
             <DataGridTextColumn
-              Header="{x:Static properties:Resources.Word_BookingNumber_Short}"
+              Header="{x:Static properties:Resources.Word_JournalEntryNumber_Short}"
               Binding="{Binding Identifier}" />
             <DataGridTextColumn
               Header="{x:Static properties:Resources.Word_Recipient}"
               Binding="{Binding Name}"
               Width="200" />
             <DataGridTextColumn
-              Header="{x:Static properties:Resources.Word_BookingText}"
+              Header="{x:Static properties:Resources.Word_JournalEntryText}"
               Binding="{Binding Text}"
               Width="200" />
             <DataGridTextColumn
-              Header="{x:Static properties:Resources.Word_Value}"
+              Header="{x:Static properties:Resources.Word_Amount}"
               Binding="{Binding Value, StringFormat=\{0:0.00\}}"
               ElementStyle="{StaticResource ValueGridStyle}" />
             <DataGridCheckBoxColumn Header="{x:Static properties:Resources.Word_Skip}"
                                     Binding="{Binding IsSkip, UpdateSourceTrigger=PropertyChanged}" />
             <DataGridTemplateColumn
-              Header="{x:Static properties:Resources.Word_RemoteAccount}" MinWidth="150">
+              Header="{x:Static properties:Resources.Word_OffsettingAccount}" MinWidth="150">
               <DataGridTemplateColumn.CellTemplate>
                 <DataTemplate DataType="{x:Type local:ImportEntryViewModel}">
                   <Grid>

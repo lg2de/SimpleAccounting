@@ -157,7 +157,7 @@
           </DockPanel>
         </TabItem>
 
-        <TabItem Header="{x:Static properties:Resources.ProjectOptions_TabBookingTemplates}">
+        <TabItem Header="{x:Static properties:Resources.ProjectOptions_TabJournalEntryTemplates}">
           <DockPanel>
             <StackPanel
               DockPanel.Dock="Right"
@@ -225,14 +225,14 @@
               </DataGrid.Resources>
               <DataGrid.Columns>
                 <DataGridTextColumn
-                  Header="{x:Static properties:Resources.Word_BookingText}" Width="*" MinWidth="120"
+                  Header="{x:Static properties:Resources.Word_JournalEntryText}" Width="*" MinWidth="120"
                   ElementStyle="{StaticResource ErrorStyle}">
                   <DataGridTextColumn.Binding>
                     <Binding Path="Text" UpdateSourceTrigger="PropertyChanged" ValidatesOnDataErrors="True" />
                   </DataGridTextColumn.Binding>
                 </DataGridTextColumn>
                 <DataGridTextColumn
-                  Header="{x:Static properties:Resources.Word_Value}" MinWidth="70">
+                  Header="{x:Static properties:Resources.Word_Amount}" MinWidth="70">
                   <DataGridTextColumn.ElementStyle>
                     <Style TargetType="TextBlock">
                       <Setter Property="HorizontalAlignment" Value="Right" />
@@ -280,7 +280,7 @@
             <GroupBox
               DockPanel.Dock="Top"
               Margin="5"
-              Header="{x:Static properties:Resources.Header_AccountSheets}">
+              Header="{x:Static properties:Resources.Header_AccountLedgers}">
               <CheckBox
                 Content="{x:Static properties:Resources.ProjectOptions_PageBreakBetweenAccounts}"
                 IsChecked="{Binding PageBreakBetweenAccounts}" />

@@ -336,7 +336,7 @@ public class MenuViewModelTests
 
         sut.TotalsAndBalancesReportCommand.Execute(null);
 
-        totalsAndBalancesReport.Received(1).CreateReport(Resources.Header_TotalsAndBalances);
+        totalsAndBalancesReport.Received(1).CreateReport(Resources.Header_TrialBalance);
         totalsAndBalancesReport.Received(1)
             .ShowPreview(Arg.Is<string>(document => !string.IsNullOrEmpty(document)));
     }

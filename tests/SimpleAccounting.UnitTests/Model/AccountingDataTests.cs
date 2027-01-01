@@ -228,22 +228,22 @@ public class AccountingDataTests
             {
                 ID = 1,
                 Opening = true,
-                Credit = new[] { new { Account = Samples.Carryforward, Text = "Opening value 1", Value = 65100 } },
-                Debit = new[] { new { Account = Samples.BankAccount, Text = "Opening value 1", Value = 65100 } }
+                Credit = new[] { new { Account = Samples.Carryforward, Text = "Opening balance 1", Value = 65100 } },
+                Debit = new[] { new { Account = Samples.BankAccount, Text = "Opening balance 1", Value = 65100 } }
             },
             new
             {
                 ID = 2,
                 Opening = true,
-                Credit = new[] { new { Account = Samples.BankCredit, Text = "Opening value 2", Value = 260000 } },
-                Debit = new[] { new { Account = Samples.Carryforward, Text = "Opening value 2", Value = 260000 } }
+                Credit = new[] { new { Account = Samples.BankCredit, Text = "Opening balance 2", Value = 260000 } },
+                Debit = new[] { new { Account = Samples.Carryforward, Text = "Opening balance 2", Value = 260000 } }
             },
             new
             {
                 ID = 3,
                 Opening = true,
-                Credit = new[] { new { Account = Samples.Carryforward, Text = "Opening value 3", Value = 9900 } },
-                Debit = new[] { new { Account = Samples.FriendsDebit, Text = "Opening value 3", Value = 9900 } }
+                Credit = new[] { new { Account = Samples.Carryforward, Text = "Opening balance 3", Value = 9900 } },
+                Debit = new[] { new { Account = Samples.FriendsDebit, Text = "Opening balance 3", Value = 9900 } }
             }
         ]);
     }
@@ -269,20 +269,20 @@ public class AccountingDataTests
             new
             {
                 ID = 1,
-                Credit = new[] { new { Account = 990, Text = "Eröffnungsbetrag 1" } },
-                Debit = new[] { new { Account = 100, Text = "Eröffnungsbetrag 1" } }
+                Credit = new[] { new { Account = 990, Text = "Eröffnungssaldo 1" } },
+                Debit = new[] { new { Account = 100, Text = "Eröffnungssaldo 1" } }
             },
             new
             {
                 ID = 2,
-                Credit = new[] { new { Account = 5000, Text = "Eröffnungsbetrag 2" } },
-                Debit = new[] { new { Account = 990, Text = "Eröffnungsbetrag 2" } }
+                Credit = new[] { new { Account = 5000, Text = "Eröffnungssaldo 2" } },
+                Debit = new[] { new { Account = 990, Text = "Eröffnungssaldo 2" } }
             },
             new
             {
                 ID = 3,
-                Credit = new[] { new { Account = 990, Text = "Eröffnungsbetrag 3" } },
-                Debit = new[] { new { Account = 6000, Text = "Eröffnungsbetrag 3" } }
+                Credit = new[] { new { Account = 990, Text = "Eröffnungssaldo 3" } },
+                Debit = new[] { new { Account = 6000, Text = "Eröffnungssaldo 3" } }
             }
         ]);
     }
@@ -308,20 +308,20 @@ public class AccountingDataTests
             new
             {
                 ID = 1,
-                Credit = new[] { new { Account = 990, Text = "Valeur d'ouverture 1" } },
-                Debit = new[] { new { Account = 100, Text = "Valeur d'ouverture 1" } }
+                Credit = new[] { new { Account = 990, Text = "Solde d'ouverture 1" } },
+                Debit = new[] { new { Account = 100, Text = "Solde d'ouverture 1" } }
             },
             new
             {
                 ID = 2,
-                Credit = new[] { new { Account = 5000, Text = "Valeur d'ouverture 2" } },
-                Debit = new[] { new { Account = 990, Text = "Valeur d'ouverture 2" } }
+                Credit = new[] { new { Account = 5000, Text = "Solde d'ouverture 2" } },
+                Debit = new[] { new { Account = 990, Text = "Solde d'ouverture 2" } }
             },
             new
             {
                 ID = 3,
-                Credit = new[] { new { Account = 990, Text = "Valeur d'ouverture 3" } },
-                Debit = new[] { new { Account = 6000, Text = "Valeur d'ouverture 3" } }
+                Credit = new[] { new { Account = 990, Text = "Solde d'ouverture 3" } },
+                Debit = new[] { new { Account = 6000, Text = "Solde d'ouverture 3" } }
             }
         ]);
     }
@@ -346,20 +346,20 @@ public class AccountingDataTests
             new
             {
                 ID = 1,
-                Credit = new[] { new { Account = 990, Text = "Opening value Bank account" } },
-                Debit = new[] { new { Account = 100, Text = "Opening value Bank account" } }
+                Credit = new[] { new { Account = 990, Text = "Opening balance Bank account" } },
+                Debit = new[] { new { Account = 100, Text = "Opening balance Bank account" } }
             },
             new
             {
                 ID = 2,
-                Credit = new[] { new { Account = 5000, Text = "Opening value Bank credit" } },
-                Debit = new[] { new { Account = 990, Text = "Opening value Bank credit" } }
+                Credit = new[] { new { Account = 5000, Text = "Opening balance Bank credit" } },
+                Debit = new[] { new { Account = 990, Text = "Opening balance Bank credit" } }
             },
             new
             {
                 ID = 3,
-                Credit = new[] { new { Account = 990, Text = "Opening value Friends debit" } },
-                Debit = new[] { new { Account = 6000, Text = "Opening value Friends debit" } }
+                Credit = new[] { new { Account = 990, Text = "Opening balance Friends debit" } },
+                Debit = new[] { new { Account = 6000, Text = "Opening balance Friends debit" } }
             }
         ]);
     }

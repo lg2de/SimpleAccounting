@@ -29,9 +29,9 @@ public class XmlPrintExtensionsTests
     [CulturedFact(["en"])]
     public void Translate_TwoReferenceTexts_TranslatedStringsReturned()
     {
-        var result = $"@{nameof(Resources.Word_AccountName)}@@{nameof(Resources.Word_BookingNumber)}@".Translate();
+        var result = $"@{nameof(Resources.Word_AccountName)}@@{nameof(Resources.Word_JournalEntryNumber)}@".Translate();
 
-        result.Should().Be(Resources.Word_AccountName + Resources.Word_BookingNumber);
+        result.Should().Be(Resources.Word_AccountName + Resources.Word_JournalEntryNumber);
     }
 
     [CulturedFact(["en"])]

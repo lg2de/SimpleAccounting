@@ -78,7 +78,7 @@
                 BorderBrush="{DynamicResource SystemFillColorCriticalBrush}" BorderThickness="{Binding IsBookingTextErrorThickness}">
                 <TextBox
                   Text="{Binding BookingText, UpdateSourceTrigger=PropertyChanged}"
-                  ToolTip="{x:Static properties:Resources.Word_BookingText}" />
+                  ToolTip="{x:Static properties:Resources.Word_JournalEntryText}" />
               </Border>
               <local:NumberTextBox
                 Grid.Column="1"
@@ -86,7 +86,7 @@
                 HorizontalContentAlignment="Right"
                 Scale="2"
                 Text="{Binding BookingValue, StringFormat='#0.00', UpdateSourceTrigger=PropertyChanged}"
-                ToolTip="{x:Static properties:Resources.Tooltip_SplitBookingValue}" />
+                ToolTip="{x:Static properties:Resources.Tooltip_SplitEntryAmount}" />
             </Grid>
             <local:NumberTextBox
               Grid.Column="0" Grid.Row="1"
